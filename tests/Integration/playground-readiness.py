@@ -1,10 +1,14 @@
 """Check real HTTP disconnects at the Playground startup boundary.
 
 Run with Python 3. A closing fixture must be retried during startup, while
-transport failures in the subsequent verification must still escape.
+transport failures in the subsequent verification must still escape. Worker
+shutdown must also treat a process group of only zombies as stopped, and every
+harness must stop its complete server group on success, failure, SIGINT and
+SIGTERM, even when the launcher does not pass a signal on to its child.
 """
 
 from contextlib import redirect_stdout
+import errno
 from http.client import RemoteDisconnected
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
@@ -16,10 +20,54 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+
+import playground_process
+
+
+# Answer like a ready Playground home page; with FAKE_STALL set, record the PHP
+# runtime probe in that file and hold it open, so a harness is mid-request.
+FAKE_SERVER = """import os, sys, time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class Handler(BaseHTTPRequestHandler):
+ def do_GET(self):
+  if "php-version" in self.path and os.environ.get("FAKE_STALL"):
+   open(os.environ["FAKE_STALL"], "w").close()
+   time.sleep(60)
+  self.send_response(200)
+  self.send_header("Content-Length", "0")
+  self.end_headers()
+ def log_message(self, *args): pass
+HTTPServer(("127.0.0.1", int(sys.argv[1])), Handler).serve_forever()
+"""
+
+# Stand in for npm exec: start the listening child and record its PID, but do
+# not pass a signal on to it, so stopping only the launcher leaves it serving.
+FAKE_NPX = """#!/usr/bin/env bash
+for argument in "$@"; do
+	[[ "$argument" == --port=* ]] && port="${argument#--port=}"
+done
+python3 -c "$FAKE_SERVER" "$port" &
+echo "$!" >"$FAKE_SERVER_PID"
+wait
+"""
+
+# An e2e script's shape: own a worker group and stop it in finally.
+TERMINATED_RUNNER = """import subprocess, sys, time
+sys.path.insert(0, sys.argv[1])
+from playground_process import stop_worker
+worker = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+try:
+    print(worker.pid, flush=True)
+    time.sleep(60)
+finally:
+    stop_worker(worker)
+"""
 
 
 class ClosingFixture(BaseHTTPRequestHandler):
@@ -135,11 +183,29 @@ HTTPServer(("127.0.0.1",int(sys.argv[1])),Handler).serve_forever()
                 self.assertNotEqual(probe.connect_ex(("127.0.0.1", port)), 0, "The launcher exited but its HTTP child is still listening")
         finally:
             for worker in workers:
-                try:
-                    os.killpg(worker.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                playground_process.signal_group(worker.pid, signal.SIGKILL)
                 worker.wait(timeout=5)
+
+    def test_zombie_only_group_counts_as_stopped(self):
+        """Darwin answers EPERM for a group of zombies; shutdown must still finish."""
+        worker = subprocess.Popen([sys.executable, "-c", "pass"], start_new_session=True)
+        try:
+            os.waitid(os.P_PID, worker.pid, os.WEXITED | os.WNOWAIT)
+            playground_process.stop_worker(worker)
+            self.assertEqual(worker.returncode, 0)
+        finally:
+            worker.wait(timeout=5)
+
+    def test_permission_failure_with_live_member_escapes(self):
+        """EPERM while an owned process still runs is a fault, not a stop."""
+        worker = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+        denied = Mock(side_effect=PermissionError(errno.EPERM, "Operation not permitted"))
+        try:
+            with patch.object(playground_process.os, "killpg", denied), self.assertRaises(PermissionError):
+                playground_process.stop_worker(worker)
+        finally:
+            os.killpg(worker.pid, signal.SIGKILL)
+            worker.wait(timeout=5)
 
     def test_relative_fixture_retries_only_startup_disconnect(self):
         """An EOF from the closing worker must not abort subdirectory startup."""
@@ -156,6 +222,129 @@ HTTPServer(("127.0.0.1",int(sys.argv[1])),Handler).serve_forever()
     def test_indirect_verification_disconnect_escapes(self):
         """Startup retries must not hide a failed artifact probe."""
         self.exercise("playground-indirect.py", "KNTNT_INDIRECT_PORT", True)
+
+
+def running(pid):
+    """Return whether the process exists and has not become a zombie."""
+    state = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    return state != "" and not state.startswith("Z")
+
+
+def listening(port):
+    """Return whether anything still accepts connections on the port."""
+    with socket.socket() as probe:
+        return probe.connect_ex(("127.0.0.1", port)) == 0
+
+
+def free_port():
+    """Reserve an unused local port number for one fake server."""
+    with socket.socket() as reservation:
+        reservation.bind(("127.0.0.1", 0))
+        return reservation.getsockname()[1]
+
+
+class ShutdownTests(unittest.TestCase):
+    """Run the real harness scripts against a launcher that leaks its child."""
+
+    def run_harness(self, script, port_variable, interrupt=None):
+        """Stop the harness the given way and assert that its server is gone."""
+        directory = Path(__file__).resolve().parent
+        port = free_port()
+        with tempfile.TemporaryDirectory() as scratch:
+
+            # Put the leaking launcher first in PATH and record its server.
+            scratch = Path(scratch)
+            launcher = scratch / "npx"
+            launcher.write_text(FAKE_NPX)
+            launcher.chmod(0o755)
+            stall = scratch / "stalled"
+            environment = {
+                **os.environ,
+                "PATH": str(scratch) + os.pathsep + os.environ["PATH"],
+                port_variable: str(port),
+                "FAKE_SERVER": FAKE_SERVER,
+                "FAKE_SERVER_PID": str(scratch / "server.pid"),
+            }
+            if interrupt:
+                environment["FAKE_STALL"] = str(stall)
+
+            # Run the harness in its own group, as a terminal's foreground job.
+            harness = subprocess.Popen(["bash", str(directory / script)], env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+            server = None
+            try:
+                if interrupt:
+                    deadline = time.monotonic() + 30
+                    while not stall.exists():
+                        self.assertLess(time.monotonic(), deadline, "the harness never probed its server")
+                        time.sleep(0.1)
+                    signal_number, target = interrupt
+                    (os.killpg if target == "group" else os.kill)(harness.pid, signal_number)
+                status = harness.wait(timeout=60)
+                server = int((scratch / "server.pid").read_text())
+
+                # The harness must fail or die of the signal, never pass.
+                self.assertNotEqual(status, 0)
+                self.assertFalse(running(server), f"{script} left its server process {server} running")
+                self.assertFalse(listening(port), f"{script} left port {port} listening")
+            finally:
+                if harness.poll() is None:
+                    os.killpg(harness.pid, signal.SIGKILL)
+                    harness.wait(timeout=5)
+                if server and running(server):
+                    os.kill(server, signal.SIGKILL)
+
+    def test_e2e_stops_its_server_when_it_fails(self):
+        """A failed root run must not leave the server that the next run reuses."""
+        self.run_harness("playground-e2e.sh", "KNTNT_E2E_PORT")
+
+    def test_e2e_stops_its_server_on_terminal_interrupt(self):
+        """Ctrl-C reaches the script's group, not the server's own group."""
+        self.run_harness("playground-e2e.sh", "KNTNT_E2E_PORT", (signal.SIGINT, "group"))
+
+    def test_e2e_stops_its_server_on_sigterm(self):
+        """kill of the script alone must still stop the whole server group."""
+        self.run_harness("playground-e2e.sh", "KNTNT_E2E_PORT", (signal.SIGTERM, "pid"))
+
+    def test_subdirectory_e2e_stops_its_server_when_it_fails(self):
+        """The subdirectory run owns a second server on its own port."""
+        self.run_harness("playground-e2e-subdir.sh", "KNTNT_E2E_SUBDIR_PORT")
+
+    def test_subdirectory_e2e_stops_its_server_on_terminal_interrupt(self):
+        """Ctrl-C during the subdirectory run stops its server too."""
+        self.run_harness("playground-e2e-subdir.sh", "KNTNT_E2E_SUBDIR_PORT", (signal.SIGINT, "group"))
+
+    def test_subdirectory_e2e_stops_its_server_on_sigterm(self):
+        """SIGTERM during the subdirectory run stops its server too."""
+        self.run_harness("playground-e2e-subdir.sh", "KNTNT_E2E_SUBDIR_PORT", (signal.SIGTERM, "pid"))
+
+    def test_audit_stops_its_server_when_it_fails(self):
+        """The audit runs twice on one port, so its server must be gone at exit."""
+        self.run_harness("playground-audit.sh", "KNTNT_AUDIT_PORT")
+
+    def test_audit_stops_its_server_on_sigterm(self):
+        """SIGTERM during the audit stops its server group."""
+        self.run_harness("playground-audit.sh", "KNTNT_AUDIT_PORT", (signal.SIGTERM, "pid"))
+
+    def test_server_that_ignores_sigterm_is_killed(self):
+        """The stop escalates to SIGKILL rather than return with a live server."""
+        helper = Path(__file__).resolve().with_name("playground-server.sh")
+        server = "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(60)"
+        command = 'source "$1"; start_playground_server /dev/null python3 -c "$2"; echo "$PLAYGROUND_SERVER_PID"; sleep 1; stop_playground_server 1'
+        result = subprocess.run(["bash", "-c", command, "bash", str(helper), server], capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(playground_process.has_live_member(int(result.stdout.split()[0])))
+
+    def test_terminated_python_harness_stops_its_worker(self):
+        """SIGTERM must run the finally that stops the worker's own session."""
+        runner = subprocess.Popen([sys.executable, "-c", TERMINATED_RUNNER, str(Path(__file__).resolve().parent)], stdout=subprocess.PIPE, text=True)
+        worker = int(runner.stdout.readline())
+        try:
+            runner.terminate()
+            runner.wait(timeout=15)
+            self.assertFalse(playground_process.has_live_member(worker), "SIGTERM left the worker group running")
+        finally:
+            playground_process.signal_group(worker, signal.SIGKILL)
+            runner.stdout.close()
 
 
 if __name__ == "__main__":

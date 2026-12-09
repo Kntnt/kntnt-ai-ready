@@ -4,6 +4,8 @@ Read when running or changing the test suites.
 
 The Playground harness lives in `tests/Integration/` (`blueprint.json`, `assert-boot.php`, `playground-smoke.sh`). The Pest `Integration` suite runs it only when `KNTNT_RUN_PLAYGROUND=1`, so a plain `pest` run stays offline.
 
+Every harness that starts a Playground server owns the server's whole process group, because npm does not always pass a signal on to the CLI child that holds the port: shell harnesses start it with `start_playground_server` from `playground-server.sh`, and Python harnesses start it with `start_new_session=True` and stop it in `finally` with `stop_worker()` from `playground_process.py`. `playground-readiness.py` runs first and checks, against a launcher that keeps its child running, that the shell harnesses and that Python pattern leave no process or port behind on failure, SIGINT and SIGTERM.
+
 For changes to Accept negotiation or integration hooks, inspect the targeted regressions alongside the complete suite:
 
 - `tests/Unit/Markdown/Request_HandlerTest.php` covers media-range preferences, quality weights and routing precedence.
