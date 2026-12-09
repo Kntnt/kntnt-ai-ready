@@ -1,10 +1,12 @@
 """Check real HTTP disconnects at the Playground startup boundary.
 
 Run with Python 3. A closing fixture must be retried during startup, while
-transport failures in the subsequent verification must still escape.
+transport failures in the subsequent verification must still escape. Worker
+shutdown must also treat a process group of only zombies as stopped.
 """
 
 from contextlib import redirect_stdout
+import errno
 from http.client import RemoteDisconnected
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
@@ -20,6 +22,8 @@ import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+
+import playground_process
 
 
 class ClosingFixture(BaseHTTPRequestHandler):
@@ -135,11 +139,29 @@ HTTPServer(("127.0.0.1",int(sys.argv[1])),Handler).serve_forever()
                 self.assertNotEqual(probe.connect_ex(("127.0.0.1", port)), 0, "The launcher exited but its HTTP child is still listening")
         finally:
             for worker in workers:
-                try:
-                    os.killpg(worker.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                playground_process.signal_group(worker.pid, signal.SIGKILL)
                 worker.wait(timeout=5)
+
+    def test_zombie_only_group_counts_as_stopped(self):
+        """Darwin answers EPERM for a group of zombies; shutdown must still finish."""
+        worker = subprocess.Popen([sys.executable, "-c", "pass"], start_new_session=True)
+        try:
+            os.waitid(os.P_PID, worker.pid, os.WEXITED | os.WNOWAIT)
+            playground_process.stop_worker(worker)
+            self.assertEqual(worker.returncode, 0)
+        finally:
+            worker.wait(timeout=5)
+
+    def test_permission_failure_with_live_member_escapes(self):
+        """EPERM while an owned process still runs is a fault, not a stop."""
+        worker = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+        denied = Mock(side_effect=PermissionError(errno.EPERM, "Operation not permitted"))
+        try:
+            with patch.object(playground_process.os, "killpg", denied), self.assertRaises(PermissionError):
+                playground_process.stop_worker(worker)
+        finally:
+            os.killpg(worker.pid, signal.SIGKILL)
+            worker.wait(timeout=5)
 
     def test_relative_fixture_retries_only_startup_disconnect(self):
         """An EOF from the closing worker must not abort subdirectory startup."""
