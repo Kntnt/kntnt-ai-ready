@@ -3,7 +3,7 @@
  * Plugin Name:       Kntnt AI Ready
  * Plugin URI:        https://github.com/Kntnt/kntnt-ai-ready
  * Description:       Makes content-rich WordPress sites discoverable, visible and readable by AI agents.
- * Version:           0.7.1
+ * Version:           2.0.0
  * Requires at least: 6.7
  * Requires PHP:      8.4
  * Author:            Kntnt
