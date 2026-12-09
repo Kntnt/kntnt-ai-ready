@@ -61,8 +61,10 @@ check() {
 request() {
 	STATUS="$(curl -sS -D "$SCRATCH/headers" -o "$SCRATCH/body" -w '%{http_code}' "$@")"
 }
-# Test literal body text after normalising converter-escaped underscores.
-contains() { sed 's/\\_/_/g' "$SCRATCH/body" | grep -qF -- "$1"; }
+# Test literal body text after normalising converter-escaped underscores. grep
+# reads the whole stream: under pipefail, grep -q's early exit fails a body
+# larger than the pipe buffer with sed's SIGPIPE.
+contains() { sed 's/\\_/_/g' "$SCRATCH/body" | grep -F -- "$1" >/dev/null; }
 # Invert the literal-body assertion without discarding its pipeline failures.
 lacks() { ! contains "$1"; }
 # Commit one token-protected fixture action; curl failures remain fatal.
