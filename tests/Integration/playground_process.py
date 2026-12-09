@@ -7,12 +7,25 @@ A group counts as stopped once no live member remains. Linux reports ESRCH only
 after every zombie member has been reaped, while Darwin's killpg skips zombies
 and answers EPERM for a group that holds nothing else: an exited launcher not
 yet reaped here, or an orphaned child not yet reaped by launchd.
+
+Importing this module makes SIGTERM raise SystemExit. The worker runs in its
+own session, out of reach of a signal sent to the harness or its group, and
+Python's default SIGTERM action ends the harness without running the finally
+block that calls stop_worker().
 """
 
 import os
 import signal
 import subprocess
 import time
+
+
+def exit_on_terminate(signal_number, frame):
+    """Unwind through the caller's finally blocks instead of dying at once."""
+    raise SystemExit(128 + signal_number)
+
+
+signal.signal(signal.SIGTERM, exit_on_terminate)
 
 
 def signal_group(pgid, signal_number):

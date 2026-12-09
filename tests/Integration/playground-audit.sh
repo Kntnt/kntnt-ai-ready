@@ -1,8 +1,9 @@
 # Regression tests for Bogo, rendering context and public-cache lifecycle.
-# Invoke with Bash 5+; requires npx/Node, curl, PHP, sed, grep and mktemp.
+# Invoke with Bash 5+; requires npx/Node, curl, PHP, sed, grep, mktemp, ps and awk.
 # KNTNT_AUDIT_EXPLICIT=1 also prefixes the default language (/en and /sv).
-# Exit 0 when every assertion passes, 1 on a failed assertion/setup/runtime probe;
-# missing executables retain the shell's exit 127. No DDEV fallback is permitted.
+# Exit 0 when every assertion passes, 1 on a failed assertion/setup/runtime probe
+# or a server process that outlives SIGKILL; missing executables retain the
+# shell's exit 127. No DDEV fallback is permitted.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,31 +11,26 @@ PLUGIN_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PORT="${KNTNT_AUDIT_PORT:-9414}"
 BASE="http://127.0.0.1:${PORT}"
 SCRATCH="$(mktemp -d)"
-SERVER_PID=""
-# Stop the owned server and remove this run's request captures on every exit.
+source "$SCRIPT_DIR/playground-server.sh"
+# Remove this run's request captures and stop the server's whole process group
+# on every exit; fail the run if any of its processes survives.
 cleanup() {
-	if [[ -n "$SERVER_PID" ]]; then
-		kill -- "-$SERVER_PID" 2>/dev/null || true
-		wait "$SERVER_PID" 2>/dev/null || true
-	fi
 	rm -f "$SCRATCH/log" "$SCRATCH/body" "$SCRATCH/headers"
 	rmdir "$SCRATCH"
+	stop_playground_server || exit 1
 }
 trap cleanup EXIT
 
-# npm can leave its CLI child alive when only the npm launcher is stopped.
-# Give the complete server tree its own job group for the exit trap to stop.
-set -m
-npx --yes @wp-playground/cli@3.1.36 server --php=8.4 --wp=latest --workers=1 \
+# npm can leave its CLI child alive when only the npm launcher is stopped, so
+# the server runs in its own process group for the exit trap to stop.
+start_playground_server "$SCRATCH/log" npx --yes @wp-playground/cli@3.1.36 server --php=8.4 --wp=latest --workers=1 \
 	--port="$PORT" --site-url="$BASE" \
 	--mount="$PLUGIN_ROOT:/wordpress/wp-content/plugins/kntnt-ai-ready" \
-	--blueprint="$SCRIPT_DIR/audit-blueprint.json" >"$SCRATCH/log" 2>&1 &
-SERVER_PID=$!
-set +m
+	--blueprint="$SCRIPT_DIR/audit-blueprint.json"
 ready=false
 for _ in $(seq 1 90); do
 	if curl -fsS -o /dev/null "$BASE/" 2>/dev/null; then ready=true; break; fi
-	kill -0 "$SERVER_PID" 2>/dev/null || break
+	kill -0 "$PLAYGROUND_SERVER_PID" 2>/dev/null || break
 	sleep 2
 done
 if [[ "$ready" != true ]]; then cat "$SCRATCH/log"; exit 1; fi

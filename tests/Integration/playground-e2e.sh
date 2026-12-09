@@ -24,7 +24,8 @@
 #
 # Exit codes:
 #   0  every assertion passed
-#   1  npx missing, the server failed to boot, or one or more assertions failed
+#   1  npx missing, the server failed to boot, one or more assertions failed, or
+#      a server process outlived SIGKILL
 
 set -uo pipefail
 
@@ -47,14 +48,15 @@ fi
 LOG="$(mktemp)"
 HDR="$(mktemp)"
 BODYF="$(mktemp)"
-SERVER_PID=""
+source "$SCRIPT_DIR/playground-server.sh"
 
+# Stop the server's whole process group on every exit, including SIGINT and
+# SIGTERM, and fail the run if any of its processes survives.
 # ShellCheck cannot follow this function through the EXIT trap.
 # shellcheck disable=SC2329
 cleanup() {
-	[[ -n "$SERVER_PID" ]] && kill "$SERVER_PID" 2>/dev/null
-	[[ -n "$SERVER_PID" ]] && wait "$SERVER_PID" 2>/dev/null
 	rm -f "$LOG" "$HDR" "$BODYF"
+	stop_playground_server || exit 1
 }
 trap cleanup EXIT
 
@@ -65,16 +67,14 @@ echo "Booting WordPress Playground (PHP 8.4) on ${BASE} with the plugin mountedâ
 # worker is mandatory: Playground gives each worker its own VFS/SQLite snapshot,
 # so with several workers the seeded content and the files this plugin writes to
 # the cache on one request are invisible to the worker handling the next.
-npx --yes "@wp-playground/cli@${CLI_VERSION}" server \
+start_playground_server "$LOG" npx --yes "@wp-playground/cli@${CLI_VERSION}" server \
 	--php=8.4 \
 	--wp=latest \
 	--workers=1 \
 	--port="${PORT}" \
 	--site-url="${BASE}" \
 	--mount="${PLUGIN_ROOT}:${MOUNT_TARGET}" \
-	--blueprint="${SCRIPT_DIR}/e2e-blueprint.json" \
-	>"$LOG" 2>&1 &
-SERVER_PID=$!
+	--blueprint="${SCRIPT_DIR}/e2e-blueprint.json"
 
 # Wait for the home page to answer, bailing early if the server process dies.
 ready=false
@@ -83,7 +83,7 @@ for _ in $(seq 1 90); do
 		ready=true
 		break
 	fi
-	kill -0 "$SERVER_PID" 2>/dev/null || break
+	kill -0 "$PLAYGROUND_SERVER_PID" 2>/dev/null || break
 	sleep 2
 done
 
