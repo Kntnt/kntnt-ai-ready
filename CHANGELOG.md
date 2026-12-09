@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
-## [2.0.0] – 2026-12-09
+## [0.8.0] – 2026-12-09
 
 ### Changed
 
@@ -167,8 +167,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Tooling: Composer scripts (`test`, `stan`, `phpcs`, `phpcbf`, `build`), a Pest unit suite, PHPStan at level max, PHPCS (WordPress Coding Standards with four documented deviations), and the WordPress Playground end-to-end harness driven by `run-tests.sh`.
 - Continuous integration (`.github/workflows/tests.yml`): lint, static analysis, unit tests with coverage ≥ 80 %, and Playground e2e on PHP 8.5, plus automated tag-to-release builds (`.github/workflows/release.yml`) that publish a version-less `kntnt-ai-visibility.zip` asset.
 
-[Unreleased]: https://github.com/Kntnt/kntnt-ai-ready/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v2.0.0
+[Unreleased]: https://github.com/Kntnt/kntnt-ai-ready/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.8.0
 [0.7.1]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.7.1
 [0.7.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.7.0
 [0.6.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.6.0
