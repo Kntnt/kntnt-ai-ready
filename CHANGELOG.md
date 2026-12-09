@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed
+
+- The Playground e2e suite no longer stops at its first step on macOS. Stopping a worker now treats a process group that holds only exited, unreaped processes as stopped; macOS reports such a group as a permission error rather than as missing.
+- Every Playground test harness stops its server's complete process group when it passes, fails or is interrupted with SIGINT or SIGTERM, so no server outlives a run and answers a later one.
+- `composer install` from the lock file works on PHP 8.6 without ignoring platform requirements, and `composer update` no longer fails on the withdrawn `dg/bypass-finals` 1.10.0.
+- The translation template lists every translatable string and names the current version.
+
+### Security
+
+- Updated the development-only coding-standard tools past high-severity advisories: PHP_CodeSniffer 3.13.6, WordPress Coding Standards 3.4.1 and PHPCSUtils 1.2.3. The release zip does not include them.
+
 ## [0.8.0] – 2026-12-09
 
 ### Changed
