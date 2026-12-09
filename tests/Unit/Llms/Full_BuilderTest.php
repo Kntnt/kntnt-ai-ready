@@ -16,14 +16,14 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown;
-use Kntnt\Ai_Visibility\Core\Cache\Materialisation;
-use Kntnt\Ai_Visibility\Llms\Full_Builder;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown;
+use Kntnt\Ai_Ready\Core\Cache\Materialisation;
+use Kntnt\Ai_Ready\Llms\Full_Builder;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
 
 /**
  * Builds a page with the given id, title and optional password.
@@ -126,7 +126,7 @@ describe('Full_Builder::build', function (): void {
     it('lets the document filter rewrite the whole assembled string', function (): void {
         kntnt_full_stubs();
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_llms_full_txt' ? 'REWRITTEN' : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_llms_full_txt' ? 'REWRITTEN' : $value,
         );
         $builder = kntnt_full_builder(
             [kntnt_full_post(1, 'About')],

@@ -18,13 +18,13 @@
  * and case-insensitive flags a path match naturally needs. The matched subject
  * is rawurldecoded, so a non-ASCII slug is matched in its readable form.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.5.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
 /**
  * Decides whether a post's path is excluded by the configured patterns.
@@ -116,7 +116,7 @@ final class Exclusions {
 		// Resolve the permalink only when there is a pattern that could match it.
 		$excluded = $this->compiled_patterns() !== [] && $this->path_excluded( $this->post_path( $post ) );
 
-		return (bool) apply_filters( 'kntnt_ai_visibility_is_excluded', $excluded, $post );
+		return (bool) apply_filters( 'kntnt_ai_ready_is_excluded', $excluded, $post );
 
 	}
 
@@ -235,7 +235,7 @@ final class Exclusions {
 
 		// Parse the raw text, let developers amend the list, then compile and keep
 		// only the valid patterns.
-		$raw = apply_filters( 'kntnt_ai_visibility_exclusion_patterns', self::split_patterns( ( $this->text_reader )() ) );
+		$raw = apply_filters( 'kntnt_ai_ready_exclusion_patterns', self::split_patterns( ( $this->text_reader )() ) );
 		$compiled = [];
 		foreach ( is_array( $raw ) ? $raw : [] as $line ) {
 			if ( is_string( $line ) && self::is_valid( $line ) ) {

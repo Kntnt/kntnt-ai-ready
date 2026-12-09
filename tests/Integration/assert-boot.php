@@ -17,7 +17,7 @@ declare(strict_types=1);
 require_once '/wordpress/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-$plugin = 'kntnt-ai-visibility/kntnt-ai-visibility.php';
+$plugin = 'kntnt-ai-ready/kntnt-ai-ready.php';
 
 // Exercise the minimum supported major/minor, rather than a newer runtime.
 if ( PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 4 ) {
@@ -30,15 +30,15 @@ if (!is_plugin_active($plugin)) {
 }
 
 // The autoloader must resolve the plugin's own namespace.
-if (!class_exists(Kntnt\Ai_Visibility\Plugin::class)) {
-    throw new RuntimeException('Kntnt\\Ai_Visibility\\Plugin did not autoload.');
+if (!class_exists(Kntnt\Ai_Ready\Plugin::class)) {
+    throw new RuntimeException('Kntnt\\Ai_Ready\\Plugin did not autoload.');
 }
 
 // The singleton must expose the header version, proving the bootstrap ran.
 // Compare against the header read independently rather than a hardcoded
 // literal, so a version bump never breaks this assertion.
 $expected = get_plugin_data(WP_PLUGIN_DIR . '/' . $plugin, false, false)['Version'];
-$version = Kntnt\Ai_Visibility\Plugin::get_version();
+$version = Kntnt\Ai_Ready\Plugin::get_version();
 if ($version === '' || $version !== $expected) {
     throw new RuntimeException("Plugin version mismatch: get_version()='{$version}', header='{$expected}'");
 }
@@ -48,4 +48,4 @@ if ($version === '' || $version !== $expected) {
 // and makes the Playground run exit non-zero); this echo is for human readers
 // of a verbose run. STDERR is intentionally not used — it is a CLI-only
 // constant and is undefined in Playground's web SAPI.
-echo 'KNTNT_AI_VISIBILITY_BOOT_OK PHP ' . PHP_VERSION . "\n";
+echo 'KNTNT_AI_READY_BOOT_OK PHP ' . PHP_VERSION . "\n";

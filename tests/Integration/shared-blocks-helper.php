@@ -8,11 +8,11 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Plugin;
 
 add_filter( 'render_block', static function ( string $html ): string {
     if ( $GLOBALS['shared_blocks_mutating'] ?? false ) {
@@ -31,7 +31,7 @@ add_shortcode( 'shared_blocks_mutate', static function (): string {
     return $html;
 } );
 
-add_filter( 'kntnt_ai_visibility_llms_full_txt', static function ( string $bytes ): string {
+add_filter( 'kntnt_ai_ready_llms_full_txt', static function ( string $bytes ): string {
     if ( get_option( 'shared_blocks_armed' ) === 'full' ) {
         delete_option( 'shared_blocks_armed' );
         $ids = get_option( 'shared_blocks_ids', [] );

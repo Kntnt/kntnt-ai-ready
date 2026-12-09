@@ -16,12 +16,12 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Content_Settings;
-use Kntnt\Ai_Visibility\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Content_Settings;
+use Kntnt\Ai_Ready\Core\Settings\Section;
 
 /**
  * Builds a Content_Settings over a matrix carrying the three R1/R2 columns.
@@ -83,7 +83,7 @@ describe('Content_Settings::section', function (): void {
         ($section->render)();
         $html = (string) ob_get_clean();
 
-        expect($html)->toContain('name="kntnt_ai_visibility[content_types][post][md]"');
+        expect($html)->toContain('name="kntnt_ai_ready[content_types][post][md]"');
         expect($html)->toContain('action=' . Content_Settings::CLEAR_CACHE_ACTION);
         expect($html)->toContain('_wpnonce=NONCE');
     });

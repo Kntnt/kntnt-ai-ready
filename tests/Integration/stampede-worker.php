@@ -8,10 +8,10 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 require dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 

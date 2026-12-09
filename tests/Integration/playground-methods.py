@@ -64,7 +64,7 @@ def head_request(base, path, headers):
 def verify(base):
     """Exercise the form's public HTTP seam after the serving runtime probe."""
     status, _, body = request(
-        base, "/wp-content/plugins/kntnt-ai-visibility/tests/Integration/php-version.php"
+        base, "/wp-content/plugins/kntnt-ai-ready/tests/Integration/php-version.php"
     )
     assert status == 200 and re.fullmatch(rb"8\.4\.[0-9]+", body), body
     print(f"Playground actual PHP runtime: {body.decode()} (8.4 asserted).", flush=True)
@@ -144,7 +144,7 @@ def main():
                 "npx", "--yes", "@wp-playground/cli@3.1.36", "server",
                 "--php=8.4", "--wp=latest", "--workers=1", f"--port={port}",
                 f"--site-url={base}",
-                f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-visibility",
+                f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-ready",
                 f"--blueprint={root}/tests/Integration/methods-blueprint.json",
             ],
             stdout=log,

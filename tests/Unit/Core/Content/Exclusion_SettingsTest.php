@@ -14,9 +14,9 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Exclusion_Settings;
-use Kntnt\Ai_Visibility\Core\Settings\Field;
-use Kntnt\Ai_Visibility\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Content\Exclusion_Settings;
+use Kntnt\Ai_Ready\Core\Settings\Field;
+use Kntnt\Ai_Ready\Core\Settings\Section;
 
 beforeEach(function (): void {
     Functions\when('__')->returnArg();

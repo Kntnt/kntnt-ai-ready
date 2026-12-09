@@ -13,7 +13,7 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Core\Http\Conditional_Request;
+use Kntnt\Ai_Ready\Core\Http\Conditional_Request;
 
 describe('Conditional_Request::is_fresh', function (): void {
 

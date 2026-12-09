@@ -1,4 +1,4 @@
-# kntnt-ai-visibility — agent guide
+# kntnt-ai-ready — agent guide
 
 ## Ground rules (authoritative)
 
@@ -10,7 +10,8 @@ Precedence over any conflicting skill, README or other doc unless the user overr
 
 ## Non-obvious
 
-- Namespace `Kntnt\Ai_Visibility`; slug / text-domain / repo `kntnt-ai-visibility`; option / transient / hook prefix `kntnt_ai_visibility_`; GitHub repo `Kntnt/kntnt-ai-visibility`.
+- Namespace `Kntnt\Ai_Ready`; slug / text-domain / repo `kntnt-ai-ready`; option / transient / hook prefix `kntnt_ai_ready_`; GitHub repo `Kntnt/kntnt-ai-ready`.
+- Formerly Kntnt AI Visibility, renamed without migration (ADR-0014). That name, the `Kntnt/kntnt-ai-visibility` repo and the `ai_visibility`/`aiv` identifiers now belong to a separate measurement product – never reintroduce them here; released `CHANGELOG.md` sections keep the old names on purpose.
 - Classes are `Pascal_Snake_Case`, mapped 1:1 to `classes/<Class_Name>.php` (PSR-4).
 - The PHP 8.4 floor comes from the bundled `kntnt/html-to-markdown` converter (needs `Dom\HTMLDocument`, the native HTML5 parser added in 8.4); owner-controllable – ADR-0001.
 - Four WP-CS deviations are intentional and pinned in `phpcs.xml.dist`; `phpcbf` will not revert them – do not "fix" toward upstream WP-CS (list in `agents.d/coding-standard/wordpress.md`).
@@ -30,5 +31,5 @@ Precedence over any conflicting skill, README or other doc unless the user overr
 - `docs/operations/negotiated-cache.md` — read before deploying or verifying negotiated Markdown with a shared page cache, including purge and before-WordPress bypass checks
 - `docs/spec/llms-txt.md` — concrete Release-2 contracts (llms.txt module + Core extensions: content-type matrix, exact-path router); read before implementing
 - `docs/Charter.md` — product brief, market and the four-step plan
-- `docs/adr/` — the authoritative decisions (ADR-0001 … 0013)
+- `docs/adr/` — the authoritative decisions (ADR-0001 … 0014)
 - `GLOSSARY.md` — domain glossary

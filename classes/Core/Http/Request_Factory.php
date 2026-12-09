@@ -7,15 +7,15 @@
  * esc_url_raw( wp_unslash() ), never sanitize_text_field(), so percent-encoded
  * non-ASCII slugs survive intact for url_to_postid() (docs/spec §4.2).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Http;
+namespace Kntnt\Ai_Ready\Core\Http;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
 
 /**
  * Constructs a Request from $_SERVER and $_GET.

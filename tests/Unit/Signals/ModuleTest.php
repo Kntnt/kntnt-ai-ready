@@ -14,19 +14,19 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown;
-use Kntnt\Ai_Visibility\Core\Settings\Registry as Settings_Registry;
-use Kntnt\Ai_Visibility\Core\Settings\Section;
-use Kntnt\Ai_Visibility\Signals\Module;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown;
+use Kntnt\Ai_Ready\Core\Settings\Registry as Settings_Registry;
+use Kntnt\Ai_Ready\Core\Settings\Section;
+use Kntnt\Ai_Ready\Signals\Module;
 
 beforeEach(function (): void {
     Functions\when('__')->returnArg();

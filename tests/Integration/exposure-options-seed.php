@@ -24,4 +24,4 @@ foreach ( [ 'page', 'other' ] as $name ) {
 	] );
 }
 flush_rewrite_rules();
-delete_option( 'kntnt_ai_visibility' );
+delete_option( 'kntnt_ai_ready' );

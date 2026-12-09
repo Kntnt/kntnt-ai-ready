@@ -9,16 +9,16 @@
  * it contributes a relation for the page, so the Release-3 Link-headers module
  * can reuse the same provider data without this class changing.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Markdown;
+namespace Kntnt\Ai_Ready\Markdown;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Registry;
 
 /**
  * Renders per-page artifact discovery tags on wp_head.

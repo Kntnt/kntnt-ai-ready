@@ -103,7 +103,7 @@ def main():
         "npx", "--yes", "@wp-playground/cli@3.1.36", "server",
         "--php=8.4", "--wp=latest", "--workers=1",
         "--port=" + base.rsplit(":", 1)[1], "--site-url=" + base,
-        "--mount=" + root + ":/wordpress/wp-content/plugins/kntnt-ai-visibility",
+        "--mount=" + root + ":/wordpress/wp-content/plugins/kntnt-ai-ready",
         "--blueprint=" + str(directory / "password-blueprint.json"),
     ]
     worker = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)

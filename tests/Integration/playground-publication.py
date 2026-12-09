@@ -201,7 +201,7 @@ def run(subpath):
     with tempfile.TemporaryFile() as log:
         worker = subprocess.Popen([
             "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
-            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-visibility",
+            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-ready",
             f"--blueprint={root}/tests/Integration/publication-blueprint.json",
         ], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:

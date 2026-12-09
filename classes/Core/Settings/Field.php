@@ -7,13 +7,13 @@
  * untouched; settings only override them (docs/adr/0010). Every field's value
  * is mirrored by a developer filter named from the section and field keys.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Settings;
+namespace Kntnt\Ai_Ready\Core\Settings;
 
 /**
  * One field within a settings section.

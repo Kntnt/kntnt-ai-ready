@@ -7,13 +7,13 @@
  * (docs/adr/0010, the WordPress security rules). Each level takes a message and
  * an optional structured context array.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * Levelled, visitor-silent diagnostics.

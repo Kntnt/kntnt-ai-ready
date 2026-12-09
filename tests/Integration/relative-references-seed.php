@@ -39,7 +39,7 @@ foreach ( [ 'en_GB', 'sv_SE' ] as $locale ) {
 	}
 }
 update_post_meta( $ids['sv_SE']['post'], '_original_post', get_post_meta( $ids['en_GB']['post'], '_original_post', true ) );
-update_option( 'kntnt_ai_visibility', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
+update_option( 'kntnt_ai_ready', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
 update_option( 'kntnt_relative_reference_ids', $ids );
 copy( __DIR__ . '/relative-references-helper.php', WP_CONTENT_DIR . '/mu-plugins/relative-references-helper.php' );
 flush_rewrite_rules();

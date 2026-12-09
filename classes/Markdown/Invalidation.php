@@ -8,16 +8,16 @@
  * (docs/adr/0007, docs/spec §5). Indirect content and language changes flush the
  * whole cache and bump its generation. Core owns exposure settings invalidation.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Markdown;
+namespace Kntnt\Ai_Ready\Markdown;
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Store;
 
 /**
  * Registers and runs the Markdown cache invalidation hooks.
@@ -81,7 +81,7 @@ final class Invalidation {
 		add_action( 'profile_update', [ $this, 'on_profile_update' ], 10, 2 );
 
 		// Integrations signal committed indirect public-body dependency changes.
-		add_action( 'kntnt_ai_visibility_indirect_content_changed', [ $this, 'flush' ] );
+		add_action( 'kntnt_ai_ready_indirect_content_changed', [ $this, 'flush' ] );
 
 	}
 
@@ -163,7 +163,7 @@ final class Invalidation {
 		 * @param list<string> $keys The additional rendered metadata dependencies.
 		 * @param \WP_Post     $post The source whose public representation uses them.
 		 */
-		$keys = apply_filters( 'kntnt_ai_visibility_public_content_meta_keys', [], $post );
+		$keys = apply_filters( 'kntnt_ai_ready_public_content_meta_keys', [], $post );
 		if ( $meta_key === '_thumbnail_id' ) {
 			$this->flush();
 			return;

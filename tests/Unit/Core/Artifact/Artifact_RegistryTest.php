@@ -14,13 +14,13 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact;
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Provider;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
 
 /**
  * Builds a Provider test double whose serve pattern carries the given kind.

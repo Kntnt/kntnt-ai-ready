@@ -8,9 +8,9 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Plugin;
 
 // Let Bogo finish its deferred rewrite lifecycle before returning state.
 add_action( 'wp_loaded', static function (): void {

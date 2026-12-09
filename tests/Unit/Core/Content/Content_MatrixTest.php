@@ -16,8 +16,8 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
 
 /**
  * Builds a matrix with the given saved cell values.
@@ -207,7 +207,7 @@ describe('Content_Matrix::render_table', function (): void {
 
     it('renders a header row of column labels', function (): void {
         ob_start();
-        kntnt_full_matrix()->render_table('kntnt_ai_visibility[content_types]');
+        kntnt_full_matrix()->render_table('kntnt_ai_ready[content_types]');
         $html = (string) ob_get_clean();
 
         expect($html)->toContain('Markdown (.md)');
@@ -217,14 +217,14 @@ describe('Content_Matrix::render_table', function (): void {
 
     it('renders one named checkbox per cell, checked to match the enabled state', function (): void {
         ob_start();
-        kntnt_full_matrix()->render_table('kntnt_ai_visibility[content_types]');
+        kntnt_full_matrix()->render_table('kntnt_ai_ready[content_types]');
         $html = (string) ob_get_clean();
 
         // The defaults: post/md on, post/llms_full off, page/llms_full on.
-        expect($html)->toContain('name="kntnt_ai_visibility[content_types][post][md]"');
-        expect($html)->toContain('name="kntnt_ai_visibility[content_types][page][llms_full]"');
-        expect($html)->toMatch('/name="kntnt_ai_visibility\[content_types\]\[post\]\[md\]"[^>]*checked/');
-        expect($html)->not->toMatch('/name="kntnt_ai_visibility\[content_types\]\[post\]\[llms_full\]"[^>]*checked/');
+        expect($html)->toContain('name="kntnt_ai_ready[content_types][post][md]"');
+        expect($html)->toContain('name="kntnt_ai_ready[content_types][page][llms_full]"');
+        expect($html)->toMatch('/name="kntnt_ai_ready\[content_types\]\[post\]\[md\]"[^>]*checked/');
+        expect($html)->not->toMatch('/name="kntnt_ai_ready\[content_types\]\[post\]\[llms_full\]"[^>]*checked/');
     });
 
 });

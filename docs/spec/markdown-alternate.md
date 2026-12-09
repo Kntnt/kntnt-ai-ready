@@ -20,20 +20,20 @@ The six open forks have been settled by the maintainer; build to these.
 The 1.1 scaffold predates ADR-0007/0010; three comments and two code facts are now stale and must be corrected as the slice lands:
 
 - **Cache is files, not transients.** `install.php`, `uninstall.php` and `Plugin.php` describe the Markdown cache as transients (citing ADR-0001). ADR-0007 settled it as **files under the uploads cache directory**. `Plugin::deactivate()` and `uninstall.php` must clear the **cache directory** (and the cache-version option, §5.4), not the transient rows. The transient-deletion code can go once nothing uses transients.
-- **Option key.** `uninstall.php` deletes `kntnt_ai_visibility_settings`; ADR-0010 fixes the single settings option at **`kntnt_ai_visibility`** (no suffix). Correct the `delete_option()` call.
+- **Option key.** `uninstall.php` deletes `kntnt_ai_ready_settings`; ADR-0010 fixes the single settings option at **`kntnt_ai_ready`** (no suffix). Correct the `delete_option()` call.
 - **Rewrite rules on activation.** `install.php` currently does nothing and says there are no rewrite rules. The Markdown module **registers rewrite rules and flushes once** on activation (§6.2); `install.php` is the wiring point, as its own comment anticipates.
 - **Minor:** the main file header reads `Requires at least: 7.0`. WordPress is at 6.x — verify this is intended and not a typo (non-blocking).
 
 ## 3. Core slice — contracts
 
-Namespaces follow the repo convention (`Kntnt\Ai_Visibility\…`, `Pascal_Snake_Case` classes, PSR-4 under `classes/`). The signatures below are the **committed seams** — designed as if they cannot change (ADR-0006) — refined in detail during TDD.
+Namespaces follow the repo convention (`Kntnt\Ai_Ready\…`, `Pascal_Snake_Case` classes, PSR-4 under `classes/`). The signatures below are the **committed seams** — designed as if they cannot change (ADR-0006) — refined in detail during TDD.
 
 ### 3.1 The module boot contract (`Plugin` ↔ Module)
 
 `Plugin` sees a module only through this thin contract and boots modules in a fixed dependency order. Release 1 has one module; the contract still carries ordering for the roadmap.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 interface Module {
     // Booted once by Plugin, in dependency order, after Core services exist.
@@ -51,7 +51,7 @@ interface Module {
 The **discoverable artifact** is the central abstraction (`CONTEXT.md`). A provider is a *rule, not an enumeration*: one provider covers every eligible page.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 // Value object: one concrete artifact instance. `key` is the stable,
 // path-safe cache key Core derives the cache filename from — never the raw URL.
@@ -89,7 +89,7 @@ One registry, three internal **ISP slices** over a single source of truth (the r
 `Registry::serve_patterns()` returns a concrete list of dedicated patterns, omitting providers whose `serve_pattern()` is null. A query-only provider still participates in matching and discovery; its private cache key does not become a public path.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 interface Registry {
     public function register( Provider $provider ): void;
@@ -105,7 +105,7 @@ interface Registry {
 One file is both the inner cache (skip render+convert) and the outer cache (skip the WordPress lifecycle). The router is the hardened, adversarially-tested heart of the plugin.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
 interface Store {
     public function path_for( Identity $identity ): string; // contained cache path
@@ -117,7 +117,7 @@ interface Store {
 }
 ```
 
-- **Location:** an isolated dir Core alone writes — `wp_upload_dir()['basedir'] . '/kntnt-ai-visibility-cache/'`. Protect it from listing (an `index.html`/deny rule); the webserver may serve `.md` files directly from here via `try_files` (it needs a `.md → text/markdown` mime mapping), but that tier is the server owner's, not ours.
+- **Location:** an isolated dir Core alone writes — `wp_upload_dir()['basedir'] . '/kntnt-ai-ready-cache/'`. Protect it from listing (an `index.html`/deny rule); the webserver may serve `.md` files directly from here via `try_files` (it needs a `.md → text/markdown` mime mapping), but that tier is the server owner's, not ours.
 - **Early serve algorithm** (runs as early as a plugin can — from the main file after the autoloader, before WordPress routing):
   1. Act only on a GET/HEAD whose path matches a registered artifact shape (ends `.md`, or a known singleton path). Otherwise return and let WordPress proceed.
   2. Derive a safe key from the **path only** (query stripped). Validate against a strict whitelist regex; **reject** `..`, encoded traversal (`%2e`, `%2f`, `\`), null bytes, anything outside the allowed character class. Core fixes the base dir and the `.md` extension itself — never reflect the raw URL.
@@ -132,7 +132,7 @@ interface Store {
 The render → convert → front-matter → assemble → cache pipeline is a **Core service**, not module-private, because the llms.txt module (Release 2) concatenates the same per-page Markdown into `llms-full.txt` — never a second HTML render (ADR-0007, `CONTEXT.md`). Designing it as a Core seam now is the committed-roadmap foresight of ADR-0006.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 interface Page_Markdown {
     // The page's Markdown body+front-matter (used directly by the Markdown
@@ -148,7 +148,7 @@ interface Page_Markdown {
 ### 3.6 Settings registry and the logger (ADR-0010)
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Settings;
+namespace Kntnt\Ai_Ready\Core\Settings;
 
 interface Registry {
     // A module contributes one section (fields, defaults, sanitisers); Core
@@ -157,7 +157,7 @@ interface Registry {
 }
 ```
 
-- **One option, `kntnt_ai_visibility`** (array; modules namespace their keys within it). Zero-config: defaults live in code and *work untouched*; settings only override. Developer filters mirror each setting as the programmatic escape hatch (e.g. post-type eligibility).
+- **One option, `kntnt_ai_ready`** (array; modules namespace their keys within it). Zero-config: defaults live in code and *work untouched*; settings only override. Developer filters mirror each setting as the programmatic escape hatch (e.g. post-type eligibility).
 - **Logger:** a minimal interface (`error`/`warning`/`info`/`debug` with a context array), silent toward visitors — diagnostics go to a plugin log / `error_log()`.
 
 ## 4. The Markdown-alternate module
@@ -205,13 +205,13 @@ Mechanics, parity with the reference:
 
 ### 4.3 Generation pipeline (Core Page-Markdown)
 
-1. **Render** the content: `apply_filters( 'the_content', $post->post_content )` supplies the default block and shortcode HTML. Core then applies `kntnt_ai_visibility_public_content_html( string $html, \WP_Post $source ): string` before conversion, allowing an explicit integration to replace or extend that default with the source's actual public theme body. Without an adapter the ordinary pipeline is unchanged. Converter input is body content only; an adapter capturing theme output must exclude navigation, headers and footers. Ensure UTF-8 (decode first if ever not).
+1. **Render** the content: `apply_filters( 'the_content', $post->post_content )` supplies the default block and shortcode HTML. Core then applies `kntnt_ai_ready_public_content_html( string $html, \WP_Post $source ): string` before conversion, allowing an explicit integration to replace or extend that default with the source's actual public theme body. Without an adapter the ordinary pipeline is unchanged. Converter input is body content only; an adapter capturing theme output must exclude navigation, headers and footers. Ensure UTF-8 (decode first if ever not).
 
    Public artifact rendering uses WordPress's anonymous user (`wp_set_current_user(0)`), with cookies, query/form/request data and HTTP authentication credentials hidden. Existing WordPress query objects are cloned with their request query data removed, preserving main-query identity when both globals originally referred to the same query. Content and front-matter filters see this same audience. Caller identity, user globals, query objects, mutable request data and response headers are restored in `finally`, including when a content integration throws. Preview requests (query flags or WordPress preview state) cannot render or materialise public artifacts: autosave content and preview metadata must never enter shared files. The stored-password exclusion applies before rendering and before warm-cache reads. Each page pipeline additionally enters the source context below inside this anonymous audience scope.
 
-   Public publication fails closed when an integration sets `DONOTCACHEPAGE`, invokes `nocache_headers()` or emits the parameterless `kntnt_ai_visibility_public_content_nocache` action during rendering, emits a new private/no-store/no-cache response policy or sets a cookie. An existing `DONOTCACHEPAGE` veto also prevents materialisation and aggregate generation. Its immutable PHP constant stays set; mutable scope observers, request state and header changes are restored. The negotiated inline path's pre-existing transport bypass does not itself invalidate an anonymous, uncached render. HTTP denial is a plain-text 403 with no-store; no per-page or aggregate artifact is written from the refused producer. Integrations that retain their own visitor-specific state must signal this veto rather than publish those bytes as public content. Cache-specific signal translation belongs to site integrations, outside this plugin.
+   Public publication fails closed when an integration sets `DONOTCACHEPAGE`, invokes `nocache_headers()` or emits the parameterless `kntnt_ai_ready_public_content_nocache` action during rendering, emits a new private/no-store/no-cache response policy or sets a cookie. An existing `DONOTCACHEPAGE` veto also prevents materialisation and aggregate generation. Its immutable PHP constant stays set; mutable scope observers, request state and header changes are restored. The negotiated inline path's pre-existing transport bypass does not itself invalidate an anonymous, uncached render. HTTP denial is a plain-text 403 with no-store; no per-page or aggregate artifact is written from the refused producer. Integrations that retain their own visitor-specific state must signal this veto rather than publish those bytes as public content. Cache-specific signal translation belongs to site integrations, outside this plugin.
 
-   **Rendered metadata dependencies:** integrations and shortcodes that consume stored public fields declare their keys through `kntnt_ai_visibility_public_content_meta_keys( array $keys, \WP_Post $source ): array`. The default additional list is empty. Return exact keys such as `public_section` and root/count keys such as `public_sections`, with a non-empty trailing-prefix family such as `public_sections_*` for repeater/flexible-content child fields; only the final `*` has prefix meaning, and a bare `*` is not a family. Declare dependencies from the field schema independently of current stored keys, so a deleted child remains covered. Register this declaration during writer requests as well as front-end rendering and use the supplied source rather than current query state. The declaration controls invalidation only; the explicit public HTML adapter still selects the body and no arbitrary metadata is exposed. Native successful add/update/delete post-meta actions invalidate after the stored value and metadata cache change, including writes after post-save hooks and REST metadata writes. The supplied source is the metadata owner; declare its keys even when another public page consumes those fields. A matching change intentionally uses the existing coordinated whole-cache flush and aggregate generation advancement, covering those other consumers without a dependency index, then rebuilds lazily; in-flight bytes selected before the write refuse through the publication barrier. `_thumbnail_id` is covered without declaration, Bogo `_locale`/`_original_post` retain their language turnover and editor `_edit_lock`/`_edit_last`, revisions and autosaves do not trigger rendered-field turnover. Unrelated undeclared fields leave warm artifacts unchanged.
+   **Rendered metadata dependencies:** integrations and shortcodes that consume stored public fields declare their keys through `kntnt_ai_ready_public_content_meta_keys( array $keys, \WP_Post $source ): array`. The default additional list is empty. Return exact keys such as `public_section` and root/count keys such as `public_sections`, with a non-empty trailing-prefix family such as `public_sections_*` for repeater/flexible-content child fields; only the final `*` has prefix meaning, and a bare `*` is not a family. Declare dependencies from the field schema independently of current stored keys, so a deleted child remains covered. Register this declaration during writer requests as well as front-end rendering and use the supplied source rather than current query state. The declaration controls invalidation only; the explicit public HTML adapter still selects the body and no arbitrary metadata is exposed. Native successful add/update/delete post-meta actions invalidate after the stored value and metadata cache change, including writes after post-save hooks and REST metadata writes. The supplied source is the metadata owner; declare its keys even when another public page consumes those fields. A matching change intentionally uses the existing coordinated whole-cache flush and aggregate generation advancement, covering those other consumers without a dependency index, then rebuilds lazily; in-flight bytes selected before the write refuse through the publication barrier. `_thumbnail_id` is covered without declaration, Bogo `_locale`/`_original_post` retain their language turnover and editor `_edit_lock`/`_edit_last`, revisions and autosaves do not trigger rendered-field turnover. Unrelated undeclared fields leave warm artifacts unchanged.
 
    **Supported source context:** `Page_Markdown::for_post()` runs the complete content, conversion, title and front-matter pipeline inside `Post_Context`. The supplied source is the global post and queried object. An isolated, one-post `WP_Query` is both `$wp_query` and `$wp_the_query`, so `get_queried_object_id()`, `get_the_ID()`, `is_singular($post_type)` and `is_main_query()` describe that source and `in_the_loop()` is true when content integrations begin. Page sources have the page conditional; other supported singular post types have the single conditional. The query contains only source identity/type and WordPress query defaults, with no visitor query variables. Core parses it and enters its Loop with WordPress APIs using the supplied post rather than executing a second source database query. An explicitly supplied `page_for_posts` source is also rendered as singular content; the blog index remains excluded by the routing contract in §3. This is a content-rendering context; Core does not run the canonical page's template or HTTP request lifecycle or promise every canonical request flag.
 
@@ -231,14 +231,14 @@ Mechanics, parity with the reference:
 
 ### 4.3.1 Public theme-body integration
 
-`kntnt_ai_visibility_public_content_html` receives two arguments: the already rendered default HTML and the explicit source `WP_Post`. It runs inside the anonymous audience and source query/Loop/locale scope described above, for every page generation used by `.md`, `?format=markdown`, negotiated inline Markdown and `llms-full.txt`. Warm per-page or aggregate files reuse the resulting bytes; there is no second aggregate renderer. The adapter selects the HTML that a public visitor sees from the theme's actual templates and schema. Stored metadata is never automatically exposed. Internal notes, unpublished sections, membership fields and visitor-captured output must not be returned merely because they exist.
+`kntnt_ai_ready_public_content_html` receives two arguments: the already rendered default HTML and the explicit source `WP_Post`. It runs inside the anonymous audience and source query/Loop/locale scope described above, for every page generation used by `.md`, `?format=markdown`, negotiated inline Markdown and `llms-full.txt`. Warm per-page or aggregate files reuse the resulting bytes; there is no second aggregate renderer. The adapter selects the HTML that a public visitor sees from the theme's actual templates and schema. Stored metadata is never automatically exposed. Internal notes, unpublished sections, membership fields and visitor-captured output must not be returned merely because they exist.
 
 Return a string; `''` is a legitimate successful empty body. An exception from this filter or a non-string result becomes `Core\Public_Content_Rendering_Failed`, is logged silently and produces no materialisation result or new page artifact. A full aggregate aborts rather than publishing a partial document. Both HTTP handlers use the same fixed plain-text, no-store, nosniff `500` policy as conversion failure (§5.2), including bodyless HEAD and no conditional `304`. Rendering failure remains distinguishable from `Core\Markdown_Conversion_Failed`, public refusal (`DomainException`) and unavailable persistence (§5.1). A callback's `DomainException` retains the public-refusal policy. Later requests retry; integrations must propagate failures rather than catch them and return an empty string.
 
 For a theme with an actual `template-parts/public-body.php`, a local adapter can capture that part. The part selects the theme's explicitly published fields and uses the supplied source; replace the example theme and template path with the real integration. Ordinary content can be retained by appending the part, or deliberately replaced when the theme's public body already includes it. The adapter owns any extra state and output buffers it creates, and must restore them on every exit. Core does not infer a theme's field schema or invoke a complete canonical template lifecycle.
 
 ```php
-add_filter( 'kntnt_ai_visibility_public_content_html', static function ( string $html, WP_Post $source ): string {
+add_filter( 'kntnt_ai_ready_public_content_html', static function ( string $html, WP_Post $source ): string {
     if ( get_template() !== 'example-theme' ) {
         return $html;
     }
@@ -270,7 +270,7 @@ On both the cache-serve path (router) and the PHP path:
 - `Link: <canonical-HTML-URL>; rel="canonical"` – the alternate points back at the exact source permalink supplied by WordPress, including its slash policy, query, installation base, language, configured origin and port. Cold, warm, HEAD and conditional responses retain that same URL. The early router reads the quoted `canonical_url` from Core's actual front-matter serialisation, streaming through its closing fence rather than limiting the metadata prefix; large term lists therefore retain the hint. It stops before the body and requires one unambiguous string field. Missing or malformed metadata, unsafe decoded header bytes, another origin or a path outside the installation (including dot segments) omit this optional hint. The router never reconstructs a canonical from an artifact path or key. The HTML stays `rel="canonical"`; the alternate is `rel="alternate"`. Plain query alternates retain their source-aware handler path (§4.2).
 - `X-Content-Type-Options: nosniff`.
 - `Vary: Accept` on the negotiated (`Accept`) path and canonical HTML; combine existing values case-insensitively and retain an existing `*`.
-- `Cache-Control: private, no-store, no-cache, max-age=0, must-revalidate` on negotiated 200 and 304 responses. Establish `DONOTCACHEPAGE` and emit the parameterless `kntnt_ai_visibility_cache_bypass` action before ordinary `plugins_loaded` callbacks. Site integrations register before that hook and own any cache-specific API calls and readiness timing. The action requests a transport bypass; it does not veto public content. Dedicated artifact addresses are recognised through Core’s registered serve patterns before canonical inline negotiation, even when their cache is cold. They retain their own provider’s serving policy and do not inherit the canonical Accept bypass; a genuine third-party publication veto still applies. Dedicated `.md` addresses retain their cache-grade policy. Caches serving before WordPress require explicit configuration and already polluted caches must be purged; follow the [target-site verification procedure](../operations/negotiated-cache.md).
+- `Cache-Control: private, no-store, no-cache, max-age=0, must-revalidate` on negotiated 200 and 304 responses. Establish `DONOTCACHEPAGE` and emit the parameterless `kntnt_ai_ready_cache_bypass` action before ordinary `plugins_loaded` callbacks. Site integrations register before that hook and own any cache-specific API calls and readiness timing. The action requests a transport bypass; it does not veto public content. Dedicated artifact addresses are recognised through Core’s registered serve patterns before canonical inline negotiation, even when their cache is cold. They retain their own provider’s serving policy and do not inherit the canonical Accept bypass; a genuine third-party publication veto still applies. Dedicated `.md` addresses retain their cache-grade policy. Caches serving before WordPress require explicit configuration and already polluted caches must be purged; follow the [target-site verification procedure](../operations/negotiated-cache.md).
 
 ### 4.5 Discovery in Release 1
 
@@ -288,7 +288,7 @@ On both the cache-serve path (router) and the PHP path:
    - A native `wp_block` source (synced pattern or reusable block) is an indirect rendering dependency. Its pre-update, pre-delete, save and status-transition boundaries flush all plugin artifacts and advance the aggregate generation, including dependent per-page Markdown that `llms-full.txt` reuses. This also covers nested `core/block` references. Revisions and autosaves are ignored. Until there is a dependency index, whole-cache invalidation is deliberate; no dependent pages or aggregates are rendered during the mutation, and the next request rebuilds lazily using WordPress's current public block rendering. The coordinated store/version operations also revoke in-flight producers that observed the previous block content ([llms publication contract](llms-txt.md#5-caching-and-invalidation)).
    - These lifecycle guarantees apply after the native WordPress mutation completes. Preventing an already-running producer from publishing an invalidated generation is the separate in-flight publication contract.
    - Indirect changes (theme, menus, translations) bump a **cache-version stamp** held in its *own* option key (per ADR-0010's note – not a key inside the settings array). Core owns [exposure-setting creation, updates and removal](llms-txt.md#61-exposure-option-lifecycle): one version bump and whole-cache flush per relevant option transition, including a first matrix-only save from an absent option and restoration of zero-config defaults.
-   - A **TTL safety net** bounds staleness from changes no hook catches. `Plugin` evaluates `kntnt_ai_visibility_cache_ttl` once per request, defaults to one week and supplies the same numeric lifetime to the early router and the shared page/aggregate materialiser. A file expires only when its age is greater than that lifetime; the exact boundary remains fresh. Zero or negative values disable expiry in both paths. The materialiser checks freshness before and after taking the flight lock, so an early expiry miss cannot revive the old file. Regeneration replaces the bytes and file mtime; content ETags change when the bytes change. Expiry does not bypass authoritative source validation or the publication barrier, and expired bytes are never a failure fallback. Both router and materialiser accept an optional clock for deterministic tests; production uses Unix wall time.
+   - A **TTL safety net** bounds staleness from changes no hook catches. `Plugin` evaluates `kntnt_ai_ready_cache_ttl` once per request, defaults to one week and supplies the same numeric lifetime to the early router and the shared page/aggregate materialiser. A file expires only when its age is greater than that lifetime; the exact boundary remains fresh. Zero or negative values disable expiry in both paths. The materialiser checks freshness before and after taking the flight lock, so an early expiry miss cannot revive the old file. Regeneration replaces the bytes and file mtime; content ETags change when the bytes change. Expiry does not bypass authoritative source validation or the publication barrier, and expired bytes are never a failure fallback. Both router and materialiser accept an optional clock for deterministic tests; production uses Unix wall time.
 5. **Single-flight:** lazy regeneration has a stampede risk – guard generation with the installation-scoped, stable per-kind lock described in [llms §3.3](llms-txt.md#33-single-flight-materialiser--core). Concurrent misses re-check the cache under exclusion; lock resources remain bounded across changing keys and versions. Unavailable exclusion permits only current validated uncached bytes, without persistence.
 
 ### 5.1 Unavailable persistence
@@ -311,14 +311,14 @@ The dedicated, query-form and negotiated inline HTTP paths, and the full aggrega
 
 Successful WordPress updates to `blogname` or `blogdescription` invalidate the site headers in both aggregates. A successful `profile_update` invalidates author front-matter when the stored `display_name` changes; changes to other profile fields leave artifacts intact. These known dependencies use the existing coordinated whole-cache flush and aggregate version advancement, keeping non-versioned page files and all public consumers consistent without eagerly enumerating or regenerating sources. Existing taxonomy, permalink, front-page and Bogo invalidation remains in effect.
 
-An integration signals a committed indirect public-body change with the zero-argument action `do_action( 'kntnt_ai_visibility_indirect_content_changed' )`. This uses the same whole-cache turnover and publication barrier. Register dependency adapters during writer requests as well as front-end requests and signal after the final successful write. Declare the actual public dependencies selected by the [public theme-body integration](#431-public-theme-body-integration), including values owned by non-viewable records or global options. Select exact relevant options or dependency identities rather than treating every option write as a rendering change. Rebuilds stay lazy; a producer that selected bytes before the signal cannot publish them after it, including a re-entrant signal from inside rendering.
+An integration signals a committed indirect public-body change with the zero-argument action `do_action( 'kntnt_ai_ready_indirect_content_changed' )`. This uses the same whole-cache turnover and publication barrier. Register dependency adapters during writer requests as well as front-end requests and signal after the final successful write. Declare the actual public dependencies selected by the [public theme-body integration](#431-public-theme-body-integration), including values owned by non-viewable records or global options. Select exact relevant options or dependency identities rather than treating every option write as a rendering change. Rebuilds stay lazy; a producer that selected bytes before the signal cannot publish them after it, including a re-entrant signal from inside rendering.
 
 For a curated-resource list that consumes a WordPress menu as body content, map the final native menu-item event for that declared menu into the action. Register equivalent post-write signals for any other writer the integration supports, such as assigning its menu location, deleting a dependency or publishing a translation catalogue. Catalogue loaders run on ordinary requests, so signal catalogue publication rather than each `load_textdomain()` read. The integration owns this declaration and writer mapping; the plugin does not infer a theme's menu or translation storage from rendered HTML.
 
 ```php
 add_action( 'wp_update_nav_menu_item', static function ( int $menu_id ): void {
     if ( $menu_id === (int) get_option( 'example_public_resource_menu' ) ) {
-        do_action( 'kntnt_ai_visibility_indirect_content_changed' );
+        do_action( 'kntnt_ai_ready_indirect_content_changed' );
     }
 } );
 ```
@@ -333,13 +333,13 @@ The framework is not an empty shell — the Markdown module contributes a real s
 - **Archives/taxonomies opt-in** — default **off**; turning it on widens scope beyond singular content (the provider gains those identities).
 - **Clear-cache action** — a button that calls `Store::flush_all()` / bumps the cache-version.
 
-All under `kntnt_ai_visibility`; every field mirrored by a filter.
+All under `kntnt_ai_ready`; every field mirrored by a filter.
 
 ## 7. Activation / deactivation / uninstall
 
 - **Activation (`install.php`):** register the Markdown rewrite rules, then `flush_rewrite_rules()` once.
-- **Deactivation (`Plugin::deactivate()`):** detach both modules' `init` rewrite registration and remove their exact owned pattern/target pairs from `WP_Rewrite` before flushing. Keep unrelated entries, including another owner's replacement of an overlapping pattern. If deactivation precedes `wp_loaded`, defer the flush until WordPress has constructed its rewrite object and all remaining owners have registered their rules. The persisted pretty-permalink rules then contain no `markdown_request` or `kntnt_aiv_llms` targets; former dedicated paths become ordinary missing paths rather than stale marker aliases of the home. **Clear the whole cache directory** and preserve the settings option. Reactivation registers the current rules through `install.php` and flushes once. In plain mode WordPress persists an empty rewrite set: native source query URLs continue to serve their ordinary HTML when the plugin is inactive, with `format` ignored; no synthetic `.md` paths are introduced. WordPress's own handling of unknown paths in plain mode is unchanged. These lifecycle operations are per site; network-wide activation/deactivation and cross-site cache cleanup are not implemented or claimed.
-- **Uninstall (`uninstall.php`):** delete the `kntnt_ai_visibility` option **and** the cache-version option, and remove the cache directory. Drop the stale `kntnt_ai_visibility_settings` deletion and the transient sweep once nothing writes them.
+- **Deactivation (`Plugin::deactivate()`):** detach both modules' `init` rewrite registration and remove their exact owned pattern/target pairs from `WP_Rewrite` before flushing. Keep unrelated entries, including another owner's replacement of an overlapping pattern. If deactivation precedes `wp_loaded`, defer the flush until WordPress has constructed its rewrite object and all remaining owners have registered their rules. The persisted pretty-permalink rules then contain no `markdown_request` or `kntnt_ai_ready_llms` targets; former dedicated paths become ordinary missing paths rather than stale marker aliases of the home. **Clear the whole cache directory** and preserve the settings option. Reactivation registers the current rules through `install.php` and flushes once. In plain mode WordPress persists an empty rewrite set: native source query URLs continue to serve their ordinary HTML when the plugin is inactive, with `format` ignored; no synthetic `.md` paths are introduced. WordPress's own handling of unknown paths in plain mode is unchanged. These lifecycle operations are per site; network-wide activation/deactivation and cross-site cache cleanup are not implemented or claimed.
+- **Uninstall (`uninstall.php`):** delete the `kntnt_ai_ready` option **and** the cache-version option, and remove the cache directory. Drop the stale `kntnt_ai_ready_settings` deletion and the transient sweep once nothing writes them.
 
 ## 8. Testing strategy (ADR-0004)
 

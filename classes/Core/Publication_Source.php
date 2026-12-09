@@ -2,16 +2,16 @@
 /**
  * Checks queued sources, eligibility and complete identities before publication.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact;
 
 /**
  * Reads publication state independently of request and persistent WP caches.

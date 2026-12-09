@@ -1,4 +1,4 @@
-# Kntnt AI Visibility
+# Kntnt AI Ready
 
 The plugin makes a content site's pages discoverable, readable and usable by AI agents: it exposes non-HTML representations of the content and advertises them through web standards. This glossary fixes the language the design uses for those representations and the machinery that produces them. It is a glossary, not a spec – architecture and implementation decisions live in `docs/adr/`.
 

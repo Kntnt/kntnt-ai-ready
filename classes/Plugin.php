@@ -7,37 +7,37 @@
  * It boots the four content modules (Markdown, llms.txt, Link headers, Content
  * Signals) against the Core service graph.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility;
+namespace Kntnt\Ai_Ready;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Content_Settings;
-use Kntnt\Ai_Visibility\Core\Content\Exclusion_Settings;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Content\Exposure_Invalidation;
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Http\Request_Factory;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Core\Settings\Settings;
-use Kntnt\Ai_Visibility\Core\Site_Url;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Content_Settings;
+use Kntnt\Ai_Ready\Core\Content\Exclusion_Settings;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Content\Exposure_Invalidation;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Http\Request_Factory;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Settings\Settings;
+use Kntnt\Ai_Ready\Core\Site_Url;
 use LogicException;
 
 /**
- * Singleton entry point for the Kntnt AI Visibility plugin.
+ * Singleton entry point for the Kntnt AI Ready plugin.
  *
  * Constructed once by get_instance(); the constructor instantiates every
  * component in dependency order and registers its WordPress hooks, so the
@@ -57,7 +57,7 @@ final class Plugin {
 	private static ?self $instance = null;
 
 	/**
-	 * Absolute path to the main plugin file (kntnt-ai-visibility.php).
+	 * Absolute path to the main plugin file (kntnt-ai-ready.php).
 	 *
 	 * Set once during bootstrap and consumed by get_plugin_file(),
 	 * get_plugin_data(), get_slug(), and get_plugin_dir().
@@ -103,7 +103,7 @@ final class Plugin {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param string $plugin_file Absolute path to kntnt-ai-visibility.php.
+	 * @param string $plugin_file Absolute path to kntnt-ai-ready.php.
 	 *                            Ignored on calls after the first.
 	 * @return self
 	 */
@@ -130,7 +130,7 @@ final class Plugin {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @return string Absolute path to kntnt-ai-visibility.php.
+	 * @return string Absolute path to kntnt-ai-ready.php.
 	 */
 	public static function get_plugin_file(): string {
 		return self::$plugin_file;
@@ -201,7 +201,7 @@ final class Plugin {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @return string The slug, e.g. 'kntnt-ai-visibility'.
+	 * @return string The slug, e.g. 'kntnt-ai-ready'.
 	 */
 	public static function get_slug(): string {
 		return basename( self::$plugin_file, '.php' );
@@ -273,7 +273,7 @@ final class Plugin {
 		$settings->register();
 		$artifacts = new Artifact_Registry();
 		$store = new File_Store( static fn(): string => self::cache_dir(), $logger );
-		$ttl = apply_filters( 'kntnt_ai_visibility_cache_ttl', WEEK_IN_SECONDS );
+		$ttl = apply_filters( 'kntnt_ai_ready_cache_ttl', WEEK_IN_SECONDS );
 		$single_flight = new Single_Flight(
 			$store,
 			ttl: is_numeric( $ttl ) ? (int) $ttl : WEEK_IN_SECONDS,
@@ -305,7 +305,7 @@ final class Plugin {
 		$exclusions = new Exclusions( static fn(): string => self::exclusion_patterns_option(), static fn(): string => Site_Url::home() );
 		$eligibility = new Eligibility( $matrix, $exclusions );
 		$markdown_alternate = new Markdown_Alternate();
-		$publication_source = new \Kntnt\Ai_Visibility\Core\Publication_Source(
+		$publication_source = new \Kntnt\Ai_Ready\Core\Publication_Source(
 			static fn(): Eligibility => new Eligibility(
 				$matrix,
 				new Exclusions( static fn(): string => self::exclusion_patterns_option(), static fn(): string => Site_Url::home() ),
@@ -372,14 +372,14 @@ final class Plugin {
 			? $uploads['basedir']
 			: WP_CONTENT_DIR . '/uploads';
 
-		return $base . '/kntnt-ai-visibility-cache';
+		return $base . '/kntnt-ai-ready-cache';
 
 	}
 
 	/**
 	 * Reads the saved content-type matrix slice from the single option.
 	 *
-	 * The matrix lives under `content_types` in the `kntnt_ai_visibility` option;
+	 * The matrix lives under `content_types` in the `kntnt_ai_ready` option;
 	 * an unsaved install returns an empty matrix so the column defaults apply
 	 * (docs/spec/llms-txt.md §6).
 	 *
@@ -390,7 +390,7 @@ final class Plugin {
 	private static function content_types_option(): array {
 
 		// Resolve the option, then the namespaced slice, defaulting both to empty.
-		$option = get_option( 'kntnt_ai_visibility', [] );
+		$option = get_option( 'kntnt_ai_ready', [] );
 		$slice = is_array( $option ) && isset( $option['content_types'] ) ? $option['content_types'] : [];
 
 		// Keep only string-keyed entries (post-type slugs) so the matrix reader
@@ -410,7 +410,7 @@ final class Plugin {
 	 * Reads the saved path-exclusion patterns from the single option.
 	 *
 	 * The patterns live as newline-separated text under `exclusions.paths` in the
-	 * `kntnt_ai_visibility` option; an unsaved install returns an empty string so
+	 * `kntnt_ai_ready` option; an unsaved install returns an empty string so
 	 * no path is excluded (pure zero-config).
 	 *
 	 * @since 0.5.0
@@ -420,7 +420,7 @@ final class Plugin {
 	private static function exclusion_patterns_option(): string {
 
 		// Resolve the option, then the namespaced slice, defaulting both to empty.
-		$option = get_option( 'kntnt_ai_visibility', [] );
+		$option = get_option( 'kntnt_ai_ready', [] );
 		$slice = is_array( $option ) && isset( $option[ Exclusion_Settings::SECTION_ID ] ) && is_array( $option[ Exclusion_Settings::SECTION_ID ] )
 			? $option[ Exclusion_Settings::SECTION_ID ]
 			: [];

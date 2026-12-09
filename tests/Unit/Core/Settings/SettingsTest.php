@@ -14,16 +14,16 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Settings\Field;
-use Kntnt\Ai_Visibility\Core\Settings\Section;
-use Kntnt\Ai_Visibility\Core\Settings\Settings;
+use Kntnt\Ai_Ready\Core\Settings\Field;
+use Kntnt\Ai_Ready\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Settings\Settings;
 
 /**
  * Builds a registry holding one 'markdown' section with two typed fields.
  */
 function kntnt_test_settings(): Settings
 {
-    $settings = new Settings('kntnt_ai_visibility');
+    $settings = new Settings('kntnt_ai_ready');
     $settings->register_section(new Section('markdown', 'Markdown', [
         new Field('include_archives', 'Include archives', 'checkbox', false, static fn($v): bool => (bool) $v),
         new Field('post_types', 'Post types', 'post_types', [], static fn($v): array => array_values(array_filter((array) $v, 'is_string'))),
@@ -51,7 +51,7 @@ describe('Settings::value', function (): void {
     it('lets the developer filter override the resolved value', function (): void {
         Functions\when('get_option')->justReturn([]);
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_markdown_post_types' ? ['page'] : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_markdown_post_types' ? ['page'] : $value,
         );
 
         expect(kntnt_test_settings()->value('markdown', 'post_types'))->toBe(['page']);
@@ -99,7 +99,7 @@ describe('Settings::sanitize', function (): void {
     it('routes a custom section through its own slice sanitiser', function (): void {
         // A custom section (e.g. the content-type matrix) owns a 2-level slice the
         // flat field model cannot express, so the registry hands it the whole slice.
-        $settings = new Settings('kntnt_ai_visibility');
+        $settings = new Settings('kntnt_ai_ready');
         $settings->register_section(new Section(
             'content_types',
             'Content types',
@@ -186,10 +186,10 @@ describe('Settings::register and add_page', function (): void {
             $args = $a;
         });
 
-        (new Settings('kntnt_ai_visibility', 'kntnt-ai-visibility', 'AI Visibility'))->add_page();
+        (new Settings('kntnt_ai_ready', 'kntnt-ai-ready', 'AI Ready'))->add_page();
 
         expect($args[2])->toBe('manage_options');
-        expect($args[3])->toBe('kntnt-ai-visibility');
+        expect($args[3])->toBe('kntnt-ai-ready');
     });
 
 });
@@ -220,7 +220,7 @@ describe('Settings::register_wp_settings', function (): void {
             $field_cbs[$id] = $cb;
         });
 
-        $settings = new Settings('kntnt_ai_visibility');
+        $settings = new Settings('kntnt_ai_ready');
         $settings->register_section(new Section('markdown', 'Markdown', [
             new Field('flag', 'Flag', 'checkbox', true, static fn($v): bool => (bool) $v, 'Flag help'),
             new Field('name', 'Name', 'text', 'x', static fn($v): string => (string) $v),
@@ -235,9 +235,9 @@ describe('Settings::register_wp_settings', function (): void {
 
         $settings->register_wp_settings();
 
-        expect($option)->toBe('kntnt_ai_visibility');
-        expect($sections)->toContain('kntnt_ai_visibility_markdown');
-        expect($sections)->toContain('kntnt_ai_visibility_content_types');
+        expect($option)->toBe('kntnt_ai_ready');
+        expect($sections)->toContain('kntnt_ai_ready_markdown');
+        expect($sections)->toContain('kntnt_ai_ready_content_types');
 
         // Invoking the captured callbacks exercises the field renderer (checkbox
         // with help text, then text) and the custom section's own renderer.
@@ -252,7 +252,7 @@ describe('Settings::register_wp_settings', function (): void {
         expect((string) ob_get_clean())->toContain('type="text"');
 
         ob_start();
-        ($section_cbs['kntnt_ai_visibility_content_types'])();
+        ($section_cbs['kntnt_ai_ready_content_types'])();
         expect((string) ob_get_clean())->toContain('MATRIX');
     });
 
@@ -266,7 +266,7 @@ describe('Settings::register_wp_settings', function (): void {
             $field_cbs[$id] = $cb;
         });
 
-        $settings = new Settings('kntnt_ai_visibility');
+        $settings = new Settings('kntnt_ai_ready');
         $settings->register_section(new Section('markdown', static fn(): string => 'Markdown', [
             new Field(
                 'flag',
@@ -294,7 +294,7 @@ describe('Settings::register_wp_settings', function (): void {
             $field_cbs[$id] = $cb;
         });
 
-        $settings = new Settings('kntnt_ai_visibility');
+        $settings = new Settings('kntnt_ai_ready');
         $settings->register_section(new Section('markdown', 'Markdown', [
             new Field('cpt', 'CPT', 'custom', '', static fn($v) => $v, '', static function ($value, string $name): void {
                 printf('CUSTOM:%s', $name);
@@ -304,7 +304,7 @@ describe('Settings::register_wp_settings', function (): void {
 
         ob_start();
         ($field_cbs['markdown_cpt'])();
-        expect((string) ob_get_clean())->toContain('CUSTOM:kntnt_ai_visibility[markdown][cpt]');
+        expect((string) ob_get_clean())->toContain('CUSTOM:kntnt_ai_ready[markdown][cpt]');
     });
 
 });
@@ -328,11 +328,11 @@ describe('Settings::render_page', function (): void {
         Functions\when('submit_button')->justReturn(null);
 
         ob_start();
-        (new Settings('kntnt_ai_visibility', 'kntnt-ai-visibility', 'AI Visibility'))->render_page();
+        (new Settings('kntnt_ai_ready', 'kntnt-ai-ready', 'AI Ready'))->render_page();
         $html = (string) ob_get_clean();
 
         expect($html)->toContain('<form action="options.php" method="post">');
-        expect($html)->toContain('AI Visibility');
+        expect($html)->toContain('AI Ready');
     });
 
 });

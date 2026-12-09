@@ -30,13 +30,13 @@ add_action( 'wp_loaded', static function (): void {
 		flush_rewrite_rules();
 	}
 	if ( $action !== 'state' ) {
-		( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() ) )->flush_all();
+		( new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() ) )->flush_all();
 	}
 	$sources = [];
 	foreach ( get_option( 'kntnt_slash_ids', [] ) as $locale => $roles ) {
 		foreach ( $roles as $role => $id ) {
 			$post = get_post( $id );
-			$sources[] = [ 'id' => $id, 'role' => $role, 'locale' => $locale, 'alternate' => ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->url_for( $post ) ];
+			$sources[] = [ 'id' => $id, 'role' => $role, 'locale' => $locale, 'alternate' => ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->url_for( $post ) ];
 		}
 	}
 	header( 'Content-Type: application/json' );

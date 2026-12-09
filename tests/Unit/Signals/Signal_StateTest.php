@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Signals\Signal_State;
+use Kntnt\Ai_Ready\Signals\Signal_State;
 
 describe('Signal_State::directive_value', function (): void {
 

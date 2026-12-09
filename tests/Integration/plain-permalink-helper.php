@@ -31,7 +31,7 @@ add_action( 'wp_loaded', static function (): void {
 
     // Cache-order tests start empty; Bogo's filter-policy fixture needs a purge.
     if ( in_array( $action, [ 'flush', 'explicit', 'implicit' ], true ) ) {
-        ( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() ) )->flush_all();
+        ( new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() ) )->flush_all();
     }
 
     // IDs are fixture observations; expected paths and bodies live in the probe.

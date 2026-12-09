@@ -7,13 +7,13 @@
  * module's boot() registers its artifact provider(s), settings section and
  * WordPress hooks; it never reaches into another module.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * A bootable feature module.

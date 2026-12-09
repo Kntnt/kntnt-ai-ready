@@ -99,7 +99,7 @@ def unsupported(base, path):
 
 def verify(base, ids):
     """Verify all supported forms, discovery, aggregates and native transitions."""
-    status, _, runtime = request(base, "/wp-content/plugins/kntnt-ai-visibility/tests/Integration/php-version.php")
+    status, _, runtime = request(base, "/wp-content/plugins/kntnt-ai-ready/tests/Integration/php-version.php")
     assert status == 200 and re.fullmatch(rb"8\.4\.[0-9]+", runtime), runtime
     print(f"Playground actual PHP runtime: {runtime.decode()} (8.4 asserted); home {base}.", flush=True)
     markdown(base, f"/?page_id={ids['en_GB']['index']}&format=markdown", "index", "en_GB")
@@ -191,7 +191,7 @@ def run(subpath):
     with tempfile.TemporaryFile() as log:
         worker = subprocess.Popen([
             "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
-            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-visibility",
+            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-ready",
             f"--blueprint={root}/tests/Integration/plain-permalink-blueprint.json",
         ], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:

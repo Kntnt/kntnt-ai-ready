@@ -5,7 +5,7 @@
         { "step": "setSiteLanguage", "language": "sv_SE" },
         { "step": "setSiteLanguage", "language": "en_GB" },
         { "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://downloads.wordpress.org/plugin/bogo.3.9.3.zip" } },
-        { "step": "activatePlugin", "pluginPath": "kntnt-ai-visibility/kntnt-ai-visibility.php" },
-        { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-visibility/tests/Integration/source-context-seed.php';" }
+        { "step": "activatePlugin", "pluginPath": "kntnt-ai-ready/kntnt-ai-ready.php" },
+        { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-ready/tests/Integration/source-context-seed.php';" }
     ]
 }

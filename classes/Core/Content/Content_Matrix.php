@@ -12,13 +12,13 @@
  * be served. The matrix owns its own sanitiser and table renderer, both of which
  * walk the registered rows x columns rather than any submitted shape.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
 /**
  * Composes capability columns and resolves the content-type matrix.
@@ -198,7 +198,7 @@ final class Content_Matrix implements Content_Types {
 	 *
 	 * @since 0.2.0
 	 *
-	 * @param string $name_prefix The form-name prefix, e.g. 'kntnt_ai_visibility[content_types]'.
+	 * @param string $name_prefix The form-name prefix, e.g. 'kntnt_ai_ready[content_types]'.
 	 * @return void
 	 */
 	public function render_table( string $name_prefix ): void {

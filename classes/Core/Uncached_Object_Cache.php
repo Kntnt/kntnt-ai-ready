@@ -2,13 +2,13 @@
 /**
  * Cache bypass used only while checking authoritative publication state.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * Misses reads and discards writes without touching a persistent cache backend.

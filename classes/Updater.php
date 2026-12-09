@@ -5,16 +5,16 @@
  * Hooks into the WordPress update transient to check for new releases on the
  * plugin's GitHub repository and present them in the admin UI. The target
  * repository is derived from the Plugin URI header, so this class is pointed at
- * Kntnt/kntnt-ai-visibility without any hard-coded slug (see docs/adr/0003 and
+ * Kntnt/kntnt-ai-ready without any hard-coded slug (see docs/adr/0003 and
  * docs/adr/0013 — the release asset is identified by content type, not name).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility;
+namespace Kntnt\Ai_Ready;
 
 /**
  * Handles checking for plugin updates from GitHub.
@@ -124,7 +124,7 @@ final class Updater {
 	private function get_latest_github_release( string $repo ): ?array {
 
 		// Serve from the site transient when a previously decoded response exists.
-		$cached = get_site_transient( 'kntnt_ai_visibility_update_check' );
+		$cached = get_site_transient( 'kntnt_ai_ready_update_check' );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
@@ -145,9 +145,9 @@ final class Updater {
 		}
 
 		// Cache only successful decodes; failures are not worth caching.
-		$filtered = apply_filters( 'kntnt_ai_visibility_update_check_ttl', 6 * HOUR_IN_SECONDS );
+		$filtered = apply_filters( 'kntnt_ai_ready_update_check_ttl', 6 * HOUR_IN_SECONDS );
 		$ttl      = max( 1, is_int( $filtered ) ? $filtered : 6 * HOUR_IN_SECONDS );
-		set_site_transient( 'kntnt_ai_visibility_update_check', $decoded, $ttl );
+		set_site_transient( 'kntnt_ai_ready_update_check', $decoded, $ttl );
 
 		return $decoded;
 

@@ -17,10 +17,10 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
 
 beforeEach(function (): void {
     Functions\when('wp_mkdir_p')->alias(static fn(string $dir): bool => is_dir($dir) || mkdir($dir, 0777, true));
@@ -34,7 +34,7 @@ beforeEach(function (): void {
     $store = kntnt_test_file_store(fn(): string => $this->base);
 
     // A registry whose only allowlisted shape is the Markdown `.md` suffix.
-    $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+    $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
     $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
 
     $this->router = new Serve_Router($store, $registry);
@@ -89,7 +89,7 @@ describe('Serve_Router::resolve — subdirectory install', function (): void {
 
     it('refuses an existing artifact outside the configured home base', function (): void {
         $store = kntnt_test_file_store(fn(): string => $this->base);
-        $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+        $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
         $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
         $router = new Serve_Router($store, $registry, null, 0, null, fn(): string => '/blog');
 
@@ -100,7 +100,7 @@ describe('Serve_Router::resolve — subdirectory install', function (): void {
 
     it('strips the home base path before deriving the key', function (): void {
         $store = kntnt_test_file_store(fn(): string => $this->base);
-        $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+        $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
         $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
         $router = new Serve_Router($store, $registry, null, 0, null, fn(): string => '/blog');
 
@@ -112,7 +112,7 @@ describe('Serve_Router::resolve — subdirectory install', function (): void {
 
     it('still rejects traversal once the base is stripped', function (): void {
         $store = kntnt_test_file_store(fn(): string => $this->base);
-        $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+        $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
         $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
         $router = new Serve_Router($store, $registry, null, 0, null, fn(): string => '/blog');
 
@@ -144,7 +144,7 @@ describe('Serve_Router::resolve — refusals', function (): void {
 
     it('serves nothing when no provider allowlists the shape', function (): void {
         $store = kntnt_test_file_store(fn(): string => $this->base);
-        $empty = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+        $empty = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
         $empty->shouldReceive('serve_patterns')->andReturn([]);
         $router = new Serve_Router($store, $empty);
 
@@ -173,7 +173,7 @@ describe('Serve_Router::resolve — refusals', function (): void {
 
     it('treats a cache file older than the TTL as a miss', function (): void {
         $store = kntnt_test_file_store(fn(): string => $this->base);
-        $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+        $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
         $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
         // A clock 200s ahead of the file, with a 100s TTL, makes the file stale.
         $mtime = (int) filemtime($this->base . '/markdown-alternate/about/team.md');
@@ -184,7 +184,7 @@ describe('Serve_Router::resolve — refusals', function (): void {
 
     it('serves a cache file within the TTL', function (): void {
         $store = kntnt_test_file_store(fn(): string => $this->base);
-        $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+        $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
         $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
         $mtime = (int) filemtime($this->base . '/markdown-alternate/about/team.md');
         $router = new Serve_Router($store, $registry, null, 100, fn(): int => $mtime + 50);

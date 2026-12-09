@@ -6,15 +6,15 @@
  * developer filter override, sanitises a submitted settings slice, and builds the
  * custom "AI usage" settings section (three tri-state selects + inline warnings).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.4.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
-use Kntnt\Ai_Visibility\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Settings\Section;
 
 /**
  * Resolves and sanitises the content-signal policy and builds the settings section.
@@ -39,7 +39,7 @@ final class Settings {
 	 *
 	 * @var string
 	 */
-	public const FILTER = 'kntnt_ai_visibility_content_signals';
+	public const FILTER = 'kntnt_ai_ready_content_signals';
 
 	/**
 	 * The option key that stores all plugin settings.
@@ -48,7 +48,7 @@ final class Settings {
 	 *
 	 * @var string
 	 */
-	private const OPTION_KEY = 'kntnt_ai_visibility';
+	private const OPTION_KEY = 'kntnt_ai_ready';
 
 	/**
 	 * The canonical default state for each signal key.
@@ -156,7 +156,7 @@ final class Settings {
 
 		return new Section(
 			self::SECTION_ID,
-			static fn(): string => __( 'AI usage', 'kntnt-ai-visibility' ),
+			static fn(): string => __( 'AI usage', 'kntnt-ai-ready' ),
 			render: function () use ( $settings ): void {
 				$settings->render_section();
 			},
@@ -185,7 +185,7 @@ final class Settings {
 			'<p class="description">%s</p>',
 			esc_html__(
 				'These settings declare your AI-usage preferences as advisory Content-Signal directives in robots.txt. They are not enforced by law but signal your intent to AI crawlers and aggregators.',
-				'kntnt-ai-visibility',
+				'kntnt-ai-ready',
 			),
 		);
 
@@ -201,33 +201,33 @@ final class Settings {
 		$this->render_signal(
 			$prefix,
 			'search',
-			__( 'Search', 'kntnt-ai-visibility' ),
+			__( 'Search', 'kntnt-ai-ready' ),
 			$policy->search,
 			__(
 				'Controls whether your content appears in normal search results. Disabling may remove you from Google and other search engines.',
-				'kntnt-ai-visibility',
+				'kntnt-ai-ready',
 			),
 		);
 
 		$this->render_signal(
 			$prefix,
 			'ai_input',
-			__( 'AI input', 'kntnt-ai-visibility' ),
+			__( 'AI input', 'kntnt-ai-ready' ),
 			$policy->ai_input,
 			__(
 				'Allows AI to use your content to answer questions — the core purpose of this plugin.',
-				'kntnt-ai-visibility',
+				'kntnt-ai-ready',
 			),
 		);
 
 		$this->render_signal(
 			$prefix,
 			'ai_train',
-			__( 'AI training', 'kntnt-ai-visibility' ),
+			__( 'AI training', 'kntnt-ai-ready' ),
 			$policy->ai_train,
 			__(
 				'Defer leaves training to prevailing law and practice; in many jurisdictions that is effectively tacit permission. Allow grants it explicitly, Disallow reserves it explicitly.',
-				'kntnt-ai-visibility',
+				'kntnt-ai-ready',
 			),
 		);
 
@@ -243,7 +243,7 @@ final class Settings {
 	 *
 	 * @since 0.4.0
 	 *
-	 * @param string       $prefix  The form-name prefix (e.g. "kntnt_ai_visibility[content_signals]").
+	 * @param string       $prefix  The form-name prefix (e.g. "kntnt_ai_ready[content_signals]").
 	 * @param string       $key     The signal option key (e.g. "search").
 	 * @param string       $label   The human-readable signal label.
 	 * @param Signal_State $current The currently effective state.
@@ -260,9 +260,9 @@ final class Settings {
 
 		// Each option: value => label.
 		$options = [
-			Signal_State::Grant->value   => __( 'Allow', 'kntnt-ai-visibility' ),
-			Signal_State::Reserve->value => __( 'Disallow', 'kntnt-ai-visibility' ),
-			Signal_State::Defer->value   => __( 'Defer to law and practice', 'kntnt-ai-visibility' ),
+			Signal_State::Grant->value   => __( 'Allow', 'kntnt-ai-ready' ),
+			Signal_State::Reserve->value => __( 'Disallow', 'kntnt-ai-ready' ),
+			Signal_State::Defer->value   => __( 'Defer to law and practice', 'kntnt-ai-ready' ),
 		];
 
 		// Open the table row with the label and select.
@@ -317,10 +317,10 @@ final class Settings {
 		if ( $policy->search === Signal_State::Reserve ) {
 			printf(
 				'<div class="notice notice-error inline"><p><strong>%s</strong> %s</p></div>',
-				esc_html__( 'Warning:', 'kntnt-ai-visibility' ),
+				esc_html__( 'Warning:', 'kntnt-ai-ready' ),
 				esc_html__(
 					'Setting Search to Disallow may remove your site from search results and may be ignored by crawlers. Use the noindex directive (via your SEO plugin or Settings → Reading) instead.',
-					'kntnt-ai-visibility',
+					'kntnt-ai-ready',
 				),
 			);
 		}
@@ -331,7 +331,7 @@ final class Settings {
 				'<div class="notice notice-warning inline"><p>%s</p></div>',
 				esc_html__(
 					'Note: Allowing search via this directive may conflict with a noindex directive set elsewhere. The noindex directive takes precedence.',
-					'kntnt-ai-visibility',
+					'kntnt-ai-ready',
 				),
 			);
 		}
@@ -342,7 +342,7 @@ final class Settings {
 				'<div class="notice notice-warning inline"><p>%s</p></div>',
 				esc_html__(
 					'Note: Disallowing AI input works against the purpose of this plugin, which is to make your content available to AI agents.',
-					'kntnt-ai-visibility',
+					'kntnt-ai-ready',
 				),
 			);
 		}

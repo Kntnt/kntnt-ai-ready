@@ -10,16 +10,16 @@
  * separate Link: header lines. The early router exits before WordPress on a warm
  * artifact hit, so these headers appear on HTML pages only — by design.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.3.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Links;
+namespace Kntnt\Ai_Ready\Links;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Registry;
 
 /**
  * Emits RFC 8288 Link headers on HTML responses.

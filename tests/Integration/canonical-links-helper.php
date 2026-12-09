@@ -19,7 +19,7 @@ add_action( 'wp_loaded', static function (): void {
 	// Mutate only a known seeded source through the public file store boundary.
 	$action = sanitize_key( (string) ( $_GET['canonical_links_action'] ?? 'state' ) );
 	$ids = get_option( 'kntnt_plain_permalink_ids', [] );
-	$store = new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() );
+	$store = new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() );
 	if ( $action === 'sources' ) {
 
 		// Observe native permalinks after Bogo installs its deferred home filter.
@@ -30,8 +30,8 @@ add_action( 'wp_loaded', static function (): void {
 				foreach ( $roles as $role => $id ) {
 					$post = get_post( $id );
 					$sources[ $locale ][ $role ] = [
-						'canonical' => \Kntnt\Ai_Visibility\Core\Public_Rendering::run( static fn(): string => \Kntnt\Ai_Visibility\Core\Post_Context::render( $post, static fn(): string => (string) get_permalink( $post ) ) ),
-						'alternate' => ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->url_for( $post ),
+						'canonical' => \Kntnt\Ai_Ready\Core\Public_Rendering::run( static fn(): string => \Kntnt\Ai_Ready\Core\Post_Context::render( $post, static fn(): string => (string) get_permalink( $post ) ) ),
+						'alternate' => ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->url_for( $post ),
 					];
 				}
 			}
@@ -58,8 +58,8 @@ add_action( 'wp_loaded', static function (): void {
 		$store->flush_all();
 	} elseif ( $action === 'large' ) {
 		$post = get_post( $ids['en_GB']['index'] );
-		$identity = ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->identity_for( $post );
-		add_filter( 'kntnt_ai_visibility_markdown_frontmatter', static function ( array $lines ): array {
+		$identity = ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->identity_for( $post );
+		add_filter( 'kntnt_ai_ready_markdown_frontmatter', static function ( array $lines ): array {
 			$lines[] = 'tags:';
 			for ( $index = 0; $index < 800; ++$index ) {
 				$lines[] = '  - name: "' . str_repeat( 'Large public tag ', 8 ) . '"';
@@ -67,31 +67,31 @@ add_action( 'wp_loaded', static function (): void {
 			}
 			return $lines;
 		} );
-		$bytes = ( new \Kntnt\Ai_Visibility\Core\Front_Matter() )->build( $post ) . "\n# Stored fixture\ncanonical_url: \"https://attacker.invalid/\"\n";
+		$bytes = ( new \Kntnt\Ai_Ready\Core\Front_Matter() )->build( $post ) . "\n# Stored fixture\ncanonical_url: \"https://attacker.invalid/\"\n";
 		$store->write( $identity, $bytes );
 		$report = [ 'canonical' => get_permalink( $post ), 'size' => strlen( $bytes ) ];
 	} elseif ( $action === 'missing' ) {
 		$post = get_post( $ids['en_GB']['index'] );
-		$identity = ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->identity_for( $post );
+		$identity = ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->identity_for( $post );
 		$store->write( $identity, "---\ntitle: \"Missing canonical\"\n---\n\n# Stored fixture\n" );
 	} elseif ( $action === 'unterminated' ) {
 		$post = get_post( $ids['en_GB']['index'] );
-		$identity = ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->identity_for( $post );
+		$identity = ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->identity_for( $post );
 		$store->write( $identity, "---\ncanonical_url: " . wp_json_encode( get_permalink( $post ) ) . "\n# No closing fence\n" );
 	} elseif ( $action === 'duplicate' ) {
 		$post = get_post( $ids['en_GB']['index'] );
-		$identity = ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->identity_for( $post );
+		$identity = ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->identity_for( $post );
 		$store->write( $identity, "---\ncanonical_url: " . wp_json_encode( get_permalink( $post ) ) . "\ncanonical_url: \"https://attacker.invalid/\"\n---\n" );
 	} elseif ( $action === 'outside-base' || $action === 'dot-segment' ) {
 		$post = get_post( $ids['en_GB']['index'] );
-		$identity = ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->identity_for( $post );
+		$identity = ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->identity_for( $post );
 		$home = home_url( '/' );
 		$origin = wp_parse_url( $home, PHP_URL_SCHEME ) . '://' . wp_parse_url( $home, PHP_URL_HOST ) . ':' . wp_parse_url( $home, PHP_URL_PORT );
 		$url = $action === 'outside-base' ? $origin . '/outside-install' : $home . '%2e%2e/outside-install';
 		$store->write( $identity, "---\ncanonical_url: " . wp_json_encode( $url ) . "\n---\n" );
 	} elseif ( in_array( $action, [ 'external', 'origin-prefix', 'injection', 'malformed', 'non-string', 'quote', 'del', 'body-only' ], true ) ) {
 		$post = get_post( $ids['en_GB']['index'] );
-		$identity = ( new \Kntnt\Ai_Visibility\Core\Markdown_Alternate() )->identity_for( $post );
+		$identity = ( new \Kntnt\Ai_Ready\Core\Markdown_Alternate() )->identity_for( $post );
 		$canonical = (string) get_permalink( $post );
 		$host = (string) wp_parse_url( $canonical, PHP_URL_HOST );
 		$value = match ( $action ) {

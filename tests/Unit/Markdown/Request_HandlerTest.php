@@ -15,13 +15,13 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Page_Markdown;
-use Kntnt\Ai_Visibility\Markdown\Page_Markdown_Provider;
-use Kntnt\Ai_Visibility\Markdown\Request_Handler;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Page_Markdown;
+use Kntnt\Ai_Ready\Markdown\Page_Markdown_Provider;
+use Kntnt\Ai_Ready\Markdown\Request_Handler;
 
 beforeEach(function (): void {
     Functions\when('get_option')->justReturn('/%postname%/');

@@ -18,8 +18,8 @@ OBSERVATIONS = 0
 OWNED = {
     '^index\\.md$': 'index.php?markdown_request=1',
     '^(.+?)\\.md$': 'index.php?markdown_request=1',
-    '^llms\\.txt$': 'index.php?kntnt_aiv_llms=index',
-    '^llms-full\\.txt$': 'index.php?kntnt_aiv_llms=full',
+    '^llms\\.txt$': 'index.php?kntnt_ai_ready_llms=index',
+    '^llms-full\\.txt$': 'index.php?kntnt_ai_ready_llms=full',
 }
 OLD_PATHS = ['/index.md', '/ordinary.md', '/index/index.md', '/llms.txt', '/llms-full.txt']
 
@@ -55,7 +55,7 @@ def owned_rules(state):
     """Recognise the literal marker variables, including an unexpected path."""
     return {
         pattern: target for pattern, target in (state['rules'] or {}).items()
-        if re.search(r'(?:\?|&)(?:markdown_request|kntnt_aiv_llms)=', target)
+        if re.search(r'(?:\?|&)(?:markdown_request|kntnt_ai_ready_llms)=', target)
     }
 
 
@@ -191,7 +191,7 @@ def run(subpath):
     worker = subprocess.Popen([
         'npx', '--yes', '@wp-playground/cli@3.1.36', 'server', '--php=8.4', '--wp=latest',
         '--workers=1', f'--port={PORT}', f'--site-url={base}',
-        f'--mount={ROOT}:/wordpress/wp-content/plugins/kntnt-ai-visibility',
+        f'--mount={ROOT}:/wordpress/wp-content/plugins/kntnt-ai-ready',
         f'--blueprint={ROOT}/tests/Integration/deactivation-blueprint.json',
     ], start_new_session=True)
     try:

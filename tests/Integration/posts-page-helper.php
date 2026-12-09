@@ -8,8 +8,8 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Plugin;
 
 add_filter( 'bogo_use_implicit_lang', static fn(): bool => ! get_option( 'kntnt_posts_page_explicit', false ) );
 add_action( 'template_redirect', static function (): void {
@@ -127,7 +127,7 @@ add_action( 'wp_loaded', static function (): void {
 	header( 'Content-Type: application/json' );
 	echo wp_json_encode( [
 		'php' => PHP_VERSION, 'sources' => $sources, 'raw' => $raw, 'restored' => $restored,
-		'current' => ( new \Kntnt\Ai_Visibility\Core\Cache\Cache_Version( $core->cache() ) )->current(),
+		'current' => ( new \Kntnt\Ai_Ready\Core\Cache\Cache_Version( $core->cache() ) )->current(),
 		'enumerated' => array_map( static fn( $post ): int => $post->ID, $core->eligibility()->enumerate( [ 'page' ] ) ),
 		'materialise_refused' => $materialise_refused, 'stale_refused' => $stale_refused,
 	] );

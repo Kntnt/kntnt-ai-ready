@@ -13,10 +13,10 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Link_Relation;
-use Kntnt\Ai_Visibility\Core\Artifact\Provider;
-use Kntnt\Ai_Visibility\Core\Artifact\Registry;
-use Kntnt\Ai_Visibility\Markdown\Discovery;
+use Kntnt\Ai_Ready\Core\Artifact\Link_Relation;
+use Kntnt\Ai_Ready\Core\Artifact\Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Registry;
+use Kntnt\Ai_Ready\Markdown\Discovery;
 
 beforeEach(function (): void {
     Functions\when('esc_attr')->returnArg();

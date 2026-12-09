@@ -8,9 +8,9 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Plugin;
 
 // Observe the real WordPress cookie decision before the Markdown handler exits.
 add_action( 'template_redirect', static function (): void {

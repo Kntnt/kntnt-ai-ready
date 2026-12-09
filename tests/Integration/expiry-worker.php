@@ -25,9 +25,9 @@ function wp_mkdir_p( string $path ): bool {
 $base = $argv[1];
 $locks = $argv[2];
 $role = $argv[3];
-$store = new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => $base, barrier_directory: $argv[4] );
-$flight = new \Kntnt\Ai_Visibility\Core\Cache\Single_Flight( $store, $locks, 60 );
-$identity = new \Kntnt\Ai_Visibility\Core\Artifact\Identity( 'markdown-alternate', 'queued-expiry', 3 );
+$store = new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => $base, barrier_directory: $argv[4] );
+$flight = new \Kntnt\Ai_Ready\Core\Cache\Single_Flight( $store, $locks, 60 );
+$identity = new \Kntnt\Ai_Ready\Core\Artifact\Identity( 'markdown-alternate', 'queued-expiry', 3 );
 try {
 	$result = $flight->once( $identity, static function () use ( $locks, $role ): string {
 		if ( str_starts_with( $role, 'first' ) ) {

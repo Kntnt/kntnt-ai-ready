@@ -13,9 +13,9 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Signals\Policy;
-use Kntnt\Ai_Visibility\Signals\Robots_Decorator;
-use Kntnt\Ai_Visibility\Signals\Signal_State;
+use Kntnt\Ai_Ready\Signals\Policy;
+use Kntnt\Ai_Ready\Signals\Robots_Decorator;
+use Kntnt\Ai_Ready\Signals\Signal_State;
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -9,16 +9,16 @@
  * Designing it as a Core seam now is the committed-roadmap foresight of
  * docs/adr/0006.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Materialisation;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Materialisation;
 
 /**
  * Renders a post to its Markdown alternate and materialises it to the cache.

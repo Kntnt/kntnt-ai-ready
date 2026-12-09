@@ -14,10 +14,10 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
 
 beforeEach(function (): void {
     Functions\when('wp_mkdir_p')->alias(static fn(string $dir): bool => is_dir($dir) || mkdir($dir, 0777, true));
@@ -30,7 +30,7 @@ beforeEach(function (): void {
     clearstatcache(true, $this->file);
 
     $store = kntnt_test_file_store(fn(): string => $this->base);
-    $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+    $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
     $registry->shouldReceive('serve_patterns')->andReturn([Serve_Pattern::suffix('markdown-alternate', '.md')]);
     $this->router = new Serve_Router($store, $registry);
 

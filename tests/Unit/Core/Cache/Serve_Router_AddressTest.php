@@ -8,17 +8,17 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Llms\Index_Builder;
-use Kntnt\Ai_Visibility\Llms\Index_Provider;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Llms\Index_Builder;
+use Kntnt\Ai_Ready\Llms\Index_Provider;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
 
 it('recognises only registered installation-relative artifact addresses before any cache file exists', function (): void {
     $types = new Content_Matrix();

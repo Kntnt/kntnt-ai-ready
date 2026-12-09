@@ -11,14 +11,14 @@
  * them directly and flushes the rewrite cache once. Reusing the modules' own rule
  * registration keeps the activation and runtime rule sets identical.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Llms\Request_Handler as Llms_Request_Handler;
-use Kntnt\Ai_Visibility\Markdown\Request_Handler as Markdown_Request_Handler;
+use Kntnt\Ai_Ready\Llms\Request_Handler as Llms_Request_Handler;
+use Kntnt\Ai_Ready\Markdown\Request_Handler as Markdown_Request_Handler;
 
 // Prevent direct file access outside WordPress.
 if ( ! defined( 'ABSPATH' ) ) {

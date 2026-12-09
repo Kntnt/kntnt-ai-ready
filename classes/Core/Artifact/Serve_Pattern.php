@@ -12,13 +12,13 @@
  * key never reflected from the URL, no canonical, plain-text, version-stamped by
  * default so a cache-version bump invalidates it) — docs/spec/llms-txt.md §3.4.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * The recognisable URL shape of one artifact kind, for the serve allowlist.

@@ -10,15 +10,15 @@
  * the plugin, so it requires the autoloader itself to reuse the same cache
  * store and option keys the rest of the plugin uses.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Plugin;
 
 // Bail unless WordPress is performing a genuine uninstall.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -30,7 +30,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 require_once __DIR__ . '/autoloader.php';
 
 // Remove the single settings option and the cache-version stamp.
-delete_option( 'kntnt_ai_visibility' );
+delete_option( 'kntnt_ai_ready' );
 delete_option( Cache_Version::OPTION );
 
 // Remove the entire Core-owned file cache directory.

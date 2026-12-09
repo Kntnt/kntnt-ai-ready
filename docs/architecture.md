@@ -1,6 +1,6 @@
 # Architecture
 
-This is the orienting document for Kntnt AI Visibility: how the plugin is
+This is the orienting document for Kntnt AI Ready: how the plugin is
 structured and why the pieces fit the way they do. It is a synthesis – the
 binding decisions and their rationale live in the ADRs under
 [`docs/adr/`](adr/), and the domain vocabulary lives in
@@ -15,7 +15,7 @@ stops at the architectural seam.
 
 ## The product, in one paragraph
 
-Kntnt AI Visibility makes a content site discoverable, readable and usable by
+Kntnt AI Ready makes a content site discoverable, readable and usable by
 AI agents, with zero configuration and no dependency on an SEO or e-commerce
 plugin. It ships four out-of-the-box features: a Markdown alternate of each
 page via content negotiation, auto-generated `llms.txt` + `llms-full.txt`,
@@ -91,7 +91,7 @@ focused interface slices so it never becomes a god-object. See
 - **Artifact-provider registry** – described above.
 - **File cache + early serve router** – described below.
 - **Settings registry** – modules register settings sections; Core composes one
-  server-side settings page. One option, `kntnt_ai_visibility`. See
+  server-side settings page. One option, `kntnt_ai_ready`. See
   [ADR-0010](adr/0010-zero-config-settings-registry.md).
 - **Logger** – plugin-managed diagnostics; silent toward visitors.
 
@@ -155,14 +155,14 @@ none by default (widening is a later opt-in).
 
 Core owns anonymous public rendering and state restoration. A site adapter owns the theme-specific selection of visible body content, its field schema and the writer events for indirect dependencies. The public-body filter runs in the same source context for `.md`, query alternates, negotiated Markdown and each source in `llms-full.txt`; it does not expose arbitrary ACF metadata or replay the canonical HTTP lifecycle. Rendering failures and private-content vetoes abort publication, including a full aggregate, rather than producing a partial document. The [generation contract](spec/markdown-alternate.md#43-generation-pipeline-core-page-markdown) defines these boundaries.
 
-HTTP cache protection and `DONOTCACHEPAGE` are provided by AI Visibility. Optional vendor-specific cache controls belong in the site's plugin, connected through the generic transport-bypass and public-content-veto actions. For example, SafeTeam owns the Sceleton renderer and LiteSpeed bridge in `kntnt-safeteam`; neither plugin requires the other, and AI Visibility contains no LiteSpeed API calls. See the [hook reference](EXTENSIBILITY.md) and [cache deployment guide](operations/negotiated-cache.md).
+HTTP cache protection and `DONOTCACHEPAGE` are provided by AI Ready. Optional vendor-specific cache controls belong in the site's plugin, connected through the generic transport-bypass and public-content-veto actions. For example, SafeTeam owns the Sceleton renderer and LiteSpeed bridge in `kntnt-safeteam`; neither plugin requires the other, and AI Ready contains no LiteSpeed API calls. See the [hook reference](EXTENSIBILITY.md) and [cache deployment guide](operations/negotiated-cache.md).
 
 ## Configuration
 
 Zero-config: the defaults work untouched, and settings only *override* them. Each
 module registers a settings section with the Core settings registry, which
 composes one server-side settings page (no JS). All settings live in a single
-`kntnt_ai_visibility` option. Site owners get the UI; developers keep filters as
+`kntnt_ai_ready` option. Site owners get the UI; developers keep filters as
 the programmatic escape hatch. See
 [ADR-0010](adr/0010-zero-config-settings-registry.md).
 

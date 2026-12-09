@@ -15,20 +15,20 @@
  * router so the first PHP serve and every later router serve agree on the
  * validators (docs/spec §4.4).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Registry as Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Settings\Registry as Settings_Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Registry as Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Settings\Registry as Settings_Registry;
 
 /**
  * Holds and hands out the Core services modules depend on.

@@ -39,7 +39,7 @@ add_action( 'plugins_loaded', static function (): void {
 	$action = isset( $_GET['deactivation_action'] ) ? sanitize_key( wp_unslash( $_GET['deactivation_action'] ) ) : '';
 	if ( $token === 'fixture-only' && $action === 'deactivate-bootstrap' ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		deactivate_plugins( 'kntnt-ai-visibility/kntnt-ai-visibility.php' );
+		deactivate_plugins( 'kntnt-ai-ready/kntnt-ai-ready.php' );
 	}
 
 } );
@@ -52,7 +52,7 @@ add_action( 'after_setup_theme', static function (): void {
 	$action = isset( $_GET['deactivation_action'] ) ? sanitize_key( wp_unslash( $_GET['deactivation_action'] ) ) : '';
 	if ( $token === 'fixture-only' && $action === 'deactivate-early' ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		deactivate_plugins( 'kntnt-ai-visibility/kntnt-ai-visibility.php' );
+		deactivate_plugins( 'kntnt-ai-ready/kntnt-ai-ready.php' );
 	}
 
 } );
@@ -66,7 +66,7 @@ add_action( 'wp_loaded', static function (): void {
 		return;
 	}
 	$action = isset( $_GET['deactivation_action'] ) ? sanitize_key( wp_unslash( $_GET['deactivation_action'] ) ) : 'state';
-	$plugin = 'kntnt-ai-visibility/kntnt-ai-visibility.php';
+	$plugin = 'kntnt-ai-ready/kntnt-ai-ready.php';
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	if ( $action === 'native-baseline' ) {
 
@@ -113,7 +113,7 @@ add_action( 'wp_loaded', static function (): void {
 		'active' => is_plugin_active( $plugin ),
 		'rules' => get_option( 'rewrite_rules', [] ),
 		'sources' => get_option( 'kntnt_deactivation_sources' ),
-		'settings' => get_option( 'kntnt_ai_visibility' ),
+		'settings' => get_option( 'kntnt_ai_ready' ),
 		'version' => (int) get_option( 'kntnt_deactivation_version', 0 ),
 	] );
 

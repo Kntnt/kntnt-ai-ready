@@ -128,7 +128,7 @@ def main():
         worker = subprocess.Popen([
             "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
             "--port=" + port, "--site-url=" + base,
-            "--mount=" + str(root) + ":/wordpress/wp-content/plugins/kntnt-ai-visibility",
+            "--mount=" + str(root) + ":/wordpress/wp-content/plugins/kntnt-ai-ready",
             "--blueprint=" + str(root / "tests/Integration/expiry-blueprint.json"),
         ], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:

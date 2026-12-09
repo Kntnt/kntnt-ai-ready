@@ -6,13 +6,13 @@
  * directly, so matching stays a pure function of its inputs and is trivially
  * testable. The request handler builds it from the WordPress request.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * The facets of an HTTP request a provider needs to decide whether it matches.

@@ -9,14 +9,14 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Materialisation;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Conversion_Failed;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Materialisation;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Conversion_Failed;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 beforeEach(function (): void {
     Functions\when('setup_postdata')->justReturn(true);

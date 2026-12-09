@@ -22,8 +22,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 CLI_VERSION="3.1.36"
-SENTINEL="KNTNT_AI_VISIBILITY_BOOT_OK"
-MOUNT_TARGET="/wordpress/wp-content/plugins/kntnt-ai-visibility"
+SENTINEL="KNTNT_AI_READY_BOOT_OK"
+MOUNT_TARGET="/wordpress/wp-content/plugins/kntnt-ai-ready"
 
 VERBOSE=false
 [[ "${1:-}" == "--verbose" ]] && VERBOSE=true

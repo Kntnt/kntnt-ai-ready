@@ -18,9 +18,9 @@ function wp_mkdir_p( string $path ): bool {
 $base = $argv[1];
 $locks = $argv[2];
 $role = $argv[3];
-$store = new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => $base, barrier_directory: $argv[4] );
-$flight = new \Kntnt\Ai_Visibility\Core\Cache\Single_Flight( $store, $locks );
-$identity = new \Kntnt\Ai_Visibility\Core\Artifact\Identity( 'markdown-alternate', 'concurrent', 3 );
+$store = new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => $base, barrier_directory: $argv[4] );
+$flight = new \Kntnt\Ai_Ready\Core\Cache\Single_Flight( $store, $locks );
+$identity = new \Kntnt\Ai_Ready\Core\Artifact\Identity( 'markdown-alternate', 'concurrent', 3 );
 try {
 	$result = $flight->once( $identity, static function () use ( $locks, $role ): string {
 		if ( $role === 'first' ) {
@@ -38,6 +38,6 @@ try {
 		}
 	} );
 	echo $result->bytes;
-} catch ( \Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact ) {
+} catch ( \Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact ) {
 	echo 'REFUSED';
 }

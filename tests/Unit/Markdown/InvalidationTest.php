@@ -15,11 +15,11 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Markdown\Invalidation;
-use Kntnt\Ai_Visibility\Markdown\Page_Markdown_Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Markdown\Invalidation;
+use Kntnt\Ai_Ready\Markdown\Page_Markdown_Provider;
 
 beforeEach(function (): void {
     Functions\when('wp_is_post_revision')->justReturn(false);

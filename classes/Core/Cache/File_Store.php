@@ -11,17 +11,17 @@
  * is already safe (the serve router validates untrusted input before any path is
  * built). A realpath containment check in the router is the backstop.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 /**
  * Stores generated artifacts as files under a Core-owned cache directory.

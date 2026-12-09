@@ -10,13 +10,13 @@
  * registering them, no rewrite. The selection that Release 1 kept as a Markdown
  * text field becomes this Core concept, so each module reads only its own column.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
 /**
  * Composes module capability columns into the content-type matrix.

@@ -9,13 +9,13 @@
  * bump, and Release 2's aggregate artifacts will use the stamp to invalidate
  * lazily.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
 /**
  * Reads and bumps the cache-version stamp.
@@ -31,7 +31,7 @@ final class Cache_Version {
 	 *
 	 * @var string
 	 */
-	public const OPTION = 'kntnt_ai_visibility_cache_version';
+	public const OPTION = 'kntnt_ai_ready_cache_version';
 
 	/**
 	 * Binds version-only invalidations to the shared publication barrier.

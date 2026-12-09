@@ -37,7 +37,7 @@ readonly EXIT_FAILURE=3
 
 # ─── Plugin-specific ───
 
-PLUGIN_DIR="kntnt-ai-visibility"
+PLUGIN_DIR="kntnt-ai-ready"
 
 # Runtime files and directories in the zip, as the git pathspec the archive is
 # limited to. Anything else the repository tracks (tests, docs, dev configs,
@@ -50,7 +50,7 @@ KEEP=(
 	composer.json
 	composer.lock
 	install.php
-	kntnt-ai-visibility.php
+	kntnt-ai-ready.php
 	languages
 	LICENSE
 	README.md

@@ -5,7 +5,7 @@
         "wp": "latest"
     },
     "steps": [
-        { "step": "activatePlugin", "pluginPath": "kntnt-ai-visibility/kntnt-ai-visibility.php" },
-        { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-visibility/tests/Integration/methods-seed.php';" }
+        { "step": "activatePlugin", "pluginPath": "kntnt-ai-ready/kntnt-ai-ready.php" },
+        { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-ready/tests/Integration/methods-seed.php';" }
     ]
 }

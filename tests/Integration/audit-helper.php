@@ -28,13 +28,13 @@ add_action( 'init', static function (): void {
 	if ( $action === 'explicit' ) {
 		update_option( 'kntnt_audit_explicit_languages', true );
 		flush_rewrite_rules();
-		( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() ) )->flush_all();
+		( new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() ) )->flush_all();
 	} elseif ( $action === 'front' ) {
 		$ids = get_option( 'kntnt_audit_ids' );
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $ids['en_GB'] );
 	} elseif ( $action === 'flush' ) {
-		( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() ) )->flush_all();
+		( new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() ) )->flush_all();
 	} else {
 		$slug = sanitize_title( (string) ( $_GET['slug'] ?? '' ) );
 		$post = get_page_by_path( $slug, OBJECT, 'post' );

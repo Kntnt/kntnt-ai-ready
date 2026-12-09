@@ -7,13 +7,13 @@
  * sanitisers. Core composes the sections into one server-side settings page,
  * one section per module (docs/adr/0010).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Settings;
+namespace Kntnt\Ai_Ready\Core\Settings;
 
 /**
  * A module's settings section: an id, a title and its fields.

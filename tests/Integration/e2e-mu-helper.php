@@ -20,7 +20,7 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Plugin;
 
 // The shared secret the e2e passes so the endpoints ignore any other caller.
 const KNTNT_E2E_TOKEN = 'kntnt-e2e-secret';
@@ -66,13 +66,13 @@ add_action('init', static function (): void {
         $search   = (isset($_GET['search'])   && in_array((string) $_GET['search'],   $allowed, true)) ? (string) $_GET['search']   : 'defer';
         $ai_input = (isset($_GET['ai_input']) && in_array((string) $_GET['ai_input'], $allowed, true)) ? (string) $_GET['ai_input'] : 'grant';
         $ai_train = (isset($_GET['ai_train']) && in_array((string) $_GET['ai_train'], $allowed, true)) ? (string) $_GET['ai_train'] : 'defer';
-        $option = (array) get_option('kntnt_ai_visibility', []);
+        $option = (array) get_option('kntnt_ai_ready', []);
         $option['content_signals'] = [
             'search'   => $search,
             'ai_input' => $ai_input,
             'ai_train' => $ai_train,
         ];
-        update_option('kntnt_ai_visibility', $option);
+        update_option('kntnt_ai_ready', $option);
         header('Content-Type: text/plain; charset=utf-8');
         echo 'SIGNALS_SET';
         exit;

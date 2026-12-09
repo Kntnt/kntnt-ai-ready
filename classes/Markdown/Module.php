@@ -13,18 +13,18 @@
  * It depends only on Core abstractions and never reaches into another module
  * (docs/adr/0006).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Markdown;
+namespace Kntnt\Ai_Ready\Markdown;
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Module as Module_Contract;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Module as Module_Contract;
 
 /**
  * Boots and wires the Markdown-alternate module.
@@ -49,7 +49,7 @@ final class Module implements Module_Contract {
 		$core->content_types()->register_column(
 			new Capability_Column(
 				'md',
-				static fn(): string => __( 'Markdown (.md)', 'kntnt-ai-visibility' ),
+				static fn(): string => __( 'Markdown (.md)', 'kntnt-ai-ready' ),
 				'',
 				static fn( string $type ): bool => true,
 			),

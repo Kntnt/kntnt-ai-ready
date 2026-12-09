@@ -12,8 +12,8 @@ The open forks have been settled; build to these. Decisions 1–3 and 8 follow f
 2. **llms-full.txt is concatenation, never re-render.** It is assembled from the per-page **Markdown alternates** via the Core `Page_Markdown` service — the same Markdown, concatenated — never a second HTML render (GLOSSARY.md, ADR-0007).
 3. **Aggregates regenerate lazily under a cache-version stamp — not delete-on-change.** A per-entity artifact (a page's own `.md`) is deleted on change and regenerates immediately; the aggregates' cost is O(site), so they are invalidated by **bumping the cache-version stamp** and rebuilt lazily on the next request, with a TTL safety net (architecture §Caching, ADR-0007). No cron pre-generation.
 4. **Links point to `.md` alternates.** Each indexed page links to its `.md` URL, not its canonical HTML URL — the llmstxt.org preference for clean Markdown and our differentiator. Every indexed page is eligible, so its `.md` always exists; the `.md` carries `rel="canonical"` back to the HTML, so there is no duplicate-content risk.
-5. **Descriptions and titles are core-first, with an override filter.** The link label is the **post title** (`get_the_title()`) — which is the basis of both the `<title>` element and the on-page H1 for singular content, minus the site-name noise — and the description is the **excerpt** (`get_the_excerpt()`). A per-entry filter (`kntnt_ai_visibility_llms_entry`) lets the owner or an SEO integration substitute the real `<title>`/meta description. This is fully dependency-free; the literal `<meta name="description">` has no core source (it exists only when an SEO plugin or theme creates it, often as an unresolved template), so it is reached through the seam, not bundled.
-6. **A Core per-type capability matrix governs which content types get which artifact.** The settings page presents one row per front-end-viewable post type with three checkbox columns — **Markdown (`.md`)**, **In `llms.txt`**, **In `llms-full.txt`** — composed by Core from columns the modules register, and built so Releases 3–4 can add their own columns. The `llms.txt` and `llms-full.txt` columns **require** `.md` for that row (the index links to `.md`; the full file concatenates `.md`), enforced at save. Zero-config defaults: `.md` on for every viewable type, `llms.txt` inheriting `.md` (on), and **`llms-full.txt` on for Pages only** — so a small site automatically gets a useful full-text file of its cornerstone pages while a large archive is never dumped wholesale. Each column is mirrored by a developer filter (`kntnt_ai_visibility_eligible_post_types`, `…_llms_post_types`, `…_llms_full_post_types`). There is no per-post override.
+5. **Descriptions and titles are core-first, with an override filter.** The link label is the **post title** (`get_the_title()`) — which is the basis of both the `<title>` element and the on-page H1 for singular content, minus the site-name noise — and the description is the **excerpt** (`get_the_excerpt()`). A per-entry filter (`kntnt_ai_ready_llms_entry`) lets the owner or an SEO integration substitute the real `<title>`/meta description. This is fully dependency-free; the literal `<meta name="description">` has no core source (it exists only when an SEO plugin or theme creates it, often as an unresolved template), so it is reached through the seam, not bundled.
+6. **A Core per-type capability matrix governs which content types get which artifact.** The settings page presents one row per front-end-viewable post type with three checkbox columns — **Markdown (`.md`)**, **In `llms.txt`**, **In `llms-full.txt`** — composed by Core from columns the modules register, and built so Releases 3–4 can add their own columns. The `llms.txt` and `llms-full.txt` columns **require** `.md` for that row (the index links to `.md`; the full file concatenates `.md`), enforced at save. Zero-config defaults: `.md` on for every viewable type, `llms.txt` inheriting `.md` (on), and **`llms-full.txt` on for Pages only** — so a small site automatically gets a useful full-text file of its cornerstone pages while a large archive is never dumped wholesale. Each column is mirrored by a developer filter (`kntnt_ai_ready_eligible_post_types`, `…_llms_post_types`, `…_llms_full_post_types`). There is no per-post override.
 7. **Served as `text/plain; charset=utf-8`.** Both files carry the `.txt` extension and render inline in a browser; this is what `robots.txt`-style files and the llms.txt convention use. The on-disk cache file keeps the Core store's universal `.md` extension — an internal detail; the served Content-Type comes from the serve pattern, not the file name.
 8. **No advertising in Release 2.** llms.txt is convention-discovered (agents look for `/llms.txt` like `/robots.txt`); it is **not** advertised per page (ADR-0008). Whether to additionally advertise it site-wide, and via which link relation, stays a Release-3 concern (module c). The providers still expose their (empty, for now) discovery descriptors so Release 3 can decide.
 9. **Router gains exact-path matching, not a weakened key scheme.** Singleton paths need exact-path matching; a `.txt` *suffix* rule would also claim every other `.txt` path. The router gains an exact-match capability **alongside** the `.md` suffix match, with the strict `SAFE_KEY` whitelist and the realpath containment unchanged and still applied. Path-traversal payloads against the new paths are a mandatory test fixture.
@@ -30,14 +30,14 @@ The `Core` facade grows accessors for the new services (`eligibility()`, `conten
 
 ## 3. Core extensions — contracts
 
-Namespaces follow the repo convention (`Kntnt\Ai_Visibility\…`, `Pascal_Snake_Case` classes, PSR-4 under `classes/`). These are committed seams — designed as if they cannot change (ADR-0006) — refined in detail during TDD.
+Namespaces follow the repo convention (`Kntnt\Ai_Ready\…`, `Pascal_Snake_Case` classes, PSR-4 under `classes/`). These are committed seams — designed as if they cannot change (ADR-0006) — refined in detail during TDD.
 
 ### 3.1 Eligibility and the content-type matrix → Core
 
 Two Core collaborators replace the Markdown module's private eligibility and its post-type text field. `Core\Content\Content_Types` is the matrix — modules register a capability column, Core composes and stores them. `Core\Eligibility` is the runtime predicate and enumeration the providers and builders use.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
 // One capability column in the settings matrix — one per artifact kind.
 final readonly class Capability_Column {
@@ -59,9 +59,9 @@ interface Content_Types {
 ```
 
 ```php
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
 
 final class Eligibility {
     public function __construct( private Content_Types $types ) {}
@@ -87,24 +87,24 @@ final class Eligibility {
 
 - The Markdown module registers the `md` column in `boot()` (`default: fn() => true` for every viewable type); the llms module registers `llms` (`requires: 'md'`, `default: fn() => true`) and `llms_full` (`requires: 'md'`, `default: fn( $type ) => $type === 'page'`). Core owns the matrix; modules own their columns — the same contribute/compose shape as the artifact registry and settings sections (ADR-0006, ADR-0010).
 - `is_enabled()` returns the saved cell value, or the column's default closure when unset, and forces the cell off when its `requires` column is off — the subset guarantee (you can never index or concatenate a `.md` that does not exist).
-- `Core\Eligibility::md_types()` owns the effective `.md` set: `types_for('md')` through `kntnt_ai_visibility_eligible_post_types`, then restricted to viewable, non-attachment types. Valid additive filter overrides remain possible, including a viewable type disabled in the saved matrix. The llms sets are `types_for('llms')`/`types_for('llms_full')` through `…_llms_post_types`/`…_llms_full_post_types`, each intersected with this effective `.md` set **after its aggregate filter** so a filter cannot re-add a Markdown-disabled type. The provider and discovery use `Core\Eligibility::is_eligible()`, which reads the same effective set; `enumerate()` intersects its requested types with that set again before querying and passes returned posts through `is_eligible()`, so query integrations cannot indirectly materialise an excluded type.
+- `Core\Eligibility::md_types()` owns the effective `.md` set: `types_for('md')` through `kntnt_ai_ready_eligible_post_types`, then restricted to viewable, non-attachment types. Valid additive filter overrides remain possible, including a viewable type disabled in the saved matrix. The llms sets are `types_for('llms')`/`types_for('llms_full')` through `…_llms_post_types`/`…_llms_full_post_types`, each intersected with this effective `.md` set **after its aggregate filter** so a filter cannot re-add a Markdown-disabled type. The provider and discovery use `Core\Eligibility::is_eligible()`, which reads the same effective set; `enumerate()` intersects its requested types with that set again before querying and passes returned posts through `is_eligible()`, so query integrations cannot indirectly materialise an excluded type.
 - `enumerate()` queries `post_status => publish`, `has_password => false`, `posts_per_page => -1`, `no_found_rows => true`, one query per type so each keeps its own order, and returns the posts grouped in the passed types' order. **Password-protected posts are excluded** — the aggregates materialise the per-page cache that the early router serves before WP auth, so protected content must never be cached or concatenated (architecture §Caching). This is the leak the Release-1 `.md` path avoids by 403-ing before it caches; the aggregation closes it at the source. It is the O(site) read the aggregates share; the per-page Markdown it feeds on is itself cached, so the cost is I/O, not rendering (ADR-0007).
-- **Path exclusions** (Settings → Excluded paths, added post-Release-2): `Core\Content\Exclusions` reads a newline-separated list of regular-expression bodies, wraps each as `#…#iu` (a `#` delimiter cannot occur literally in a path; `u` matches non-ASCII slugs, `i` is case-insensitive) and matches it against each post's rawurldecoded, home-relative path — never the host, so a careless pattern cannot exclude the whole site, and a root-relative pattern is portable across hosts and subdirectory installs. Both `is_eligible()` and `enumerate()` consult it, so a matched path is curated out of the per-page `.md`, `/llms.txt` and `/llms-full.txt` alike. An invalid pattern is reported and dropped at save time, and a changed pattern set bumps the cache version and flushes the cache so the change takes effect on the next request. Two filters extend it: `kntnt_ai_visibility_exclusion_patterns` (the parsed list) and `kntnt_ai_visibility_is_excluded` (the per-post verdict).
+- **Path exclusions** (Settings → Excluded paths, added post-Release-2): `Core\Content\Exclusions` reads a newline-separated list of regular-expression bodies, wraps each as `#…#iu` (a `#` delimiter cannot occur literally in a path; `u` matches non-ASCII slugs, `i` is case-insensitive) and matches it against each post's rawurldecoded, home-relative path — never the host, so a careless pattern cannot exclude the whole site, and a root-relative pattern is portable across hosts and subdirectory installs. Both `is_eligible()` and `enumerate()` consult it, so a matched path is curated out of the per-page `.md`, `/llms.txt` and `/llms-full.txt` alike. An invalid pattern is reported and dropped at save time, and a changed pattern set bumps the cache version and flushes the cache so the change takes effect on the next request. Two filters extend it: `kntnt_ai_ready_exclusion_patterns` (the parsed list) and `kntnt_ai_ready_is_excluded` (the per-post verdict).
 
 #### Exposure-policy deployment
 
 Eligibility and aggregate-selection filters are site-wide integration-code policies. Their callbacks must be deterministic for public traffic and registered before the plugin bootstrap (for example in a must-use plugin). A code deployment does not save the plugin's settings and does not automatically invalidate existing artifact files. The early router may serve those files before WordPress routing or theme callbacks, so changing a filter alone cannot revoke warm bytes.
 
-When deploying a changed Markdown eligibility, aggregate-selection or path-exclusion filter, pause public artifact traffic and drain existing artifact writers, deploy the new policy, then use **Settings → AI Visibility → Clear cache**. That authorised action bumps the aggregate cache version and flushes every plugin-owned artifact file, including per-page Markdown. Purge any external artifact or page cache that serves those URLs, then resume traffic. Verify an excluded page's `.md` returns 404, its HTML has no Markdown discovery link and neither aggregate contains its link or content. A version bump alone is insufficient because per-page cache identities are not version-stamped. This deployment purge applies to code-driven policy changes; settings-option lifecycle invalidation remains a separate Core responsibility.
+When deploying a changed Markdown eligibility, aggregate-selection or path-exclusion filter, pause public artifact traffic and drain existing artifact writers, deploy the new policy, then use **Settings → AI Ready → Clear cache**. That authorised action bumps the aggregate cache version and flushes every plugin-owned artifact file, including per-page Markdown. Purge any external artifact or page cache that serves those URLs, then resume traffic. Verify an excluded page's `.md` returns 404, its HTML has no Markdown discovery link and neither aggregate contains its link or content. A version bump alone is insufficient because per-page cache identities are not version-stamped. This deployment purge applies to code-driven policy changes; settings-option lifecycle invalidation remains a separate Core responsibility.
 
 ### 3.2 Markdown-alternate locator → Core
 
 The cache key and `.md` URL for a post are the identity of the markdown-alternate kind. Core owns the kind's storage and serving, so it owns the scheme.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
 
 final class Markdown_Alternate {
     public const KIND = 'markdown-alternate';
@@ -133,9 +133,9 @@ final class Markdown_Alternate {
 ### 3.3 Single-flight materialiser → Core
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
 
 final class Single_Flight {
     public function __construct( private Store $store /* + lock dir */ ) {}
@@ -151,7 +151,7 @@ final class Single_Flight {
 - `Page_Markdown_Service::materialise( $identity, $post )` becomes `$this->single_flight->once( $identity, fn() => $this->for_post( $post ) )`. The lock/flock helpers move to `Single_Flight`.
 - The llms request handler materialises each aggregate through `once()` with the provider's `generate()` as the producer. The returned `Core\Cache\Materialisation` separates valid `bytes` from `persisted`; a storage failure returns the generated bytes with `persisted=false`, while a producer exception propagates without a result or cache publication. See [the shared persistence-failure contract](markdown-alternate.md#51-unavailable-persistence). Both llms singletons use its uncached HTTP fallback, including byte-based validators, bodyless HEAD/304 and `no-store`. Failed publication must not trigger sibling pruning, even if an older file at the same path still exists.
 
-Stampede locks use one stable inode per cache base and registered artifact kind, independent of document keys or aggregate versions. The default namespace is resolved lazily beneath the system temporary directory as `kntnt-ai-visibility-locks-{sha256(cache base)}`. Injected directories are used verbatim without creation; filenames still include the cache-base namespace, so installations sharing an injected directory do not contend. This bounds historical lock growth to the installed kinds and serialises cold work within each kind. Nested generation in the same PHP process shares a held family handle across separate same-base materialisers, while other processes remain excluded. Release, invalidation and deactivation never unlink these stable stampede inodes: a queued waiter and a third writer must continue to contend on the same inode. The separate short publication barrier retains its own store-owned inode and revocation state.
+Stampede locks use one stable inode per cache base and registered artifact kind, independent of document keys or aggregate versions. The default namespace is resolved lazily beneath the system temporary directory as `kntnt-ai-ready-locks-{sha256(cache base)}`. Injected directories are used verbatim without creation; filenames still include the cache-base namespace, so installations sharing an injected directory do not contend. This bounds historical lock growth to the installed kinds and serialises cold work within each kind. Nested generation in the same PHP process shares a held family handle across separate same-base materialisers, while other processes remain excluded. Release, invalidation and deactivation never unlink these stable stampede inodes: a queued waiter and a third writer must continue to contend on the same inode. The separate short publication barrier retains its own store-owned inode and revocation state.
 
 If default-directory creation, opening or `flock` fails, Core emits a controlled logger diagnostic without filesystem warnings in the HTTP body. A failed lock is never successful ownership: current validated bytes may be generated, but are returned with `persisted=false` and are not written without exclusion. An already valid cache hit remains usable. Publication-generation and source validation still apply, so obsolete work refuses instead of using this fallback. The existing uncached HTTP contract supplies no-store responses for valid bytes.
 
@@ -168,7 +168,7 @@ Obsolete work throws `Obsolete_Artifact` (a `DomainException`) without a result,
 `Serve_Pattern` becomes the descriptor the router needs to both match a path and synthesise headers without consulting a provider (the early serve must stay provider-free for speed). It carries two match modes, the Content-Type, whether a `rel="canonical"` back-link applies, and whether the cache key carries the cache-version.
 
 ```php
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 final readonly class Serve_Pattern {
     // Suffix-matched shape (Release 1 `.md`): the key is derived from the path,
@@ -215,7 +215,7 @@ The module is thin: two singleton providers, two builders, a request handler and
 `llms.txt` and `llms-full.txt` are **singleton providers** — a rule, not an enumeration, like the markdown-alternate provider, but matching exactly one path each (ADR-0008). Each is thin: it matches its exact path, delegates generation to its builder, declares its exact serve pattern and advertises nothing in Release 2.
 
 ```php
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
 // kind 'llms-txt', base key 'llms', path '/llms.txt'.
 final class Index_Provider implements Provider {
@@ -237,8 +237,8 @@ final class Full_Provider implements Provider { /* same shape, Full_Builder */ }
 
 The llms artifacts own no selection of their own — they read their type sets from the Core matrix (§3.1):
 
-- the index covers `types_for('llms')` through the `kntnt_ai_visibility_llms_post_types` filter;
-- the full file covers `types_for('llms_full')` through the `kntnt_ai_visibility_llms_full_post_types` filter;
+- the index covers `types_for('llms')` through the `kntnt_ai_ready_llms_post_types` filter;
+- the full file covers `types_for('llms_full')` through the `kntnt_ai_ready_llms_full_post_types` filter;
 - each is intersected with `types_for('md')` after filtering, so a filter can never add a type with no `.md`.
 
 By the matrix defaults (§3.1) the index lists every AI-visible type and the full file contains Pages only, until the owner ticks otherwise (decision 6).
@@ -264,13 +264,13 @@ Markdown index of {site name} for AI agents. Full text: /llms-full.txt
 - [Hello World]({home}/hello-world.md): A first post…
 ```
 
-- **H1** — `get_bloginfo( 'name' )`. Filter `kntnt_ai_visibility_llms_title`.
-- **Blockquote** — `get_bloginfo( 'description' )` (the tagline); omitted when empty. Filter `kntnt_ai_visibility_llms_summary`.
-- **Intro line** — a single line that also references `/llms-full.txt` (intra-artifact discovery); omittable. Filter `kntnt_ai_visibility_llms_intro`.
-- **Sections** — one H2 per selected type, ordered `page`, then `post`, then remaining types in registration order. The H2 label is the type's plural label (`get_post_type_object( $type )->labels->name`). Filter `kntnt_ai_visibility_llms_sections` over the ordered `[type => posts]` structure for full reordering/curation.
-- **Items** — `- [{title}]({md_url}): {description}` where `title` is `get_the_title()` (entities decoded, whitespace collapsed to one line, and Markdown-significant characters such as `[`/`]`/backticks escaped so a title can never break the link syntax), `md_url` is `Core\Markdown_Alternate::url_for()` (decision 4), and `description` is `get_the_excerpt()` (tags and shortcodes stripped, entities decoded, collapsed to one line, length-capped to keep the index tight); the `: {description}` is omitted when the excerpt is empty. Filter `kntnt_ai_visibility_llms_entry` receives `{ title, url, description }` plus the `WP_Post` so an SEO integration can substitute the real `<title>`/meta description (decision 5).
+- **H1** — `get_bloginfo( 'name' )`. Filter `kntnt_ai_ready_llms_title`.
+- **Blockquote** — `get_bloginfo( 'description' )` (the tagline); omitted when empty. Filter `kntnt_ai_ready_llms_summary`.
+- **Intro line** — a single line that also references `/llms-full.txt` (intra-artifact discovery); omittable. Filter `kntnt_ai_ready_llms_intro`.
+- **Sections** — one H2 per selected type, ordered `page`, then `post`, then remaining types in registration order. The H2 label is the type's plural label (`get_post_type_object( $type )->labels->name`). Filter `kntnt_ai_ready_llms_sections` over the ordered `[type => posts]` structure for full reordering/curation.
+- **Items** — `- [{title}]({md_url}): {description}` where `title` is `get_the_title()` (entities decoded, whitespace collapsed to one line, and Markdown-significant characters such as `[`/`]`/backticks escaped so a title can never break the link syntax), `md_url` is `Core\Markdown_Alternate::url_for()` (decision 4), and `description` is `get_the_excerpt()` (tags and shortcodes stripped, entities decoded, collapsed to one line, length-capped to keep the index tight); the `: {description}` is omitted when the excerpt is empty. Filter `kntnt_ai_ready_llms_entry` receives `{ title, url, description }` plus the `WP_Post` so an SEO integration can substitute the real `<title>`/meta description (decision 5).
 - **Description length** – cap the cleaned, decoded description at 200 Unicode code points. A value of exactly 200 code points remains intact. For a longer value, keep the first 200 code points, trim trailing whitespace and append the single Unicode ellipsis `…` (U+2026), additional to the cap. Both fresh and cached llms.txt bytes must remain valid UTF-8. Use the UTF-8-aware `mb_*` functions supplied by WordPress's compatibility layer when native mbstring is absent; no additional extension requirement is introduced.
-- **Final string** — filter `kntnt_ai_visibility_llms_txt` over the assembled document (the raw escape hatch, mirroring Release 1's front-matter filter).
+- **Final string** — filter `kntnt_ai_ready_llms_txt` over the assembled document (the raw escape hatch, mirroring Release 1's front-matter filter).
 - **No hard cap** by default — every selected post is listed; a very large site narrows via the matrix's `llms.txt` column or a filter. There is no `## Optional` section by default (no curation signal); both are reachable through the filters. Truncation, if a filter introduces one, must be logged, not silent (no silent caps).
 - **Build cost** — auto-generating excerpts runs `the_content` once per post, so building the index is O(site) like `llms-full.txt`, not a free links-only pass. Both are version-stamped and lazily built (§5), so it is a one-time cost per cache generation, not per request.
 
@@ -285,7 +285,7 @@ Both aggregate builders run their entire selection, metadata, per-page materiali
 - A minimal site header first: `# {site name}` and the tagline blockquote (same as the index head), so the file identifies its origin.
 - Then, for each post in `Core\Eligibility::enumerate( types_for('llms_full') )` (the same per-type order as the index), the page's Markdown via `Page_Markdown::materialise( Core\Markdown_Alternate::identity_for( $post ), $post )` — which serves the per-page cache file when warm and renders+caches it once when cold (the inner cache that softens the O(site) cold start, ADR-0007).
 - **Separator** — each per-page `.md` opens with its `---` YAML front-matter, which is the natural record boundary; entries are joined with a blank line. An HR `---` separator is deliberately avoided because it collides with the front-matter fence.
-- **Final string** — filter `kntnt_ai_visibility_llms_full_txt`.
+- **Final string** — filter `kntnt_ai_ready_llms_full_txt`.
 - **Conversion failure** – one failed page conversion aborts the full producer before it can return successful aggregate bytes. No partial aggregate is cached; already completed public per-page files may be reused by the next attempt. The handler returns the deliberate non-cacheable `500` described in §5.2 of the Markdown specification and retries on a later cold request.
 - Scope is `types_for('llms_full')` (§4.2), which **defaults to Pages only** (decision 6): a small site's full file is its cornerstone pages, and a large archive is never dumped wholesale unless the owner ticks those types into the `llms-full.txt` column.
 - **Password-protected pages are absent** because `enumerate()` excludes them (§3.1), so `llms-full.txt` never concatenates protected content and the aggregation never writes a per-page `.md` cache file for a protected page — the early router can therefore never serve one. As belt-and-braces, the loop also skips any post whose `post_password` is non-empty.
@@ -296,7 +296,7 @@ Both aggregate builders run their entire selection, metadata, per-page materiali
 
 `Llms\Request_Handler` is the PHP path the early router falls through to on a cold or invalidated cache. It mirrors `Markdown\Request_Handler`:
 
-- **Rewrite rules** (registered on `init`, flushed once on activation): `^llms\.txt$` and `^llms-full\.txt$`, each mapping to a marker query var (`index.php?kntnt_aiv_llms=index` / `=full`) so WordPress loads rather than 404s. Register `kntnt_aiv_llms` as a query var. Static and side-effect-only so `install.php` can register the same rules before flushing (parity with §4.2 of the Release-1 spec).
+- **Rewrite rules** (registered on `init`, flushed once on activation): `^llms\.txt$` and `^llms-full\.txt$`, each mapping to a marker query var (`index.php?kntnt_ai_ready_llms=index` / `=full`) so WordPress loads rather than 404s. Register `kntnt_ai_ready_llms` as a query var. Static and side-effect-only so `install.php` can register the same rules before flushing (parity with §4.2 of the Release-1 spec).
 - **`template_redirect` (priority 0):** build the `Request` (`Request_Factory::from_globals()`), match it through the matching provider; on a match, materialise the aggregate through `Single_Flight::once( $identity, fn() => $provider->generate( $identity )->bytes )`, then serve the resulting cache file through `Serve_Router::headers_for()` — so this first serve and every later early-router serve agree on the validators (ETag from file md5, `Last-Modified` from mtime). A non-matching request is left to WordPress.
 - There is no inline/negotiated form and no password gate — the singletons are site-wide public files, not per-post content. A request for a path that no provider matches simply falls through.
 
@@ -324,7 +324,7 @@ Release 2 does not advertise the singletons (decision 8): no `<head>` `<link>`, 
    - The per-page `.md` keys are **not** version-stamped, so a bump never invalidates them — bumping on a single post save rebuilds only the aggregates, not the whole per-page cache.
    - Native synced-pattern/reusable-block (`wp_block`) edits, status transitions and deletion flush all dependent page files as well as both aggregates through `Markdown\Invalidation`; nested block references use the same lazy whole-cache policy. Aggregate rebuilding must never reuse page bytes from before that shared dependency change.
    - Indirect content and language changes are covered by `Markdown\Invalidation`. `Core\Content\Exposure_Invalidation` owns the unified exposure option lifecycle below. Both bump the version **and** flush the whole cache directory, including aggregates and per-page files.
-   - A **TTL safety net** (the filterable `kntnt_ai_visibility_cache_ttl`) bounds staleness from changes no hook catches. The early router and the shared materialiser enforce the same request-selected lifetime for page, index and full files, including the freshness recheck under the flight lock. Age strictly greater than a positive TTL triggers lazy regeneration; non-positive TTL disables expiry consistently. See the complete lifetime and validator contract in [Markdown alternate §5](markdown-alternate.md#5-caching-and-invalidation-adr-0007).
+   - A **TTL safety net** (the filterable `kntnt_ai_ready_cache_ttl`) bounds staleness from changes no hook catches. The early router and the shared materialiser enforce the same request-selected lifetime for page, index and full files, including the freshness recheck under the flight lock. Age strictly greater than a positive TTL triggers lazy regeneration; non-positive TTL disables expiry consistently. See the complete lifetime and validator contract in [Markdown alternate §5](markdown-alternate.md#5-caching-and-invalidation-adr-0007).
 4. **Single-flight** (§3.3) guards the O(site) `llms-full.txt` rebuild so concurrent cold misses do not all enumerate-and-concatenate.
 5. **Stale-version files** (e.g. `llms-v7.md` after a bump to v8) are removed lazily in bounded batches after a persisted aggregate is captured for serving. `Store::prune_siblings( Identity $identity, callable $current ): void` evaluates the fresh authoritative identity callback under the shared short publication barrier. The caller must still match that identity and its current file must exist in a readable store. A stale caller, unavailable generation, failed persistence or poisoned store authorises no cleanup. Each invocation probes at most 32 numeric generation paths and removes only regular, non-symlink files in the same owned aggregate key family whose version is lower than the authoritative version. One bounded, non-servable `.prune-next` file in each aggregate directory records the next numeric generation across requests and fresh Store instances; the short publication barrier serialises it. A completed pass wraps to generation one. Unknown names cannot starve cleanup because no directory prefix is scanned or skipped. Missing or malformed cursor state starts a bounded pass at one; an unavailable or symlinked cursor is never followed, and failed cursor persistence is logged without failing valid response bytes. Current/newer generations, unknown names, the other aggregate kind and per-page directories are retained. Further successful materialisations drain an obsolete backlog without sorting or scanning the whole directory. This optional optimisation never renders content or waits for an entire response; TTL bounds serving age rather than physically deleting orphan files, while a whole-cache flush or the clear-cache button removes the full tree.
 
@@ -343,24 +343,24 @@ The same [indirect public rendering dependency contract](markdown-alternate.md#5
 
 ## 6. Settings (Release 2 — the content-type matrix)
 
-The scattered per-module post-type fields are replaced by **one Core-owned matrix** (ADR-0010: modules contribute, Core composes — here at column granularity). Under the single option `kntnt_ai_visibility`, namespaced `content_types`:
+The scattered per-module post-type fields are replaced by **one Core-owned matrix** (ADR-0010: modules contribute, Core composes — here at column granularity). Under the single option `kntnt_ai_ready`, namespaced `content_types`:
 
 - **Rows** — every front-end-viewable, non-attachment post type (`Content_Types::rows()`).
 - **Columns** — the capability columns the modules registered, in registration order: **Markdown (`.md`)**, **In `llms.txt`**, **In `llms-full.txt`** (§3.1). Releases 3–4 add columns by registering them, no rewrite.
-- **Rendering** — a `<table>` of checkboxes named `kntnt_ai_visibility[content_types][{type}][{column}]`, server-side, no JS (ADR-0010).
+- **Rendering** — a `<table>` of checkboxes named `kntnt_ai_ready[content_types][{type}][{column}]`, server-side, no JS (ADR-0010).
 - **The `.md` dependency** — the `llms.txt`/`llms-full.txt` cells require the row's `.md` cell. With no JS, this is enforced at **save** (the sanitiser forces a dependent cell off when its `.md` cell is off) and explained in the column help text — not by disabling controls in the browser.
 - **Defaults** — `.md` on for every row, `llms.txt` on (inherits `.md`), `llms-full.txt` on for Pages only. Zero-config: an untouched install behaves exactly as decision 6 describes; saved cells only override.
 - **Sanitiser** — walks the registered rows × columns (not the submitted shape), coerces each cell to a bool and applies the dependency, so injected keys cannot leak into the option.
 
 ### 6.1 Exposure option lifecycle
 
-`Core\Content\Exposure_Invalidation` is the sole owner of artifact invalidation for `kntnt_ai_visibility` settings changes. It observes successful creation through WordPress's `added_option`, updates through `update_option_kntnt_ai_visibility` and successful removal through `deleted_option`. The generic add/delete callbacks act only on the plugin option. The post-deletion hook is intentional: WordPress's dynamic `delete_option_{name}` runs before the deletion, when the previous policy is still stored.
+`Core\Content\Exposure_Invalidation` is the sole owner of artifact invalidation for `kntnt_ai_ready` settings changes. It observes successful creation through WordPress's `added_option`, updates through `update_option_kntnt_ai_ready` and successful removal through `deleted_option`. The generic add/delete callbacks act only on the plugin option. The post-deletion hook is intentional: WordPress's dynamic `delete_option_{name}` runs before the deletion, when the previous policy is still stored.
 
 A first save is compared with absent, zero-config settings. A change to either `content_types` or `exclusions.paths` bumps the shared cache version once and flushes all plugin-owned files once, including when both slices change in one save. The comparison is conservative: any stored exposure-slice change triggers turnover; regeneration uses the shared effective `Eligibility`, aggregate selection and path-exclusion policies, including filters, without duplicating their policy logic in the lifecycle observer. Missing or malformed slices use the same defaults as the runtime readers. Changes confined to other sections, such as content signals, do not invalidate artifacts. Successful deletion always turns the cache over once, restoring the default policy; updating the option to an empty array also restores defaults and invalidates whenever a saved exposure slice changed. No settings option is eagerly created at bootstrap.
 
 The Markdown module and the path-exclusion settings renderer register no overlapping lifecycle invalidation hooks. Before an option transition returns, all per-page cache files from the old policy have been removed and the aggregate generation has changed. A subsequent cold or warm request therefore uses the new shared exposure policy for dedicated Markdown, canonical query forms, discovery and both aggregate links and bodies. Code-driven filter deployments retain the separate purge procedure in §3.1; their options are not exposure-setting saves.
 
-The **clear-cache action** moves to Core beside the matrix (it flushes the whole cache, which now includes the llms files); the Markdown and llms modules no longer register settings sections of their own — each contributes only its matrix column. Title and summary remain filter-only (`kntnt_ai_visibility_llms_title`/`_summary`); the site name and tagline are the zero-config defaults.
+The **clear-cache action** moves to Core beside the matrix (it flushes the whole cache, which now includes the llms files); the Markdown and llms modules no longer register settings sections of their own — each contributes only its matrix column. Title and summary remain filter-only (`kntnt_ai_ready_llms_title`/`_summary`); the site name and tagline are the zero-config defaults.
 
 ## 7. Activation / deactivation / uninstall
 
@@ -405,9 +405,9 @@ Steps 1–4 extend or refactor Release-1 Core (and Markdown) code and must keep 
 
 - RFC 8288 HTTP `Link`-header discovery and site-wide advertising of the singletons (module c, Release 3); `robots.txt` content signals and any robots.txt reference to llms.txt (module d, Release 4).
 - Cron / scheduled pre-generation (lazy-on-request is the settled stance, ADR-0007); WP-CLI and REST endpoints; an "AI visibility score" dashboard or crawler analytics (Charter §Market: not needed for 1.0).
-- A per-post inclusion/exclusion metabox — dropped by the maintainer as not worth the UI; curation is the type-level matrix, the per-URL **path-exclusion patterns** (§3.1, added post-Release-2) and the per-capability developer filters. A `## Optional` section in llms.txt is reachable through the `kntnt_ai_visibility_llms_sections`/`…_llms_txt` filters only.
+- A per-post inclusion/exclusion metabox — dropped by the maintainer as not worth the UI; curation is the type-level matrix, the per-URL **path-exclusion patterns** (§3.1, added post-Release-2) and the per-capability developer filters. A `## Optional` section in llms.txt is reachable through the `kntnt_ai_ready_llms_sections`/`…_llms_txt` filters only.
 - Pagination/comment-page and attachment handling (inherited Release-1 scope, §10 of the Release-1 spec).
 - The non-ASCII-slug early-cache limitation (Release-1 deferred): `.md` links in llms.txt for non-ASCII slugs are valid URLs that resolve through the uncached PHP path, and `llms-full.txt` materialises such pages internally, so both work — the only gap is that those `.md` are not early-cached, which is the existing Release-1 limitation, not a new one.
 - A webserver `try_files` tier for the singletons (left to the server owner, like the `.md` tier; it would need a `/llms.txt → text/plain` mapping).
 - Trailing-slash normalisation for the singletons (`/llms.txt/`): agents request the exact path, so `/llms.txt/` simply falls through to a normal 404. A 301 to the canonical form, as the `.md` path does, is a trivial later addition if it proves needed.
-- SEO `noindex` is not consulted: every eligible post is listed by default. Excluding `noindex`ed content is left to the `kntnt_ai_visibility_llms_post_types`/`…_llms_full_post_types` filters (and the per-entry filter), consistent with staying dependency-free (decision 5).
+- SEO `noindex` is not consulted: every eligible post is listed by default. Excluding `noindex`ed content is left to the `kntnt_ai_ready_llms_post_types`/`…_llms_full_post_types` filters (and the per-entry filter), consistent with staying dependency-free (decision 5).

@@ -17,16 +17,16 @@
  * invalidation handles settings creation, updates and removal. Both bump the
  * version and flush the whole cache directory.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Eligibility;
 
 /**
  * Bumps the cache-version stamp when a servable post changes.

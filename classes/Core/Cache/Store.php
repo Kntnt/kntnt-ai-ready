@@ -8,15 +8,15 @@
  * store derives every path from an Identity's validated key — never from a raw
  * URL (docs/adr/0007).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
 
 /**
  * File-backed storage for generated artifacts.

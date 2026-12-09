@@ -9,23 +9,23 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Llms\Index_Builder;
-use Kntnt\Ai_Visibility\Llms\Index_Provider;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
-use Kntnt\Ai_Visibility\Markdown\Page_Markdown_Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Llms\Index_Builder;
+use Kntnt\Ai_Ready\Llms\Index_Provider;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Markdown\Page_Markdown_Provider;
 
 it('refuses leftover files through fresh readers until verified whole-store recovery', function (string $operation): void {
     Functions\when('wp_mkdir_p')->alias(static fn(string $dir): bool => is_dir($dir) || mkdir($dir, 0700, true));
@@ -115,7 +115,7 @@ it('refuses warm bytes when existing coordination state is truncated or malforme
     mkdir($coordination, 0700, true);
     $lines = [];
     $logger = new Plugin_Logger(static function (string $line) use (&$lines): void { $lines[] = $line; });
-    $makeStore = static fn() => new \Kntnt\Ai_Visibility\Core\Cache\File_Store(
+    $makeStore = static fn() => new \Kntnt\Ai_Ready\Core\Cache\File_Store(
         static fn(): string => $root . '/cache', $logger, $coordination,
     );
     $identity = new Identity('llms-txt', 'llms-v1', 0);
@@ -140,7 +140,7 @@ it('refuses warm bytes when existing coordination state is truncated or malforme
         expect($router->resolve(new Request('GET', '/llms.txt')))->toBeNull();
         expect(implode("\n", $lines))->toContain('Cache refused');
         expect(fn() => (new Single_Flight($fresh, $coordination))->once($identity, fn(): string => 'CURRENT'))
-            ->toThrow(\Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact::class);
+            ->toThrow(\Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact::class);
         expect(file_get_contents($fresh->path_for($identity)))->toBe('UNTRUSTWORTHY WARM BYTES');
     } finally {
         $entries = new RecursiveIteratorIterator(

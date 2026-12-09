@@ -9,13 +9,13 @@
  * ISP decomposition into serving / discovery / allowlist concerns is an
  * internal matter, not a proliferation of public interfaces.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * Collects artifact providers and exposes them to Core's consumers.

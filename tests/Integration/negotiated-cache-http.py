@@ -43,7 +43,7 @@ def check(label, condition):
 failures = 0
 base = sys.argv[1].rstrip("/")
 runtime = urllib.request.urlopen(
-    base + "/wp-content/plugins/kntnt-ai-visibility/tests/Integration/php-version.php"
+    base + "/wp-content/plugins/kntnt-ai-ready/tests/Integration/php-version.php"
 ).read().decode()
 if not runtime.startswith("8.4."):
     raise RuntimeError("Expected actual PHP 8.4, got " + runtime)

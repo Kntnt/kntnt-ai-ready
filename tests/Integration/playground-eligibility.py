@@ -41,7 +41,7 @@ def probe(base):
         print(("PASS " if condition else "FAIL ") + label, flush=True)
         failures += not condition
 
-    runtime = request(base + "/wp-content/plugins/kntnt-ai-visibility/tests/Integration/php-version.php")[2].decode()
+    runtime = request(base + "/wp-content/plugins/kntnt-ai-ready/tests/Integration/php-version.php")[2].decode()
     if not runtime.startswith("8.4."):
         raise RuntimeError("Expected actual PHP 8.4, got " + runtime)
     print("Actual Playground PHP " + runtime, flush=True)
@@ -61,7 +61,7 @@ def probe(base):
         check("deployment selects " + policy, control(policy)[2] == b"policy-updated")
         status, _, body = control("purge-url")
         purge_url = html.unescape(body.decode())
-        if status != 200 or "action=kntnt_ai_visibility_clear_cache" not in purge_url:
+        if status != 200 or "action=kntnt_ai_ready_clear_cache" not in purge_url:
             raise RuntimeError("Authenticated clear-cache URL was not available: " + purge_url)
         status, _, _ = request(purge_url, admin)
         check("authorised deployment cache purge completes", status == 200)
@@ -104,7 +104,7 @@ def main():
     command = [
         "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
         "--port=" + base.rsplit(":", 1)[1], "--site-url=" + base,
-        "--mount=" + str(directory.parent.parent) + ":/wordpress/wp-content/plugins/kntnt-ai-visibility",
+        "--mount=" + str(directory.parent.parent) + ":/wordpress/wp-content/plugins/kntnt-ai-ready",
         "--blueprint=" + str(directory / "eligibility-blueprint.json"),
     ]
     worker = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)

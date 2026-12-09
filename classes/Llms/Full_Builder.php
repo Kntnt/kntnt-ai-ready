@@ -13,18 +13,18 @@
  * them; the loop also skips any post that still carries a password, so the
  * aggregation never concatenates protected content nor caches its alternate.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown;
-use Kntnt\Ai_Visibility\Core\Public_Rendering;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown;
+use Kntnt\Ai_Ready\Core\Public_Rendering;
 
 /**
  * Builds the llms-full.txt full-text Markdown.
@@ -85,7 +85,7 @@ final class Full_Builder {
 
 		// Join with a blank line; the per-page front-matter is the record boundary.
 		$document = implode( "\n\n", $parts ) . "\n";
-		$final = apply_filters( 'kntnt_ai_visibility_llms_full_txt', $document );
+		$final = apply_filters( 'kntnt_ai_ready_llms_full_txt', $document );
 
 		return is_string( $final ) ? $final : $document;
 

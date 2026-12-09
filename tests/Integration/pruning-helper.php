@@ -8,10 +8,10 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Plugin;
 
 /** Uses only real, disposable fixture-owned WordPress cache storage. */
 function pruning_store(): File_Store {
@@ -26,7 +26,7 @@ add_action( 'init', static function (): void {
     $version = new Cache_Version( $store );
     if ( ( $_GET['pruning_action'] ?? '' ) === 'reset' ) {
         $store->flush_all();
-        update_option( 'kntnt_ai_visibility_cache_version', 2 );
+        update_option( 'kntnt_ai_ready_cache_version', 2 );
     }
     wp_send_json( [
         'ready' => (bool) get_option( 'pruning_ready' ),
@@ -41,7 +41,7 @@ add_action( 'init', static function (): void {
 }, -100 );
 
 foreach ( [ 'llms_txt' => 'llms-txt', 'llms_full_txt' => 'llms-full' ] as $filter => $kind ) {
-    add_filter( 'kntnt_ai_visibility_' . $filter, static function ( string $bytes ) use ( $kind ): string {
+    add_filter( 'kntnt_ai_ready_' . $filter, static function ( string $bytes ) use ( $kind ): string {
         if ( ( $_SERVER['HTTP_X_PRUNING_OVERLAP'] ?? '' ) !== 'new-after-old' ) {
             return $bytes;
         }
@@ -56,7 +56,7 @@ foreach ( [ 'llms_txt' => 'llms-txt', 'llms_full_txt' => 'llms-full' ] as $filte
 add_filter( 'query', static function ( string $query ): string {
     $kind = $GLOBALS['pruning_published_kind'] ?? null;
     if ( $kind === null || ! str_starts_with( $query, 'SELECT option_value FROM ' )
-        || ! str_contains( $query, "'kntnt_ai_visibility_cache_version'" ) ) {
+        || ! str_contains( $query, "'kntnt_ai_ready_cache_version'" ) ) {
         return $query;
     }
     $prefix = $kind === 'llms-txt' ? 'llms-v' : 'llms-full-v';

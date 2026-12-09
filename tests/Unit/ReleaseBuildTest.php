@@ -23,7 +23,7 @@ describe('Release asset build', function (): void {
         $this->release_root = $test_root . '/kntnt-release-' . bin2hex(random_bytes(8));
         $this->release_repo = $this->release_root . '/repo';
         $this->release_capture = $this->release_root . '/capture';
-        $this->release_zip = $this->release_repo . '/release-assets/kntnt-ai-visibility.zip';
+        $this->release_zip = $this->release_repo . '/release-assets/kntnt-ai-ready.zip';
         mkdir($this->release_repo . '/bin', 0700, true);
         mkdir($this->release_capture, 0700);
         mkdir($this->release_root . '/staging', 0700);
@@ -69,8 +69,8 @@ GH
         };
         $this->release_header = function (string $version, string $marker = 'COMMITTED'): void {
             file_put_contents(
-                $this->release_repo . '/kntnt-ai-visibility.php',
-                "<?php\n/**\n * Plugin Name:       Kntnt AI Visibility\n * Version:           {$version}\n */\n// {$marker}\n",
+                $this->release_repo . '/kntnt-ai-ready.php',
+                "<?php\n/**\n * Plugin Name:       Kntnt AI Ready\n * Version:           {$version}\n */\n// {$marker}\n",
             );
         };
 
@@ -81,9 +81,9 @@ GH
             'composer.json' => "{}\n",
             'composer.lock' => "{}\n",
             'install.php' => "<?php\n",
-            'languages/kntnt-ai-visibility.pot' => "msgid \"\"\n",
+            'languages/kntnt-ai-ready.pot' => "msgid \"\"\n",
             'LICENSE' => "GPL\n",
-            'README.md' => "# Kntnt AI Visibility\n",
+            'README.md' => "# Kntnt AI Ready\n",
             'uninstall.php' => "<?php\n",
             'CHANGELOG.md' => "# Changelog\n",
             'docs/adr/0001-example.md' => "# Example\n",
@@ -136,16 +136,16 @@ GH
 
         // Dev files, bin/ and the Composer manifests stay out; vendor/ comes in.
         expect($entries)->toBe([
-            'kntnt-ai-visibility/LICENSE',
-            'kntnt-ai-visibility/README.md',
-            'kntnt-ai-visibility/autoloader.php',
-            'kntnt-ai-visibility/classes/Plugin.php',
-            'kntnt-ai-visibility/install.php',
-            'kntnt-ai-visibility/kntnt-ai-visibility.php',
-            'kntnt-ai-visibility/languages/kntnt-ai-visibility.pot',
-            'kntnt-ai-visibility/uninstall.php',
-            'kntnt-ai-visibility/vendor/autoload.php',
-            'kntnt-ai-visibility/vendor/composer/autoload_classmap.php',
+            'kntnt-ai-ready/LICENSE',
+            'kntnt-ai-ready/README.md',
+            'kntnt-ai-ready/autoloader.php',
+            'kntnt-ai-ready/classes/Plugin.php',
+            'kntnt-ai-ready/install.php',
+            'kntnt-ai-ready/kntnt-ai-ready.php',
+            'kntnt-ai-ready/languages/kntnt-ai-ready.pot',
+            'kntnt-ai-ready/uninstall.php',
+            'kntnt-ai-ready/vendor/autoload.php',
+            'kntnt-ai-ready/vendor/composer/autoload_classmap.php',
         ]);
         $arguments = explode("\n", trim(file_get_contents($this->release_capture . '/composer-arguments')));
         expect($arguments)->toContain('install')->toContain('--no-dev')->toContain('--optimize-autoloader');
@@ -161,7 +161,7 @@ GH
         expect($process->getExitCode())->toBe(0, $process->getErrorOutput());
         expect($process->getErrorOutput())->toContain('uncommitted changes are not included');
         expect(($this->release_run)([
-            'unzip', '-p', $this->release_zip, 'kntnt-ai-visibility/kntnt-ai-visibility.php',
+            'unzip', '-p', $this->release_zip, 'kntnt-ai-ready/kntnt-ai-ready.php',
         ]))->toContain('// COMMITTED')->not->toContain('WORKTREE');
         expect(($this->release_run)(['unzip', '-Z1', $this->release_zip]))->not->toContain('Untracked.php');
     });
@@ -180,7 +180,7 @@ GH
         // A mismatch is a build failure, reported before anything is built.
         $process = ($this->release_build)();
         expect($process->getExitCode())->toBe(3);
-        expect($process->getErrorOutput())->toContain('HEAD is tagged v1.2.4, but kntnt-ai-visibility.php has Version: 1.2.3.');
+        expect($process->getErrorOutput())->toContain('HEAD is tagged v1.2.4, but kntnt-ai-ready.php has Version: 1.2.3.');
         expect(file_exists($this->release_zip))->toBeFalse();
         expect(file_exists($this->release_capture . '/composer-arguments'))->toBeFalse();
     });

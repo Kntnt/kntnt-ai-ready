@@ -27,7 +27,7 @@ update_option('permalink_structure', '/%postname%/');
 // Exclude the auto-generated cookie-policy page from every artifact by path, so
 // the path-exclusion gate is exercised end to end: its `.md` 404s and it is
 // absent from /llms.txt and /llms-full.txt though it is a published page.
-update_option('kntnt_ai_visibility', ['exclusions' => ['paths' => '/cookiepolicy/']]);
+update_option('kntnt_ai_ready', ['exclusions' => ['paths' => '/cookiepolicy/']]);
 
 // Create the fixture pages. Each carries a known slug, title and body so the
 // e2e can assert the rendered front-matter, the visible H1 and the converted

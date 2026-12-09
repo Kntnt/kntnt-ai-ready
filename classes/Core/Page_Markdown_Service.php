@@ -14,17 +14,17 @@
  * sanitiser — acceptable because the input is the site's own rendered content,
  * not untrusted HTML (docs/spec §4.3).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Materialisation;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Materialisation;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
 use Kntnt\HtmlToMarkdown\Converter\Converter;
 use Kntnt\HtmlToMarkdown\Converter\Options;
 use Kntnt\HtmlToMarkdown\Plugin\Base\BasePlugin;
@@ -133,7 +133,7 @@ final class Page_Markdown_Service implements Page_Markdown {
 			 * @param string   $rendered Default block/shortcode HTML from the_content.
 			 * @param \WP_Post $post     The source whose public body is being rendered.
 			 */
-			$rendered = apply_filters( 'kntnt_ai_visibility_public_content_html', $rendered, $post );
+			$rendered = apply_filters( 'kntnt_ai_ready_public_content_html', $rendered, $post );
 		} catch ( \DomainException $exception ) {
 			throw $exception;
 		} catch ( \Throwable $exception ) {

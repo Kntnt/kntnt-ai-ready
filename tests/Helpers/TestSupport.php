@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Plugin;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 /** Returns a process-owned coordination root, cleaned after workers have stopped. */
 function kntnt_test_publication_directory(): string
@@ -72,7 +72,7 @@ if (!function_exists('kntnt_test_seed_plugin_header')) {
      */
     function kntnt_test_seed_plugin_header(
         array $data,
-        string $file = '/plugins/kntnt-ai-visibility/kntnt-ai-visibility.php'
+        string $file = '/plugins/kntnt-ai-ready/kntnt-ai-ready.php'
     ): void {
         $ref = new ReflectionClass(Plugin::class);
         $ref->getProperty('plugin_data')->setValue(null, $data);

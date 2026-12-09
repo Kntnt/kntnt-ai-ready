@@ -1,10 +1,10 @@
-# Kntnt AI Visibility
+# Kntnt AI Ready
 
-Kntnt AI Visibility is a WordPress plugin that makes content-rich websites discoverable, visible and readable by AI agents.
+Kntnt AI Ready is a WordPress plugin that makes content-rich websites discoverable, visible and readable by AI agents.
 
 ## Position statement
 
-For content-rich websites — corporate sites, online magazines and blogs — that want to be found and accurately represented by AI agents such as ChatGPT, Claude, Gemini and Perplexity, Kntnt AI Visibility is a comprehensive AI-visibility plugin for WordPress. It makes your entire site discoverable, visible and readable to AI agents — and puts you in control of how your content may be used — with no technical setup. Unlike other tools, which each solve only one piece of the puzzle and are often built for e-commerce or dependent on a separate SEO plugin, Kntnt AI Visibility does it all in a single plugin, built exclusively for content sites: simple, complete and dependency-free.
+For content-rich websites — corporate sites, online magazines and blogs — that want to be found and accurately represented by AI agents such as ChatGPT, Claude, Gemini and Perplexity, Kntnt AI Ready is a comprehensive AI-visibility plugin for WordPress. It makes your entire site discoverable, visible and readable to AI agents — and puts you in control of how your content may be used — with no technical setup. Unlike other tools, which each solve only one piece of the puzzle and are often built for e-commerce or dependent on a separate SEO plugin, Kntnt AI Ready does it all in a single plugin, built exclusively for content sites: simple, complete and dependency-free.
 
 ## Vision
 

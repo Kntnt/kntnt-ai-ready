@@ -14,9 +14,9 @@ declare(strict_types=1);
 
 use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Signals\Policy;
-use Kntnt\Ai_Visibility\Signals\Settings;
-use Kntnt\Ai_Visibility\Signals\Signal_State;
+use Kntnt\Ai_Ready\Signals\Policy;
+use Kntnt\Ai_Ready\Signals\Settings;
+use Kntnt\Ai_Ready\Signals\Signal_State;
 
 beforeEach(function (): void {
     Functions\when('__')->returnArg();
@@ -229,9 +229,9 @@ describe('Settings::section', function (): void {
         expect($html)->toContain('</table>');
 
         // The three signal selects must be present.
-        expect($html)->toContain('name="kntnt_ai_visibility[content_signals][search]"');
-        expect($html)->toContain('name="kntnt_ai_visibility[content_signals][ai_input]"');
-        expect($html)->toContain('name="kntnt_ai_visibility[content_signals][ai_train]"');
+        expect($html)->toContain('name="kntnt_ai_ready[content_signals][search]"');
+        expect($html)->toContain('name="kntnt_ai_ready[content_signals][ai_input]"');
+        expect($html)->toContain('name="kntnt_ai_ready[content_signals][ai_train]"');
 
         // The three option values must be present.
         expect($html)->toContain('value="grant"');

@@ -1,5 +1,5 @@
 {
-    "name": "kntnt/kntnt-ai-visibility",
+    "name": "kntnt/kntnt-ai-ready",
     "description": "WordPress plugin that makes content-rich websites discoverable, visible and readable by AI agents.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
@@ -27,7 +27,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Kntnt\\Ai_Visibility\\": "classes/"
+            "Kntnt\\Ai_Ready\\": "classes/"
         }
     },
     "autoload-dev": {

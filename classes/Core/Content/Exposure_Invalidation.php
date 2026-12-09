@@ -2,16 +2,16 @@
 /**
  * Invalidates artifacts across the unified exposure option's lifecycle.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Store;
 
 /**
  * Owns one cache turnover for each saved exposure change or successful reset.
@@ -37,7 +37,7 @@ final readonly class Exposure_Invalidation {
 	public function __construct(
 		private Store $cache,
 		private Cache_Version $version,
-		private string $option_key = 'kntnt_ai_visibility',
+		private string $option_key = 'kntnt_ai_ready',
 	) {}
 
 	/**

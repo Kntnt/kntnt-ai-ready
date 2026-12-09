@@ -9,11 +9,11 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
 use Tests\Helpers\Version_Database;
 
 beforeEach(function (): void {
@@ -21,7 +21,7 @@ beforeEach(function (): void {
     Functions\when('wp_cache_delete')->justReturn(true);
     $this->previous_database = $GLOBALS['wpdb'] ?? null;
     $GLOBALS['wpdb'] = new Version_Database();
-    $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_visibility_cache_version', '2', 'off')");
+    $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_ready_cache_version', '2', 'off')");
     $this->base = sys_get_temp_dir() . '/kntnt-pruning-' . uniqid('', true);
     $this->store = kntnt_test_file_store(fn(): string => $this->base);
     $this->version = new Cache_Version($this->store);
@@ -242,7 +242,7 @@ it('keeps cursor failure optional without following a path outside its owned dir
     $cursor = $this->base . '/llms-txt/.prune-next';
     symlink($sentinel, $cursor);
     $lines = [];
-    $logger = new Kntnt\Ai_Visibility\Core\Plugin_Logger(static function (string $line) use (&$lines): void { $lines[] = $line; });
+    $logger = new Kntnt\Ai_Ready\Core\Plugin_Logger(static function (string $line) use (&$lines): void { $lines[] = $line; });
     Functions\when('wp_json_encode')->alias(static fn(mixed $value): string|false => json_encode($value));
     $fresh = kntnt_test_file_store(fn(): string => $this->base, $logger);
 

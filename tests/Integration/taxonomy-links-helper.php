@@ -8,7 +8,7 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Front_Matter;
 
 // Exercise encoded URL query characters without changing the archive path.
 add_filter( 'term_link', static function ( string $url, WP_Term $term ): string|WP_Error {

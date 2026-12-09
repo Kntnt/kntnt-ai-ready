@@ -15,9 +15,9 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Plugin;
 
-const KNTNT_TEST_PLUGIN_FILE = '/plugins/kntnt-ai-visibility/kntnt-ai-visibility.php';
+const KNTNT_TEST_PLUGIN_FILE = '/plugins/kntnt-ai-ready/kntnt-ai-ready.php';
 
 describe('Plugin', function (): void {
 
@@ -70,7 +70,7 @@ describe('Plugin', function (): void {
     it('derives the slug from the main-file name', function (): void {
         Plugin::get_instance(KNTNT_TEST_PLUGIN_FILE);
 
-        expect(Plugin::get_slug())->toBe('kntnt-ai-visibility');
+        expect(Plugin::get_slug())->toBe('kntnt-ai-ready');
     });
 
     it('returns the plugin directory with a trailing slash', function (): void {
@@ -78,11 +78,11 @@ describe('Plugin', function (): void {
 
         Plugin::get_instance(KNTNT_TEST_PLUGIN_FILE);
 
-        expect(Plugin::get_plugin_dir())->toBe('/plugins/kntnt-ai-visibility/');
+        expect(Plugin::get_plugin_dir())->toBe('/plugins/kntnt-ai-ready/');
     });
 
     it('reads the version from the plugin header via the get_file_data fallback', function (): void {
-        Functions\when('get_file_data')->justReturn(['Version' => '1.2.3', 'PluginURI' => 'https://github.com/Kntnt/kntnt-ai-visibility']);
+        Functions\when('get_file_data')->justReturn(['Version' => '1.2.3', 'PluginURI' => 'https://github.com/Kntnt/kntnt-ai-ready']);
 
         Plugin::get_instance(KNTNT_TEST_PLUGIN_FILE);
 
@@ -101,7 +101,7 @@ describe('Plugin', function (): void {
     it('builds the cache directory under the uploads base', function (): void {
         Functions\when('wp_upload_dir')->justReturn(['basedir' => '/var/www/uploads']);
 
-        expect(Plugin::cache_dir())->toBe('/var/www/uploads/kntnt-ai-visibility-cache');
+        expect(Plugin::cache_dir())->toBe('/var/www/uploads/kntnt-ai-ready-cache');
     });
 
     it('runs the early serve router and falls through on a non-markdown request', function (): void {
@@ -125,7 +125,7 @@ describe('Plugin', function (): void {
     it('flushes rewrite rules and clears the cache on deactivation', function (): void {
         // Point the cache at a directory that does not exist, so flush_all() is a
         // no-op and the test never touches the real filesystem.
-        Functions\when('wp_upload_dir')->justReturn(['basedir' => sys_get_temp_dir() . '/kntnt-aiv-absent-' . uniqid()]);
+        Functions\when('wp_upload_dir')->justReturn(['basedir' => sys_get_temp_dir() . '/kntnt-ai-ready-absent-' . uniqid()]);
         Functions\when('did_action')->justReturn(1);
         Functions\expect('flush_rewrite_rules')->once();
 

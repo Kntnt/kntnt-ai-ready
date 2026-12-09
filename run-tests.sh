@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Single entry point for the Kntnt AI Visibility test suite.
+# Single entry point for the Kntnt AI Ready test suite.
 #
 # Two levels:
 #   Level 1  PHP unit tests (Pest + Brain Monkey + Mockery + Patchwork).

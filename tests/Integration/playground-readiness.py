@@ -65,7 +65,7 @@ class ReadinessTests(unittest.TestCase):
         command = Mock(side_effect=FileNotFoundError("uv") if without_tracker else None)
         owned_subprocess = SimpleNamespace(Popen=Mock(return_value=worker), run=command, STDOUT=subprocess.STDOUT, DEVNULL=subprocess.DEVNULL, TimeoutExpired=subprocess.TimeoutExpired)
         owned_path = Mock(wraps=Path)
-        owned_path.home.return_value = Path("/tmp/kntnt-ai-visibility-no-personal-tracker")
+        owned_path.home.return_value = Path("/tmp/kntnt-ai-ready-no-personal-tracker")
         try:
             with patch.object(module, "os", owned_os), patch.object(module, "subprocess", owned_subprocess), patch.object(module, "time", SimpleNamespace(sleep=Mock())), patch.object(module, "tempfile", SimpleNamespace(TemporaryFile=io.BytesIO)), patch.object(module, "verify", verify), patch.object(module, "stop_worker", stop), patch.object(module, "Path", owned_path) if without_tracker else patch.object(module, "Path", Path), redirect_stdout(io.StringIO()):
                 if verification_error:

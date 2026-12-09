@@ -8,17 +8,17 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Core\Public_Content_Rendering_Failed;
-use Kntnt\Ai_Visibility\Llms\Full_Provider;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Public_Content_Rendering_Failed;
+use Kntnt\Ai_Ready\Llms\Full_Provider;
+use Kntnt\Ai_Ready\Plugin;
 
 /**
  * The fixture's public template selects one published field, never all metadata.
@@ -37,7 +37,7 @@ function kntnt_public_content_body( WP_Post $source ): string {
 }
 
 add_shortcode( 'public_content_fixture', static fn(): string => '<p>ORDINARY-SHORTCODE-TEXT</p>' );
-add_filter( 'kntnt_ai_visibility_public_content_html', static function ( string $html, WP_Post $source ): ?string {
+add_filter( 'kntnt_ai_ready_public_content_html', static function ( string $html, WP_Post $source ): ?string {
 	if ( get_post_meta( $source->ID, 'public_content_fixture', true ) === 'field' ) {
 		$mode = get_option( 'kntnt_public_content_mode', 'valid' );
 		if ( $mode === 'invalid' ) {
@@ -55,7 +55,7 @@ add_filter( 'kntnt_ai_visibility_public_content_html', static function ( string 
 // Render canonical HTML with the same public field selection as the adapter.
 add_filter( 'template_include', static function ( string $template ): string {
 	return get_post_meta( get_queried_object_id(), 'public_content_fixture', true ) === 'field'
-		? WP_PLUGIN_DIR . '/kntnt-ai-visibility/tests/Integration/public-content-template.php' : $template;
+		? WP_PLUGIN_DIR . '/kntnt-ai-ready/tests/Integration/public-content-template.php' : $template;
 } );
 
 // The fixed control token exists only in this disposable installation.

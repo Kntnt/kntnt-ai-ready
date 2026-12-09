@@ -9,17 +9,17 @@
  * Each installation has a stable lock per artifact kind, outside the cache tree so
  * locking never depends on the cache directory already existing.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 /**
  * Holds a per-family lock around cache produce-and-write.
@@ -214,7 +214,7 @@ final class Single_Flight {
 
 		// Resolve the installation namespace lazily; HTML requests never need it.
 		$namespace = hash( 'sha256', $this->store->base_dir() );
-		$this->lock_dir ??= sys_get_temp_dir() . '/kntnt-ai-visibility-locks-' . $namespace;
+		$this->lock_dir ??= sys_get_temp_dir() . '/kntnt-ai-ready-locks-' . $namespace;
 
 		// Ensure the plugin-owned lock directory exists; an injected dir is used as-is.
 		if ( $this->owns_lock_dir && ! is_dir( $this->lock_dir ) ) {
@@ -226,7 +226,7 @@ final class Single_Flight {
 
 		// Keep one stable inode per store and kind, independent of keys or versions.
 		$family = hash( 'sha256', $this->store->base_dir() . "\0" . $identity->kind );
-		$path = $this->lock_dir . '/kntnt-aiv-' . $family . '.lock';
+		$path = $this->lock_dir . '/kntnt-ai-ready-' . $family . '.lock';
 		if ( isset( self::$held[ $path ] ) ) {
 			++self::$held[ $path ]['depth'];
 			return $path;

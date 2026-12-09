@@ -12,17 +12,17 @@
  * is reachable through a filter, dependency-free, so an SEO integration can
  * substitute real titles and descriptions without this module bundling one.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Public_Rendering;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Public_Rendering;
 
 /**
  * Builds the llms.txt index Markdown.
@@ -79,7 +79,7 @@ final class Index_Builder {
 		// their eligible posts into one section per type.
 		$types = $this->selected_types->resolve( 'llms' );
 		$sections = $this->group( $this->eligibility->enumerate( $types ), $types );
-		$sections = apply_filters( 'kntnt_ai_visibility_llms_sections', $sections );
+		$sections = apply_filters( 'kntnt_ai_ready_llms_sections', $sections );
 
 		// Head: H1 site name, optional tagline blockquote, optional intro line.
 		$blocks = [ $this->title() ];
@@ -109,7 +109,7 @@ final class Index_Builder {
 
 		// The assembled document, then the raw escape-hatch filter.
 		$document = implode( "\n\n", $blocks ) . "\n";
-		$final = apply_filters( 'kntnt_ai_visibility_llms_txt', $document );
+		$final = apply_filters( 'kntnt_ai_ready_llms_txt', $document );
 
 		return is_string( $final ) ? $final : $document;
 
@@ -123,7 +123,7 @@ final class Index_Builder {
 	 * @return string
 	 */
 	private function title(): string {
-		$title = apply_filters( 'kntnt_ai_visibility_llms_title', (string) get_bloginfo( 'name' ) );
+		$title = apply_filters( 'kntnt_ai_ready_llms_title', (string) get_bloginfo( 'name' ) );
 
 		return '# ' . ( is_string( $title ) ? $title : '' );
 
@@ -137,7 +137,7 @@ final class Index_Builder {
 	 * @return string
 	 */
 	private function summary(): string {
-		$summary = apply_filters( 'kntnt_ai_visibility_llms_summary', (string) get_bloginfo( 'description' ) );
+		$summary = apply_filters( 'kntnt_ai_ready_llms_summary', (string) get_bloginfo( 'description' ) );
 
 		return is_string( $summary ) ? $this->one_line( $summary ) : '';
 
@@ -152,7 +152,7 @@ final class Index_Builder {
 	 */
 	private function intro(): string {
 		$default = sprintf( 'Markdown index of %s for AI agents. Full text: /llms-full.txt', (string) get_bloginfo( 'name' ) );
-		$intro = apply_filters( 'kntnt_ai_visibility_llms_intro', $default );
+		$intro = apply_filters( 'kntnt_ai_ready_llms_intro', $default );
 
 		return is_string( $intro ) ? $this->one_line( $intro ) : '';
 
@@ -171,7 +171,7 @@ final class Index_Builder {
 		// Core-first title/url/description, then the per-entry filter so an SEO
 		// integration can substitute the real title and meta description.
 		$entry = apply_filters(
-			'kntnt_ai_visibility_llms_entry',
+			'kntnt_ai_ready_llms_entry',
 			[
 				'title'       => $this->one_line( html_entity_decode( (string) get_the_title( $post ), ENT_QUOTES ) ),
 				'url'         => $this->markdown_alternate->url_for( $post ),

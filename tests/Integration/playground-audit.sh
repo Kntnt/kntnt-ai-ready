@@ -27,7 +27,7 @@ trap cleanup EXIT
 set -m
 npx --yes @wp-playground/cli@3.1.36 server --php=8.4 --wp=latest --workers=1 \
 	--port="$PORT" --site-url="$BASE" \
-	--mount="$PLUGIN_ROOT:/wordpress/wp-content/plugins/kntnt-ai-visibility" \
+	--mount="$PLUGIN_ROOT:/wordpress/wp-content/plugins/kntnt-ai-ready" \
 	--blueprint="$SCRIPT_DIR/audit-blueprint.json" >"$SCRATCH/log" 2>&1 &
 SERVER_PID=$!
 set +m

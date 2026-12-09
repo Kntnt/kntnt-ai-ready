@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       Kntnt AI Visibility
- * Plugin URI:        https://github.com/Kntnt/kntnt-ai-visibility
+ * Plugin Name:       Kntnt AI Ready
+ * Plugin URI:        https://github.com/Kntnt/kntnt-ai-ready
  * Description:       Makes content-rich WordPress sites discoverable, visible and readable by AI agents.
  * Version:           0.7.1
  * Requires at least: 6.7
@@ -10,10 +10,10 @@
  * Author URI:        https://www.kntnt.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       kntnt-ai-visibility
+ * Text Domain:       kntnt-ai-ready
  * Domain Path:       /languages
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool True when PHP is 8.4 or newer; false when the guard fires.
  */
-function kntnt_ai_visibility_requirements_check(): bool {
+function kntnt_ai_ready_requirements_check(): bool {
 
 	// Nothing to do when the runtime meets the requirement.
 	if ( version_compare( PHP_VERSION, '8.4', '>=' ) ) {
@@ -50,7 +50,7 @@ function kntnt_ai_visibility_requirements_check(): bool {
 		static function (): void {
 			$message = sprintf(
 				/* translators: 1: required PHP version, 2: current PHP version. */
-				__( 'Kntnt AI Visibility requires PHP %1$s or later. This server runs PHP %2$s. The plugin has been deactivated.', 'kntnt-ai-visibility' ),
+				__( 'Kntnt AI Ready requires PHP %1$s or later. This server runs PHP %2$s. The plugin has been deactivated.', 'kntnt-ai-ready' ),
 				'8.4',
 				PHP_VERSION,
 			);
@@ -71,7 +71,7 @@ function kntnt_ai_visibility_requirements_check(): bool {
 }
 
 // Abort the rest of the bootstrap when the PHP version guard fires.
-if ( ! kntnt_ai_visibility_requirements_check() ) {
+if ( ! kntnt_ai_ready_requirements_check() ) {
 	return;
 }
 
@@ -86,7 +86,7 @@ register_activation_hook(
 		require __DIR__ . '/install.php';
 	},
 );
-register_deactivation_hook( __FILE__, [ \Kntnt\Ai_Visibility\Plugin::class, 'deactivate' ] );
+register_deactivation_hook( __FILE__, [ \Kntnt\Ai_Ready\Plugin::class, 'deactivate' ] );
 
 // Bootstrap the plugin singleton inside a safety net, then run the early serve
 // router before WordPress routing: a cache-grade `.md` hit emits its bytes and
@@ -95,11 +95,11 @@ register_deactivation_hook( __FILE__, [ \Kntnt\Ai_Visibility\Plugin::class, 'dea
 // take down the whole site; the try/catch logs it and surfaces an admin notice
 // while the rest of WordPress keeps running.
 try {
-	\Kntnt\Ai_Visibility\Plugin::get_instance( __FILE__ )->serve_early();
+	\Kntnt\Ai_Ready\Plugin::get_instance( __FILE__ )->serve_early();
 } catch ( \Throwable $e ) {
 	error_log(
 		sprintf(
-			'Kntnt AI Visibility: fatal error during initialization — %s in %s on line %d',
+			'Kntnt AI Ready: fatal error during initialization — %s in %s on line %d',
 			$e->getMessage(),
 			$e->getFile(),
 			$e->getLine(),
@@ -113,7 +113,7 @@ try {
 				esc_html(
 					sprintf(
 						/* translators: %s: error message from the caught exception. */
-						__( 'Kntnt AI Visibility failed to initialize: %s', 'kntnt-ai-visibility' ),
+						__( 'Kntnt AI Ready failed to initialize: %s', 'kntnt-ai-ready' ),
 						$e->getMessage(),
 					),
 				),

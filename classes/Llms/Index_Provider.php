@@ -12,24 +12,24 @@
  * discovered — but the provider still exposes its (empty) discovery descriptor so
  * Release 3 can decide without the interface changing.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact;
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Link_Relation;
-use Kntnt\Ai_Visibility\Core\Artifact\Provider;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Site_Url;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Link_Relation;
+use Kntnt\Ai_Ready\Core\Artifact\Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Site_Url;
 
 /**
  * Provides the singleton llms.txt index artifact.

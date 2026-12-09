@@ -304,7 +304,7 @@ def ignored_revisions(base, all_ids, mode):
 
 def verify(base, ids):
     """Assert sequential source, descendant and aggregate lifecycle contracts."""
-    status, _, runtime = request(base, "/wp-content/plugins/kntnt-ai-visibility/tests/Integration/php-version.php")
+    status, _, runtime = request(base, "/wp-content/plugins/kntnt-ai-ready/tests/Integration/php-version.php")
     assert status == 200 and re.fullmatch(rb"8\.4\.[0-9]+", runtime), runtime
     print(f"Actual PHP runtime: {runtime.decode()} (8.4 asserted); home {base}.", flush=True)
     if os.environ.get("KNTNT_LIFECYCLE_CASES", "all") in ["all", "rename"]:
@@ -332,7 +332,7 @@ def run(subpath):
     with tempfile.TemporaryFile() as log:
         worker = subprocess.Popen([
             "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
-            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-visibility",
+            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-ready",
             f"--blueprint={root}/tests/Integration/lifecycle-blueprint.json",
         ], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:

@@ -2,13 +2,13 @@
 /**
  * Distinguishes singular source pages from the configured blog listing.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * Resolves source roles independently of the current routing query.

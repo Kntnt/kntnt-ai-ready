@@ -14,12 +14,12 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact;
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Link_Relation;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Link_Relation;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
 
 describe('Identity', function (): void {
 

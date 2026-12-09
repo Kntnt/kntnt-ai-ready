@@ -9,13 +9,13 @@
  * provider is a rule, not an enumeration: one provider covers every eligible
  * page (docs/adr/0008).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * One kind of discoverable artifact: how to match, generate and advertise it.

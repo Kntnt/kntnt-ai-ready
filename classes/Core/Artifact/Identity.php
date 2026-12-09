@@ -7,13 +7,13 @@
  * Identity — Core derives the cache filename from it directly and never from
  * the raw request URL (see docs/adr/0007, docs/adr/0008).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * One concrete artifact instance: its kind, cache key and source entity.

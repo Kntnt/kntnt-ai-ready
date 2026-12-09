@@ -11,20 +11,20 @@
  * itself, and realpath-contains the result strictly inside the cache base —
  * defeating traversal and symlink escape (docs/adr/0007).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
-use Kntnt\Ai_Visibility\Core\Http\Failure_Response;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
-use Kntnt\Ai_Visibility\Core\Http\Conditional_Request;
-use Kntnt\Ai_Visibility\Core\Logger;
+use Kntnt\Ai_Ready\Core\Http\Failure_Response;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Http\Conditional_Request;
+use Kntnt\Ai_Ready\Core\Logger;
 
 /**
  * Resolves and serves cache-grade artifact requests from the file cache.
@@ -113,21 +113,21 @@ final class Serve_Router {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param Store                                       $store            The cache store.
-	 * @param \Kntnt\Ai_Visibility\Core\Artifact\Registry $registry         The provider registry (serve allowlist).
-	 * @param Logger|null                                 $logger           Optional logger for refused requests.
-	 * @param int                                         $ttl              Max cache-file age in seconds; 0 disables the safety net.
-	 * @param (callable(): int)|null                      $clock            Returns the current Unix time; defaults to time().
-	 * @param (callable(): string)|null                   $base_path        Returns the home base path (e.g. '/blog') to strip on a
-	 *                                                                      subdirectory install; defaults to '' (root install).
-	 * @param (callable(): int)|null                      $cache_version    Returns the cache version for version-stamped exact
-	 *                                                                      paths; invoked only on an exact-versioned match. Defaults to 1.
-	 * @param (callable(): string)|null                   $canonical_origin Returns the canonical origin (scheme://host[:port]) for the
-	 *                                                                      `.md` back-link; defaults to reading HTTP_HOST.
+	 * @param Store                                  $store            The cache store.
+	 * @param \Kntnt\Ai_Ready\Core\Artifact\Registry $registry         The provider registry (serve allowlist).
+	 * @param Logger|null                            $logger           Optional logger for refused requests.
+	 * @param int                                    $ttl              Max cache-file age in seconds; 0 disables the safety net.
+	 * @param (callable(): int)|null                 $clock            Returns the current Unix time; defaults to time().
+	 * @param (callable(): string)|null              $base_path        Returns the home base path (e.g. '/blog') to strip on a
+	 *                                                                 subdirectory install; defaults to '' (root install).
+	 * @param (callable(): int)|null                 $cache_version    Returns the cache version for version-stamped exact
+	 *                                                                 paths; invoked only on an exact-versioned match. Defaults to 1.
+	 * @param (callable(): string)|null              $canonical_origin Returns the canonical origin (scheme://host[:port]) for the
+	 *                                                                 `.md` back-link; defaults to reading HTTP_HOST.
 	 */
 	public function __construct(
 		private readonly Store $store,
-		private readonly \Kntnt\Ai_Visibility\Core\Artifact\Registry $registry,
+		private readonly \Kntnt\Ai_Ready\Core\Artifact\Registry $registry,
 		private readonly ?Logger $logger = null,
 		private readonly int $ttl = 0,
 		?callable $clock = null,

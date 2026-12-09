@@ -2,13 +2,13 @@
 /**
  * Runs public artifact producers without the requesting visitor's identity.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * Isolates anonymous rendering and restores the caller on every exit.
@@ -66,7 +66,7 @@ final class Public_Rendering {
 			$cache_veto = true;
 		};
 		// Integrations emit this action while producing non-public content.
-		add_action( 'kntnt_ai_visibility_public_content_nocache', $veto );
+		add_action( 'kntnt_ai_ready_public_content_nocache', $veto );
 		$nocache = static function ( array $policy ) use ( &$cache_veto ): array {
 			$cache_veto = true;
 			return $policy;
@@ -121,7 +121,7 @@ final class Public_Rendering {
 		} finally {
 
 			// Remove only this rendering scope's observer and header side effects.
-			remove_action( 'kntnt_ai_visibility_public_content_nocache', $veto );
+			remove_action( 'kntnt_ai_ready_public_content_nocache', $veto );
 			remove_filter( 'nocache_headers', $nocache );
 			if ( ! headers_sent() ) {
 				header_remove();

@@ -14,7 +14,7 @@ A `Content-Signal` is a **group-level** directive with no per-path or per-type a
 - it registers **no** artifact provider, **no** serve pattern and uses **no** cache or early router — a content signal is a directive injected into a file WordPress already owns, not a discoverable artifact ([`GLOSSARY.md`](../GLOSSARY.md));
 - its `boot()` registers exactly two things: a **settings section** and the **`robots_txt` decorator**.
 
-The module namespace is `Kntnt\Ai_Visibility\Signals`, mirroring the terse module namespaces of the other modules (`Markdown`, `Llms`, `Links`).
+The module namespace is `Kntnt\Ai_Ready\Signals`, mirroring the terse module namespaces of the other modules (`Markdown`, `Llms`, `Links`).
 
 ## 1. Settled decisions
 
@@ -32,7 +32,7 @@ The module namespace is `Kntnt\Ai_Visibility\Signals`, mirroring the terse modul
 The three signals and their three states are the module's whole domain. Two value objects carry them.
 
 ```php
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
 /**
  * One signal's declared state.
@@ -61,7 +61,7 @@ enum Signal_State: string {
 ```
 
 ```php
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
 /**
  * The resolved, site-wide content-signal policy.
@@ -111,7 +111,7 @@ The module contributes one comment line and one `Content-Signal` line into the `
 
 ```
 User-agent: *
-# Kntnt AI Visibility — AI usage content signals
+# Kntnt AI Ready — AI usage content signals
 Content-Signal: ai-input=yes
 ```
 
@@ -150,10 +150,10 @@ The `robots_txt` filter runs only when WordPress generates a **virtual** `robots
 ### 4.1 `Signals\Module`
 
 ```php
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Module as Module_Contract;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Module as Module_Contract;
 
 /**
  * Release-4 module: declares AI-usage content signals in robots.txt.
@@ -177,7 +177,7 @@ final class Module implements Module_Contract {
 ### 4.2 `Signals\Robots_Decorator`
 
 ```php
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
 /**
  * Splices the Content-Signal directive into the virtual robots.txt.
@@ -227,9 +227,9 @@ final class Robots_Decorator {
 ### 4.3 `Signals\Settings`
 
 ```php
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
-use Kntnt\Ai_Visibility\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Settings\Section;
 
 /**
  * The module's settings section, resolver, sanitiser and warnings.
@@ -242,10 +242,10 @@ final class Settings {
     public const SECTION_ID = 'content_signals';
 
     /** The developer override filter applied to the resolved policy. */
-    public const FILTER = 'kntnt_ai_visibility_content_signals';
+    public const FILTER = 'kntnt_ai_ready_content_signals';
 
     public function __construct(
-        private readonly string $option_key = 'kntnt_ai_visibility',
+        private readonly string $option_key = 'kntnt_ai_ready',
     ) {}
 
     /**
@@ -284,7 +284,7 @@ final class Settings {
 }
 ```
 
-`policy()` reads the `content_signals` slice of the `kntnt_ai_visibility` option, fills each missing/invalid signal from `Policy::default()`, builds a `Policy`, then applies the developer filter (§5.2) and revalidates the result through `Signal_State::tryFrom()` so a bad filter return cannot produce an invalid policy.
+`policy()` reads the `content_signals` slice of the `kntnt_ai_ready` option, fills each missing/invalid signal from `Policy::default()`, builds a `Policy`, then applies the developer filter (§5.2) and revalidates the result through `Signal_State::tryFrom()` so a bad filter return cannot produce an invalid policy.
 
 ## 5. Settings and the developer filter
 
@@ -296,7 +296,7 @@ A custom section (the same shape as Core's `Content_Settings`, not field-by-fiel
 - three labelled `<select>` controls — **Search**, **AI input**, **AI training** — each offering *Allow* (`grant`), *Disallow* (`reserve`) and *Defer to law and practice* (`defer`), pre-selected to the effective value;
 - per-control help text (§6) explaining the consequence of each choice.
 
-The control names are `kntnt_ai_visibility[content_signals][search|ai_input|ai_train]`; the section's `sanitize` closure delegates to `Settings::sanitize()`.
+The control names are `kntnt_ai_ready[content_signals][search|ai_input|ai_train]`; the section's `sanitize` closure delegates to `Settings::sanitize()`.
 
 ### 5.2 The developer filter
 
@@ -304,7 +304,7 @@ The control names are `kntnt_ai_visibility[content_signals][search|ai_input|ai_t
 
 ```php
 $states = apply_filters(
-    'kntnt_ai_visibility_content_signals',
+    'kntnt_ai_ready_content_signals',
     [ 'search' => 'defer', 'ai_input' => 'grant', 'ai_train' => 'reserve' ], // the resolved string states
 );
 ```

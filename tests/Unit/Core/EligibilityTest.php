@@ -5,7 +5,7 @@
  * is_servable() is the universal hard guard — published, front-end-viewable, not
  * an attachment — the rule that lets the early router serve before WP auth.
  * is_eligible() adds membership of the matrix `.md` set (through the
- * kntnt_ai_visibility_eligible_post_types filter). enumerate() returns the
+ * kntnt_ai_ready_eligible_post_types filter). enumerate() returns the
  * published, non-password-protected posts of the given types, one query per type,
  * grouped in the passed order and ordered within each type for the aggregates.
  *
@@ -16,9 +16,9 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
 
 /**
  * Builds an Eligibility whose matrix reports the given `.md` types.
@@ -103,7 +103,7 @@ describe('Eligibility::is_eligible', function (): void {
 
     it('lets the eligible-post-types filter remove a type', function (): void {
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_eligible_post_types' ? [] : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_eligible_post_types' ? [] : $value,
         );
 
         expect(kntnt_eligibility(['post'])->is_eligible(kntnt_post('post', 'publish')))->toBeFalse();
@@ -135,7 +135,7 @@ describe('Eligibility::enumerate', function (): void {
         $page = kntnt_post('page');
         $post = kntnt_post('post');
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_eligible_post_types' ? ['post'] : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_eligible_post_types' ? ['post'] : $value,
         );
         Functions\when('is_post_type_hierarchical')->justReturn(false);
         Functions\when('get_posts')->alias(fn(array $args): array => $args['post_type'] === 'page' ? [$page] : [$post]);
@@ -145,7 +145,7 @@ describe('Eligibility::enumerate', function (): void {
 
     it('rejects Markdown-excluded posts returned by a WordPress query integration', function (): void {
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_eligible_post_types' ? ['post'] : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_eligible_post_types' ? ['post'] : $value,
         );
         Functions\when('is_post_type_hierarchical')->justReturn(false);
         Functions\when('get_posts')->justReturn([kntnt_post('page')]);

@@ -15,12 +15,12 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
 
 beforeEach(function (): void {
     Functions\when('apply_filters')->alias(fn(string $hook, mixed $value): mixed => $value);
@@ -34,8 +34,8 @@ describe('Selected_Types::resolve', function (): void {
         Functions\when('is_post_type_viewable')->justReturn(true);
         Functions\when('apply_filters')->alias(
             fn(string $hook, mixed $value): mixed => match ($hook) {
-                'kntnt_ai_visibility_eligible_post_types' => ['post'],
-                'kntnt_ai_visibility_llms_post_types', 'kntnt_ai_visibility_llms_full_post_types' => ['page', 'post'],
+                'kntnt_ai_ready_eligible_post_types' => ['post'],
+                'kntnt_ai_ready_llms_post_types', 'kntnt_ai_ready_llms_full_post_types' => ['page', 'post'],
                 default => $value,
             },
         );
@@ -59,9 +59,9 @@ describe('Selected_Types::resolve', function (): void {
         Functions\when('is_post_type_viewable')->alias(fn(string $type): bool => in_array($type, ['page', 'event', 'attachment'], true));
         Functions\when('apply_filters')->alias(
             fn(string $hook, mixed $value): mixed => in_array($hook, [
-                'kntnt_ai_visibility_eligible_post_types',
-                'kntnt_ai_visibility_llms_post_types',
-                'kntnt_ai_visibility_llms_full_post_types',
+                'kntnt_ai_ready_eligible_post_types',
+                'kntnt_ai_ready_llms_post_types',
+                'kntnt_ai_ready_llms_full_post_types',
             ], true) ? ['event', 'internal', 'attachment', 'unknown', 12] : $value,
         );
         $matrix = new Content_Matrix(fn(): array => ['event' => ['md' => false]]);
@@ -97,7 +97,7 @@ describe('Selected_Types::resolve', function (): void {
         $types->shouldReceive('types_for')->with('md')->andReturn(['page', 'post']);
         // A filter tries to add 'event', which is not in the md set.
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_llms_full_post_types' ? ['page', 'event'] : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_llms_full_post_types' ? ['page', 'event'] : $value,
         );
 
         $eligibility = new Eligibility($types, new Exclusions(fn(): string => '', fn(): string => 'https://example.test'));

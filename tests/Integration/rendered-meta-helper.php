@@ -8,18 +8,18 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Plugin;
 
 // This declaration invalidates dependencies; it never selects content for output.
-add_filter( 'kntnt_ai_visibility_public_content_meta_keys', static function ( array $keys, WP_Post $source ): array {
+add_filter( 'kntnt_ai_ready_public_content_meta_keys', static function ( array $keys, WP_Post $source ): array {
 	return $source->post_name === 'rendered-meta' ? [ ...$keys, 'audit_value', '_rendered_section', 'public_sections_*' ] : $keys;
 }, 10, 2 );
 add_shortcode( 'rendered_meta', static function (): string {
 	return '<p>' . esc_html( get_post_meta( get_the_ID(), 'audit_value', true ) ?: 'META-ABSENT' ) . '</p>';
 } );
-add_filter( 'kntnt_ai_visibility_public_content_html', static function ( string $html, WP_Post $source ): string {
+add_filter( 'kntnt_ai_ready_public_content_html', static function ( string $html, WP_Post $source ): string {
 	if ( $source->post_name !== 'rendered-meta' ) {
 		return $html;
 	}

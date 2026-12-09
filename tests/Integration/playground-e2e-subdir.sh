@@ -30,7 +30,7 @@ PORT="${KNTNT_E2E_SUBDIR_PORT:-9413}"
 HOST="http://127.0.0.1:${PORT}"
 SUBPATH="/sub"
 BASE="${HOST}${SUBPATH}"
-MOUNT_TARGET="/wordpress/wp-content/plugins/kntnt-ai-visibility"
+MOUNT_TARGET="/wordpress/wp-content/plugins/kntnt-ai-ready"
 
 VERBOSE=false
 [[ "${1:-}" == "--verbose" ]] && VERBOSE=true

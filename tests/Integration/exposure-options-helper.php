@@ -8,7 +8,7 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
 
 // Mutate through real WordPress functions after all lifecycle hooks are ready.
 add_action( 'wp_loaded', static function (): void {
@@ -34,10 +34,10 @@ add_action( 'wp_loaded', static function (): void {
 		default => null,
 	};
 	if ( $value !== null ) {
-		update_option( 'kntnt_ai_visibility', $value );
+		update_option( 'kntnt_ai_ready', $value );
 	}
 	if ( $action === 'remove' ) {
-		delete_option( 'kntnt_ai_visibility' );
+		delete_option( 'kntnt_ai_ready' );
 	}
 	if ( $action === 'unrelated' ) {
 		update_option( 'kntnt_exposure_options_unrelated', true );
@@ -46,7 +46,7 @@ add_action( 'wp_loaded', static function (): void {
 	header( 'Content-Type: application/json' );
 	echo wp_json_encode( [
 		'php' => PHP_VERSION,
-		'exists' => get_option( 'kntnt_ai_visibility', 'fixture-option-is-absent' ) !== 'fixture-option-is-absent',
+		'exists' => get_option( 'kntnt_ai_ready', 'fixture-option-is-absent' ) !== 'fixture-option-is-absent',
 		'before' => $before,
 		'after' => $version->current(),
 	] );

@@ -11,7 +11,7 @@ declare( strict_types = 1 );
 require __DIR__ . '/audit-seed.php';
 
 // Include posts in the full aggregate so dated identities are covered there.
-update_option( 'kntnt_ai_visibility', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
+update_option( 'kntnt_ai_ready', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
 
 // Preserve the audited translations and add paths whose parents are significant.
 $ids = get_option( 'kntnt_audit_ids' );

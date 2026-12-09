@@ -12,17 +12,17 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Content\Exposure_Invalidation;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Content\Exposure_Invalidation;
 use Tests\Helpers\Version_Database;
 
 beforeEach(function (): void {
     // Use real Core services and actual SQL at the WordPress DB boundary.
     $this->previous_database = $GLOBALS['wpdb'] ?? null;
     $GLOBALS['wpdb'] = new Version_Database();
-    $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_visibility_cache_version', '5', 'off')");
+    $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_ready_cache_version', '5', 'off')");
     Functions\when('wp_cache_delete')->justReturn(true);
     Functions\when('wp_mkdir_p')->alias(static fn(string $path): bool => is_dir($path) || mkdir($path, 0777, true));
     $this->base = sys_get_temp_dir() . '/kntnt-exposure-' . uniqid('', true);
@@ -41,7 +41,7 @@ afterEach(function (): void {
 });
 
 it('revokes per-page bytes and aggregate generations on a first matrix-only save', function (): void {
-    $this->observer->on_option_add('kntnt_ai_visibility', [
+    $this->observer->on_option_add('kntnt_ai_ready', [
         'content_types' => ['page' => ['md' => false]],
         'exclusions' => ['paths' => ''],
     ]);
@@ -62,7 +62,7 @@ it('turns over the cache once when both exposure slices change', function (): vo
 });
 
 it('removes output generated under the previous policy after settings deletion', function (): void {
-    $this->observer->on_option_delete('kntnt_ai_visibility');
+    $this->observer->on_option_delete('kntnt_ai_ready');
 
     expect($this->store->read($this->page))->toBeNull();
     expect($this->store->read($this->aggregate))->toBeNull();

@@ -9,13 +9,13 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Llms\Index_Builder;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Llms\Index_Builder;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
 
 /**
  * Supplies WordPress boundaries while keeping all plugin collaborators real.

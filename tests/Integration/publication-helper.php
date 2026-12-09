@@ -8,18 +8,18 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Core\Publication_Source;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Publication_Source;
+use Kntnt\Ai_Ready\Plugin;
 
 // Real WordPress translation boundaries available before the early router.
 $publication_translation = $_SERVER['HTTP_X_PUBLICATION_TRANSLATION'] ?? '';
@@ -29,15 +29,15 @@ if ( $publication_translation === 'loaded' ) {
 		'singular' => 'This content cannot produce a public artifact.',
 		'translations' => [ 'FIXTURE-LOADED-TRANSLATION' ],
 	] ) );
-	$GLOBALS['l10n']['kntnt-ai-visibility'] = $catalogue;
+	$GLOBALS['l10n']['kntnt-ai-ready'] = $catalogue;
 } elseif ( $publication_translation === 'gettext' ) {
 	add_filter( 'gettext', static function ( string $translation, string $source, string $domain ): string {
-		return $source === 'This content cannot produce a public artifact.' && $domain === 'kntnt-ai-visibility'
+		return $source === 'This content cannot produce a public artifact.' && $domain === 'kntnt-ai-ready'
 			? 'FIXTURE-GLOBAL-TRANSLATION'
 			: $translation;
 	}, 10, 3 );
-	add_filter( 'gettext_kntnt-ai-visibility', static function ( string $translation, string $source, string $domain ): string {
-		return $source === 'This content cannot produce a public artifact.' && $domain === 'kntnt-ai-visibility'
+	add_filter( 'gettext_kntnt-ai-ready', static function ( string $translation, string $source, string $domain ): string {
+		return $source === 'This content cannot produce a public artifact.' && $domain === 'kntnt-ai-ready'
 			&& $translation === 'FIXTURE-GLOBAL-TRANSLATION'
 			? 'FIXTURE-DOMAIN-TRANSLATION'
 			: $translation;
@@ -50,7 +50,7 @@ function publication_sql_failure(): void {
 	$wpdb->show_errors();
 	add_filter( 'query', static function ( string $query ): string {
 		return str_starts_with( $query, 'SELECT option_value FROM ' )
-			&& str_contains( $query, "'kntnt_ai_visibility_cache_version'" )
+			&& str_contains( $query, "'kntnt_ai_ready_cache_version'" )
 			? 'SELECT option_value FROM publication_missing_options'
 			: $query;
 	} );
@@ -64,12 +64,12 @@ if ( ( $_SERVER['HTTP_X_PUBLICATION_SQL_FAILURE'] ?? '' ) === 'early' ) {
 
 /** Builds the real public service graph for deliberately queued source work. */
 function publication_service(): Page_Markdown_Service {
-	$matrix = new Content_Matrix( static fn(): array => get_option( 'kntnt_ai_visibility', [] )['content_types'] ?? [] );
+	$matrix = new Content_Matrix( static fn(): array => get_option( 'kntnt_ai_ready', [] )['content_types'] ?? [] );
 	$matrix->register_column( new Capability_Column( 'md', 'Markdown', '', static fn(): bool => true ) );
 	$state = new Publication_Source(
 		static fn(): Eligibility => new Eligibility(
 			$matrix,
-			new Exclusions( static fn(): string => get_option( 'kntnt_ai_visibility', [] )['exclusions']['paths'] ?? '', home_url( ... ) ),
+			new Exclusions( static fn(): string => get_option( 'kntnt_ai_ready', [] )['exclusions']['paths'] ?? '', home_url( ... ) ),
 		),
 		new Markdown_Alternate(),
 	);
@@ -83,7 +83,7 @@ function publication_queued( string $action ): array {
 	global $wp_rewrite;
 	$wp_rewrite->set_permalink_structure( $mode === 'plain' ? '' : '/%postname%/' );
 	update_option( 'show_on_front', 'posts' );
-	update_option( 'kntnt_ai_visibility', [] );
+	update_option( 'kntnt_ai_ready', [] );
 	$parent_id = wp_insert_post( [ 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Queue parent', 'post_name' => $action . '-parent' ] );
 	$id = wp_insert_post( [
 		'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Queued source',
@@ -124,14 +124,14 @@ function publication_queued( string $action ): array {
 	$refused = false;
 	try {
 		$service->materialise( $old_identity, $source );
-	} catch ( \Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact ) {
+	} catch ( \Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact ) {
 		$refused = true;
 	}
 	$restored = $GLOBALS['wp_object_cache'] === $cache;
 	return [ 'refused' => $refused, 'restored' => $restored, 'old' => $old_url, 'current' => $current_url, 'case' => $case ];
 }
 
-add_filter( 'kntnt_ai_visibility_is_excluded', static function ( bool $excluded, WP_Post $post ): bool {
+add_filter( 'kntnt_ai_ready_is_excluded', static function ( bool $excluded, WP_Post $post ): bool {
 	// Enumeration already holds this WP_Post when another writer changes it.
 	if ( $post->post_name === 'publication-queued' && get_option( 'publication_queue' ) ) {
 		delete_option( 'publication_queue' );
@@ -140,7 +140,7 @@ add_filter( 'kntnt_ai_visibility_is_excluded', static function ( bool $excluded,
 	return $excluded;
 }, 10, 2 );
 
-foreach ( [ 'kntnt_ai_visibility_llms_txt' => 'index', 'kntnt_ai_visibility_llms_full_txt' => 'full' ] as $hook => $kind ) {
+foreach ( [ 'kntnt_ai_ready_llms_txt' => 'index', 'kntnt_ai_ready_llms_full_txt' => 'full' ] as $hook => $kind ) {
 	add_filter( $hook, static function ( string $document ) use ( $kind ): string {
 		$final = get_option( 'publication_final' );
 		if ( is_array( $final ) && $final['kind'] === $kind ) {
@@ -161,12 +161,12 @@ add_shortcode( 'publication_revoke', static function ( array|string $attributes 
 	if ( $case === 'password' ) {
 		wp_update_post( [ 'ID' => $id, 'post_password' => 'revoked-secret' ] );
 	} elseif ( $case === 'exclusion' ) {
-		$options = get_option( 'kntnt_ai_visibility', [] );
+		$options = get_option( 'kntnt_ai_ready', [] );
 		$options['exclusions']['paths'] = '/publication-exclusion/';
-		update_option( 'kntnt_ai_visibility', $options );
+		update_option( 'kntnt_ai_ready', $options );
 	} elseif ( $case === 'whole' ) {
 		// A separate same-base store is a real deactivation/clear-cache callsite.
-		( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( \Kntnt\Ai_Visibility\Plugin::cache_dir( ... ) ) )->flush_all();
+		( new \Kntnt\Ai_Ready\Core\Cache\File_Store( \Kntnt\Ai_Ready\Plugin::cache_dir( ... ) ) )->flush_all();
 	} else {
 		wp_update_post( [ 'ID' => $id, 'post_status' => 'draft' ] );
 	}
@@ -187,7 +187,7 @@ add_action( 'template_redirect', static function (): void {
 	}
 	$action = (string) ( $_GET['publication_action'] ?? '' );
 	if ( str_starts_with( $action, 'stampede-' ) ) {
-		$directories = glob( sys_get_temp_dir() . '/kntnt-ai-visibility-locks*', GLOB_ONLYDIR ) ?: [];
+		$directories = glob( sys_get_temp_dir() . '/kntnt-ai-ready-locks*', GLOB_ONLYDIR ) ?: [];
 		if ( $action === 'stampede-turn' ) {
 			$turn = (int) get_option( 'publication_stampede_turn', 0 ) + 1;
 			update_option( 'publication_stampede_turn', $turn );
@@ -231,8 +231,8 @@ add_action( 'template_redirect', static function (): void {
 		}
 		$refused = false;
 		try {
-			( new \Kntnt\Ai_Visibility\Core\Cache\Cache_Version() )->current();
-		} catch ( \Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact ) {
+			( new \Kntnt\Ai_Ready\Core\Cache\Cache_Version() )->current();
+		} catch ( \Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact ) {
 			$refused = true;
 		}
 		header( 'Content-Type: application/json' );
@@ -273,7 +273,7 @@ add_action( 'template_redirect', static function (): void {
 	if ( ( $_GET['publication_action'] ?? '' ) === 'version' ) {
 		// Emulate another writer after this request has primed WordPress options.
 		global $wpdb;
-		$version = new \Kntnt\Ai_Visibility\Core\Cache\Cache_Version();
+		$version = new \Kntnt\Ai_Ready\Core\Cache\Cache_Version();
 		$before = $version->current();
 		get_option( $version::OPTION );
 		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %d WHERE option_name = %s", $before + 7, $version::OPTION ) );

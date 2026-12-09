@@ -85,7 +85,7 @@ def probe(base):
         check(action + " restores query object identities/aliases, Loop globals, locale and caller", result["restored"])
         if "failure" in action:
             if "conversion" in action:
-                check(action + " propagates typed conversion exception", result.get("error_class") == "Kntnt\\Ai_Visibility\\Core\\Markdown_Conversion_Failed")
+                check(action + " propagates typed conversion exception", result.get("error_class") == "Kntnt\\Ai_Ready\\Core\\Markdown_Conversion_Failed")
             else:
                 check(action + " propagates content exception", result.get("error") == "source-context-failure")
             check(action + " exception occurs in correct source context", result.get("failure_context") == marker(sources["a-en_GB"]))
@@ -106,7 +106,7 @@ def main():
     command = [
         "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
         "--port=" + base.rsplit(":", 1)[1], "--site-url=" + base,
-        "--mount=" + str(directory.parent.parent) + ":/wordpress/wp-content/plugins/kntnt-ai-visibility",
+        "--mount=" + str(directory.parent.parent) + ":/wordpress/wp-content/plugins/kntnt-ai-ready",
         "--blueprint=" + str(directory / "source-context-blueprint.json"),
     ]
     worker = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)

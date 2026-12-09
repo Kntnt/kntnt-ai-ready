@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="kntnt-ai-visibility">
+<ruleset name="kntnt-ai-ready">
 
 	<description>WordPress Coding Standards with the four deliberate deviations documented in docs/coding-standards.md.</description>
 
@@ -7,7 +7,7 @@
 	     Tests follow the Pest/PSR idiom (camelCase, spaces) by design and are not
 	     WPCS-conformant, so they are intentionally out of scope here. -->
 	<file>classes/</file>
-	<file>kntnt-ai-visibility.php</file>
+	<file>kntnt-ai-ready.php</file>
 	<file>autoloader.php</file>
 	<file>install.php</file>
 	<file>uninstall.php</file>
@@ -41,7 +41,7 @@
 
 		<!--
 			Deliberate deviation 3: namespaces over global function prefixes.
-			PHP code lives inside \Kntnt\Ai_Visibility rather than under a
+			PHP code lives inside \Kntnt\Ai_Ready rather than under a
 			kntnt_ function-name prefix. The prefix is still used for identifiers
 			that live in a global registry (hooks, options, transients).
 		-->

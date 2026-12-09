@@ -9,13 +9,13 @@
  * that dependency is off, so the subset guarantee holds), and the zero-config
  * default closure that decides a cell when the owner has saved nothing.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
 /**
  * One artifact kind's column in the content-type capability matrix.

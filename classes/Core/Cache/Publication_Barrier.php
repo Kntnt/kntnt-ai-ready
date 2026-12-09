@@ -2,13 +2,13 @@
 /**
  * Serialises short publication and revocation operations for one cache store.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
 /**
  * Keeps a generation outside the tree which invalidation removes.
@@ -143,7 +143,7 @@ final class Publication_Barrier {
 
 		// The stable inode must survive flushes and be shared by every writer.
 		$directory = $this->directory ?? sys_get_temp_dir();
-		$path = $directory . '/kntnt-aiv-publication-' . hash( 'sha256', $this->base ) . '.lock';
+		$path = $directory . '/kntnt-ai-ready-publication-' . hash( 'sha256', $this->base ) . '.lock';
 		if ( isset( self::$held[ $path ] ) ) {
 			return $operation( self::$held[ $path ] );
 		}

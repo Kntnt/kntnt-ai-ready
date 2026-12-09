@@ -8,13 +8,13 @@
  * over the date; otherwise an If-Modified-Since no older than the resource is
  * fresh, provided the representation has a known modification time.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Http;
+namespace Kntnt\Ai_Ready\Core\Http;
 
 /**
  * Evaluates HTTP conditional-request freshness.

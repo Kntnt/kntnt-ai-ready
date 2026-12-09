@@ -7,13 +7,13 @@
  * artifacts on every HTML response). Providers branch on $post === null to decide
  * which relations to return for each scope (docs/adr/0008).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * The context in which a provider is asked to advertise itself.

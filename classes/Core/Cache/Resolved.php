@@ -8,15 +8,15 @@
  * contained realpath — guaranteed by resolve() to be an existing file strictly
  * inside the cache base.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
 
 /**
  * A contained cache path and the serve pattern that matched the request.

@@ -14,7 +14,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 describe('Plugin_Logger', function (): void {
 
@@ -33,7 +33,7 @@ describe('Plugin_Logger', function (): void {
         $logger->error('Cache write failed', ['path' => '/tmp/x.md']);
 
         expect($lines)->toHaveCount(1);
-        expect($lines[0])->toContain('Kntnt AI Visibility');
+        expect($lines[0])->toContain('Kntnt AI Ready');
         expect($lines[0])->toContain('ERROR');
         expect($lines[0])->toContain('Cache write failed');
         expect($lines[0])->toContain('{"path":"\/tmp\/x.md"}');

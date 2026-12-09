@@ -2,13 +2,13 @@
 /**
  * An immutable cached representation detached from its removable pathname.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Cache;
+namespace Kntnt\Ai_Ready\Core\Cache;
 
 /**
  * Supplies the same bytes and metadata to response headers and body.

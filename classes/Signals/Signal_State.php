@@ -5,13 +5,13 @@
  * The string backing is the stored and filtered form; directive_value() maps it
  * to the robots.txt token, returning null for Defer (the signal is then omitted).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.4.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
 /**
  * The tri-state of a single content signal.

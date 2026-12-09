@@ -14,12 +14,12 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Materialisation;
-use Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Materialisation;
+use Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
 use Symfony\Component\Process\Process;
 
 /**
@@ -57,7 +57,7 @@ it('preserves unrelated locks and cleans its resources when the single-flight su
 
     // Emulate an installation's shared locks inside a disposable system root.
     $temporary_root = $this->base . '/system-temp';
-    $shared = $temporary_root . '/kntnt-ai-visibility-locks';
+    $shared = $temporary_root . '/kntnt-ai-ready-locks';
     mkdir($shared, 0700, true);
     $sentinel = $shared . '/unrelated.lock';
     file_put_contents($sentinel, 'ACTIVE');
@@ -405,7 +405,7 @@ describe('Single_Flight::once', function (): void {
         $temporary_root = $this->base . '/system-temp';
         mkdir($temporary_root, 0700, true);
         $temporary_root_mock = \Patchwork\redefine('sys_get_temp_dir', static fn(): string => $temporary_root);
-        $managed = $temporary_root . '/kntnt-ai-visibility-locks-' . hash('sha256', $this->base);
+        $managed = $temporary_root . '/kntnt-ai-ready-locks-' . hash('sha256', $this->base);
         $identity = new Identity('markdown-alternate', 'managed', 7);
 
         // Construction stays lazy; the first miss creates the owned directory.

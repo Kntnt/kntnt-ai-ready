@@ -98,7 +98,7 @@ def probe(base):
         check(mode + " failed renderer publishes no page or partial full artifact", state["page"] is None and state["full"] is None)
         if mode == "throw":
             result = control("direct-failure")
-            check("renderer exception has its own typed discriminator", result.get("error_class") == "Kntnt\\Ai_Visibility\\Core\\Public_Content_Rendering_Failed")
+            check("renderer exception has its own typed discriminator", result.get("error_class") == "Kntnt\\Ai_Ready\\Core\\Public_Content_Rendering_Failed")
             check("renderer exception preserves internal diagnostic cause", result.get("previous") == "PRIVATE-RENDERER-DIAGNOSTIC" and any("Public content rendering failed" in line for line in result["logs"]))
             check("renderer exception runs in anonymous source context", result["failure_context"])
             check("renderer exception restores exact caller query, Loop, audience, locale and request", result["restored"])
@@ -117,7 +117,7 @@ def main():
     command = [
         "npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
         "--port=" + base.rsplit(":", 1)[1], "--site-url=" + base,
-        "--mount=" + str(directory.parent.parent) + ":/wordpress/wp-content/plugins/kntnt-ai-visibility",
+        "--mount=" + str(directory.parent.parent) + ":/wordpress/wp-content/plugins/kntnt-ai-ready",
         "--blueprint=" + str(directory / "public-content-blueprint.json"),
     ]
     worker = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)

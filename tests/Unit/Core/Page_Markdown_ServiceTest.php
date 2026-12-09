@@ -18,13 +18,13 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Materialisation;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Materialisation;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 beforeEach(function (): void {
     Functions\when('add_action')->justReturn(true);
@@ -104,10 +104,10 @@ describe('Page_Markdown_Service::for_post', function (): void {
     it('distinguishes an invalid public renderer from a successful empty body', function (): void {
         $post = new WP_Post();
         Functions\when('apply_filters')->alias(static fn(string $hook, mixed $value): mixed =>
-            $hook === 'kntnt_ai_visibility_public_content_html' ? null : $value);
+            $hook === 'kntnt_ai_ready_public_content_html' ? null : $value);
 
         expect(fn(): string => $this->service->for_post($post))
-            ->toThrow(Kntnt\Ai_Visibility\Core\Public_Content_Rendering_Failed::class);
+            ->toThrow(Kntnt\Ai_Ready\Core\Public_Content_Rendering_Failed::class);
     });
 
     it('reports a thrown public renderer failure without publishing bytes and retries', function (): void {
@@ -116,7 +116,7 @@ describe('Page_Markdown_Service::for_post', function (): void {
         $identity = new Identity('markdown-alternate', 'renderer-retry', 7);
         $fails = true;
         Functions\when('apply_filters')->alias(static function (string $hook, mixed $value) use (&$fails): mixed {
-            if ($hook === 'kntnt_ai_visibility_public_content_html') {
+            if ($hook === 'kntnt_ai_ready_public_content_html') {
                 if ($fails) {
                     throw new RuntimeException('private integration diagnostic');
                 }
@@ -126,7 +126,7 @@ describe('Page_Markdown_Service::for_post', function (): void {
         });
 
         expect(fn(): Materialisation => $this->service->materialise($identity, $post))
-            ->toThrow(Kntnt\Ai_Visibility\Core\Public_Content_Rendering_Failed::class);
+            ->toThrow(Kntnt\Ai_Ready\Core\Public_Content_Rendering_Failed::class);
         expect($this->store->has($identity))->toBeFalse();
         $fails = false;
         $result = $this->service->materialise($identity, $post);

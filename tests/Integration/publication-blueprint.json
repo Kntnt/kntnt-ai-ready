@@ -3,7 +3,7 @@
     "preferredVersions": { "php": "8.4", "wp": "latest" },
     "steps": [
         { "step": "defineWpConfigConsts", "consts": { "WP_DEBUG": true, "WP_DEBUG_DISPLAY": true } },
-        { "step": "activatePlugin", "pluginPath": "kntnt-ai-visibility/kntnt-ai-visibility.php" },
-        { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-visibility/tests/Integration/publication-seed.php';" }
+        { "step": "activatePlugin", "pluginPath": "kntnt-ai-ready/kntnt-ai-ready.php" },
+        { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-ready/tests/Integration/publication-seed.php';" }
     ]
 }

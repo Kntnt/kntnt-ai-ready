@@ -2,13 +2,13 @@
 /**
  * The resolved, site-wide content-signal policy.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.4.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
 /**
  * The three content signals' resolved states.

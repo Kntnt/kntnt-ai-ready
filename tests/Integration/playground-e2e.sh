@@ -33,7 +33,7 @@ PLUGIN_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 CLI_VERSION="3.1.36"
 PORT="${KNTNT_E2E_PORT:-9412}"
 BASE="http://127.0.0.1:${PORT}"
-MOUNT_TARGET="/wordpress/wp-content/plugins/kntnt-ai-visibility"
+MOUNT_TARGET="/wordpress/wp-content/plugins/kntnt-ai-ready"
 
 VERBOSE=false
 [[ "${1:-}" == "--verbose" ]] && VERBOSE=true

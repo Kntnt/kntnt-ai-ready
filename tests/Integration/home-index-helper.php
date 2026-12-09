@@ -34,7 +34,7 @@ add_action( 'wp_loaded', static function (): void {
 
     // Start each warm-order scenario with no persisted artifacts.
     if ( $action === 'flush' || $action === 'explicit' ) {
-        ( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() ) )->flush_all();
+        ( new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() ) )->flush_all();
     }
 
     // Report readiness only after all rewrite and option hooks have run.

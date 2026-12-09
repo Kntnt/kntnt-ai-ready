@@ -26,5 +26,5 @@ it('boots the plugin in WordPress Playground on PHP 8.4', function (): void {
     $joined = implode("\n", $output);
 
     expect($exit_code)->toBe(0, $joined);
-    expect($joined)->toContain('KNTNT_AI_VISIBILITY_BOOT_OK');
+    expect($joined)->toContain('KNTNT_AI_READY_BOOT_OK');
 })->group('e2e');

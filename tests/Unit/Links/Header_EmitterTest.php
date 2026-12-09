@@ -24,11 +24,11 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Link_Relation;
-use Kntnt\Ai_Visibility\Core\Artifact\Provider;
-use Kntnt\Ai_Visibility\Core\Artifact\Registry;
-use Kntnt\Ai_Visibility\Links\Header_Emitter;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Link_Relation;
+use Kntnt\Ai_Ready\Core\Artifact\Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Registry;
+use Kntnt\Ai_Ready\Links\Header_Emitter;
 
 /**
  * Builds a Header_Emitter backed by the given providers.

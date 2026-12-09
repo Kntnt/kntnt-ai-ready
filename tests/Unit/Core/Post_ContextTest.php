@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Post_Context;
+use Kntnt\Ai_Ready\Core\Post_Context;
 
 it('renders the source post then restores all caller globals, including on failure', function (): void {
     $source = new WP_Post();

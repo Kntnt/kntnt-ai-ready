@@ -7,13 +7,13 @@
  * unless the logger is constructed verbose (Core passes WP_DEBUG), keeping the
  * production log to warnings and errors.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * Levelled logger that formats one line per record and hands it to a sink.
@@ -119,7 +119,7 @@ final class Plugin_Logger implements Logger {
 
 		// Build a single line: a fixed plugin tag, the level, the message, and
 		// the context encoded as JSON only when there is context to show.
-		$line = sprintf( '[Kntnt AI Visibility] [%s] %s', $level, $message );
+		$line = sprintf( '[Kntnt AI Ready] [%s] %s', $level, $message );
 		if ( $context !== [] ) {
 			$line .= ' ' . (string) wp_json_encode( $context );
 		}

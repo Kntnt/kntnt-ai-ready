@@ -9,16 +9,16 @@
  * that keeps only the lines that compile, reporting the rejected ones as a
  * settings error so a typo is never silently stored as an inert pattern.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.5.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
-use Kntnt\Ai_Visibility\Core\Settings\Field;
-use Kntnt\Ai_Visibility\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Settings\Field;
+use Kntnt\Ai_Ready\Core\Settings\Section;
 
 /**
  * Builds the path-exclusion section; Core owns option lifecycle invalidation.
@@ -56,15 +56,15 @@ final class Exclusion_Settings {
 
 		return new Section(
 			self::SECTION_ID,
-			static fn(): string => __( 'Excluded paths', 'kntnt-ai-visibility' ),
+			static fn(): string => __( 'Excluded paths', 'kntnt-ai-ready' ),
 			fields: [
 				new Field(
 					key: self::FIELD_KEY,
-					label: static fn(): string => __( 'Path patterns', 'kntnt-ai-visibility' ),
+					label: static fn(): string => __( 'Path patterns', 'kntnt-ai-ready' ),
 					type: 'text',
 					default: '',
 					sanitize: [ self::class, 'sanitize_patterns' ],
-					description: static fn(): string => __( 'One regular expression per line, matched against each page’s path (e.g. /cookiepolicy/). A matching page is left out of its .md alternate, llms.txt and llms-full.txt. Write the pattern without delimiters or flags — matching is Unicode-aware and case-insensitive. Anchor with ^ and $ as needed; an invalid line is reported and dropped when you save.', 'kntnt-ai-visibility' ),
+					description: static fn(): string => __( 'One regular expression per line, matched against each page’s path (e.g. /cookiepolicy/). A matching page is left out of its .md alternate, llms.txt and llms-full.txt. Write the pattern without delimiters or flags — matching is Unicode-aware and case-insensitive. Anchor with ^ and $ as needed; an invalid line is reported and dropped when you save.', 'kntnt-ai-ready' ),
 					render: [ self::class, 'render_textarea' ],
 				),
 			],
@@ -103,11 +103,11 @@ final class Exclusion_Settings {
 		// pattern the author believes is excluding something.
 		if ( $invalid !== [] ) {
 			add_settings_error(
-				'kntnt_ai_visibility',
+				'kntnt_ai_ready',
 				'invalid-exclusion-pattern',
 				sprintf(
 					/* translators: %s: comma-separated list of the rejected patterns. */
-					__( 'These exclusion patterns are not valid regular expressions and were removed: %s', 'kntnt-ai-visibility' ),
+					__( 'These exclusion patterns are not valid regular expressions and were removed: %s', 'kntnt-ai-ready' ),
 					implode( ', ', $invalid ),
 				),
 				'error',

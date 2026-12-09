@@ -12,16 +12,16 @@
  * path-excluded entries, so the early-served per-page cache never holds
  * protected content and no artifact carries a path the owner excluded.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
 
 /**
  * Decides what may be served, what is `.md`-eligible, and what to aggregate.
@@ -164,7 +164,7 @@ final class Eligibility {
 
 		// The matrix `md` column is the source; the filter is the developer escape
 		// hatch mirroring it.
-		$types = apply_filters( 'kntnt_ai_visibility_eligible_post_types', $this->types->types_for( 'md' ) );
+		$types = apply_filters( 'kntnt_ai_ready_eligible_post_types', $this->types->types_for( 'md' ) );
 
 		// Filters are an integration boundary; reject malformed selections and
 		// prevent injected types bypassing the universal public-artifact guard.

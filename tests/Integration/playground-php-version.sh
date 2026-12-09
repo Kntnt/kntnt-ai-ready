@@ -11,7 +11,7 @@ assert_playground_php_version() (
 	local runtime
 
 	# Read PHP_VERSION from the worker, independently of CLI banners and flags.
-	runtime="$(curl -fsS "${base}/wp-content/plugins/kntnt-ai-visibility/tests/Integration/php-version.php")" || return 1
+	runtime="$(curl -fsS "${base}/wp-content/plugins/kntnt-ai-ready/tests/Integration/php-version.php")" || return 1
 	if [[ ! "$runtime" =~ ^8\.4\.[0-9]+$ ]]; then
 		echo "Error: expected actual Playground PHP 8.4, got '${runtime}'." >&2
 		return 1

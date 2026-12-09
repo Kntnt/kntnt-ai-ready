@@ -8,8 +8,8 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Plugin;
 
 // Fixed fixture tokens never ship as an installed production plugin.
 add_action( 'init', static function (): void {

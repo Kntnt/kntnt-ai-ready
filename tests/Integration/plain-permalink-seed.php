@@ -24,7 +24,7 @@ foreach ( [ 'en_GB', 'sv_SE' ] as $locale ) {
     wp_update_post( [ 'ID' => $ids[ $locale ]['post'], 'post_name' => 'plain-story' ] );
 }
 update_post_meta( $ids['sv_SE']['post'], '_original_post', get_post_meta( $ids['en_GB']['post'], '_original_post', true ) );
-update_option( 'kntnt_ai_visibility', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
+update_option( 'kntnt_ai_ready', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
 update_option( 'kntnt_plain_permalink_ids', $ids );
 
 // Start with the reported failing configuration, using the native lifecycle.

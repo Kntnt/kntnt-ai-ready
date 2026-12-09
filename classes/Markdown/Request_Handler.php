@@ -13,26 +13,26 @@
  * The decision logic (negotiate, trailing-slash target, inline response shape)
  * is pure and unit-tested; the header/body/exit shell is covered end-to-end.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Markdown;
+namespace Kntnt\Ai_Ready\Markdown;
 
-use Kntnt\Ai_Visibility\Core\Http\Failure_Response;
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Http\Conditional_Request;
-use Kntnt\Ai_Visibility\Core\Http\Request_Factory;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Markdown_Conversion_Failed;
-use Kntnt\Ai_Visibility\Core\Public_Content_Rendering_Failed;
-use Kntnt\Ai_Visibility\Core\Page_Markdown;
+use Kntnt\Ai_Ready\Core\Http\Failure_Response;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Http\Conditional_Request;
+use Kntnt\Ai_Ready\Core\Http\Request_Factory;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Markdown_Conversion_Failed;
+use Kntnt\Ai_Ready\Core\Public_Content_Rendering_Failed;
+use Kntnt\Ai_Ready\Core\Page_Markdown;
 
 /**
  * Routes and serves Markdown-alternate requests through WordPress.
@@ -124,7 +124,7 @@ final class Request_Handler {
 		 *
 		 * @since 0.7.0
 		 */
-		do_action( 'kntnt_ai_visibility_cache_bypass' );
+		do_action( 'kntnt_ai_ready_cache_bypass' );
 
 	}
 
@@ -290,7 +290,7 @@ final class Request_Handler {
 		} catch ( Markdown_Conversion_Failed | Public_Content_Rendering_Failed ) {
 
 			// Failed rendering or conversion has no representation or validators.
-			Failure_Response::send( $request, 500, __( 'This content could not be converted to Markdown.', 'kntnt-ai-visibility' ) );
+			Failure_Response::send( $request, 500, __( 'This content could not be converted to Markdown.', 'kntnt-ai-ready' ) );
 
 		} catch ( \DomainException $exception ) {
 			Failure_Response::send( $request, 403, Failure_Response::refusal_message() );

@@ -16,11 +16,11 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Llms\Index_Builder;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Llms\Index_Builder;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
 
 /**
  * Builds a post with the given type, id and title.
@@ -203,7 +203,7 @@ describe('Index_Builder::build', function (): void {
     it('lets the entry filter substitute the title, url and description', function (): void {
         kntnt_index_stubs();
         Functions\when('apply_filters')->alias(function (string $hook, mixed $value, mixed $post = null): mixed {
-            if ($hook === 'kntnt_ai_visibility_llms_entry') {
+            if ($hook === 'kntnt_ai_ready_llms_entry') {
                 return ['title' => 'SEO Title', 'url' => 'https://example.com/seo.md', 'description' => 'SEO description'];
             }
             return $value;
@@ -220,7 +220,7 @@ describe('Index_Builder::build', function (): void {
     it('lets the document filter rewrite the whole assembled string', function (): void {
         kntnt_index_stubs();
         Functions\when('apply_filters')->alias(function (string $hook, mixed $value): mixed {
-            return $hook === 'kntnt_ai_visibility_llms_txt' ? "REWRITTEN" : $value;
+            return $hook === 'kntnt_ai_ready_llms_txt' ? "REWRITTEN" : $value;
         });
         $builder = kntnt_index_builder(
             ['llms' => ['page'], 'md' => ['page']],

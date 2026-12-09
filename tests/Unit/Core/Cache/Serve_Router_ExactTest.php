@@ -19,17 +19,17 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Artifact\Serve_Pattern;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Serve_Pattern;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
 
 /**
  * Builds a registry exposing the `.md` suffix shape and the `/llms.txt` exact shape.
  */
 function kntnt_exact_registry(): object
 {
-    $registry = Mockery::mock(\Kntnt\Ai_Visibility\Core\Artifact\Registry::class);
+    $registry = Mockery::mock(\Kntnt\Ai_Ready\Core\Artifact\Registry::class);
     $registry->shouldReceive('serve_patterns')->andReturn([
         Serve_Pattern::suffix('markdown-alternate', '.md'),
         Serve_Pattern::exact('llms-txt', '/llms.txt', 'llms'),

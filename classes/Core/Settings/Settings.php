@@ -3,18 +3,18 @@
  * The settings registry: one option, one composed page.
  *
  * Modules register sections; this class composes them into a single
- * server-side options page backed by the single option `kntnt_ai_visibility`
+ * server-side options page backed by the single option `kntnt_ai_ready`
  * (docs/adr/0010). Effective values resolve as saved-value → code-default →
  * developer-filter, so the plugin works zero-config and code can override any
  * field. Submitted input is sanitised field by field; unknown keys are dropped.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Settings;
+namespace Kntnt\Ai_Ready\Core\Settings;
 
 /**
  * Composes module settings sections into one option and one admin page.
@@ -51,9 +51,9 @@ final class Settings implements Registry {
 	 * @param string $page_title The admin page title.
 	 */
 	public function __construct(
-		private readonly string $option_key = 'kntnt_ai_visibility',
-		private readonly string $page_slug = 'kntnt-ai-visibility',
-		private readonly string $page_title = 'AI Visibility',
+		private readonly string $option_key = 'kntnt_ai_ready',
+		private readonly string $page_slug = 'kntnt-ai-ready',
+		private readonly string $page_title = 'AI Ready',
 	) {
 		$this->group = $this->option_key . '_group';
 	}

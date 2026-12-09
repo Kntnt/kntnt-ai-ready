@@ -8,11 +8,11 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Plugin;
 
 /**
  * Publish a real translation catalogue, then signal its committed dependency.
@@ -30,7 +30,7 @@ function kntnt_indirect_write_catalog( string $translation ): void {
 	if ( ! $catalog->export_to_file( WP_CONTENT_DIR . '/kntnt-indirect-catalog.mo' ) ) {
 		throw new RuntimeException( 'The disposable translation catalogue could not be written.' );
 	}
-	do_action( 'kntnt_ai_visibility_indirect_content_changed' );
+	do_action( 'kntnt_ai_ready_indirect_content_changed' );
 }
 
 // Loading translations is an ordinary read and never signals invalidation.
@@ -52,7 +52,7 @@ add_shortcode( 'indirect_catalog', static function (): string {
 // This adapter declares only the menu consumed by its curated-resource body.
 add_action( 'wp_update_nav_menu_item', static function ( int $menu_id ): void {
 	if ( $menu_id === (int) get_option( 'kntnt_indirect_menu' ) ) {
-		do_action( 'kntnt_ai_visibility_indirect_content_changed' );
+		do_action( 'kntnt_ai_ready_indirect_content_changed' );
 	}
 } );
 add_shortcode( 'indirect_menu', static function (): string {

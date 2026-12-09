@@ -5,7 +5,7 @@ The plugin works **untouched**: the defaults in [ADR-0009](0009-markdown-alterna
 ## Mechanism
 
 - **A Core settings registry, mirroring the artifact registry.** Each module registers its settings (fields, defaults, sanitisers) with a Core settings service; Core composes **one** server-side settings page with a **section per module**. Modules contribute, Core composes – the same deep-module shape as everything else. Server-side, no JS.
-- **A single option: `kntnt_ai_visibility`.** All settings live in one option array, modules namespacing their own keys within it. No suffix – the project prefix already names it; `_settings`/`_options` would add nothing. (Genuinely separate structural state – a future migration/db-version or a cache-version stamp – may take its *own* clearly-named option key; that is a distinct concern, not a suffix on the settings array.)
+- **A single option: `kntnt_ai_ready`.** All settings live in one option array, modules namespacing their own keys within it. No suffix – the project prefix already names it; `_settings`/`_options` would add nothing. (Genuinely separate structural state – a future migration/db-version or a cache-version stamp – may take its *own* clearly-named option key; that is a distinct concern, not a suffix on the settings array.)
 - **Settings UI *and* developer filters.** The UI is primary (the "no technical setup" audience); filters are the programmatic escape hatch (e.g. post-type eligibility), as the behavioural-reference fork exposes.
 
 ## 1.0 content

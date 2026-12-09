@@ -8,7 +8,7 @@
 
 declare( strict_types = 1 );
 
-require WP_PLUGIN_DIR . '/kntnt-ai-visibility/tests/Integration/lifecycle-fixtures.php';
+require WP_PLUGIN_DIR . '/kntnt-ai-ready/tests/Integration/lifecycle-fixtures.php';
 
 // Finish native mutation hooks before observing any subsequent HTTP artifact.
 add_action( 'wp_loaded', static function (): void {

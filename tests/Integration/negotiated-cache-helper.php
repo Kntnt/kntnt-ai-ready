@@ -18,7 +18,7 @@ add_action( 'plugins_loaded', static function (): void {
 }, -100 );
 
 // A site adapter can receive the bypass before ordinary plugins initialise.
-add_action( 'kntnt_ai_visibility_cache_bypass', static function (): void {
+add_action( 'kntnt_ai_ready_cache_bypass', static function (): void {
 	$GLOBALS['kntnt_cache_fixture_integration_bypass'] = true;
 } );
 
@@ -39,6 +39,6 @@ add_action( 'init', static function (): void {
 		exit;
 	}
 	if ( ( $_GET['cache_test_reset'] ?? '' ) === 'fixture-only' ) {
-		( new \Kntnt\Ai_Visibility\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Visibility\Plugin::cache_dir() ) )->flush_all();
+		( new \Kntnt\Ai_Ready\Core\Cache\File_Store( static fn(): string => \Kntnt\Ai_Ready\Plugin::cache_dir() ) )->flush_all();
 	}
 }, -100 );

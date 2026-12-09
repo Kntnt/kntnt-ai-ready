@@ -11,17 +11,17 @@
  * whole cache (which now includes the llms aggregates) and bumps the cache
  * version so the version-stamped aggregates rebuild lazily.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Content;
+namespace Kntnt\Ai_Ready\Core\Content;
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Settings\Section;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Settings\Section;
 
 /**
  * Builds the content-type settings section and runs the clear-cache action.
@@ -46,7 +46,7 @@ final class Content_Settings {
 	 *
 	 * @var string
 	 */
-	public const CLEAR_CACHE_ACTION = 'kntnt_ai_visibility_clear_cache';
+	public const CLEAR_CACHE_ACTION = 'kntnt_ai_ready_clear_cache';
 
 	/**
 	 * Binds the section to the matrix, cache store, version stamp and option key.
@@ -62,7 +62,7 @@ final class Content_Settings {
 		private readonly Content_Matrix $matrix,
 		private readonly Store $cache,
 		private readonly Cache_Version $version,
-		private readonly string $option_key = 'kntnt_ai_visibility',
+		private readonly string $option_key = 'kntnt_ai_ready',
 	) {}
 
 	/**
@@ -92,11 +92,11 @@ final class Content_Settings {
 
 		return new Section(
 			self::SECTION_ID,
-			static fn(): string => __( 'Content types', 'kntnt-ai-visibility' ),
+			static fn(): string => __( 'Content types', 'kntnt-ai-ready' ),
 			render: static function () use ( $matrix, $prefix ): void {
 				printf(
 					'<p class="description">%s</p>',
-					esc_html__( 'Choose which content types are exposed to AI agents. The llms.txt and llms-full.txt columns require Markdown (.md) for that type and are forced off without it.', 'kntnt-ai-visibility' ),
+					esc_html__( 'Choose which content types are exposed to AI agents. The llms.txt and llms-full.txt columns require Markdown (.md) for that type and are forced off without it.', 'kntnt-ai-ready' ),
 				);
 				$matrix->render_table( $prefix );
 				self::render_clear_cache();
@@ -121,7 +121,7 @@ final class Content_Settings {
 
 		// Only an authorised, nonce-checked request may flush the cache.
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You are not allowed to clear the cache.', 'kntnt-ai-visibility' ) );
+			wp_die( esc_html__( 'You are not allowed to clear the cache.', 'kntnt-ai-ready' ) );
 		}
 		check_admin_referer( self::CLEAR_CACHE_ACTION );
 
@@ -133,7 +133,7 @@ final class Content_Settings {
 		// Return to the originating settings screen with a flag.
 		$referer = wp_get_referer();
 		$back = $referer !== false ? $referer : admin_url();
-		wp_safe_redirect( add_query_arg( 'kntnt_ai_visibility_cache_cleared', '1', $back ) );
+		wp_safe_redirect( add_query_arg( 'kntnt_ai_ready_cache_cleared', '1', $back ) );
 
 		exit;
 
@@ -156,7 +156,7 @@ final class Content_Settings {
 		printf(
 			'<p><a href="%s" class="button">%s</a></p>',
 			esc_url( $url ),
-			esc_html__( 'Clear cache', 'kntnt-ai-visibility' ),
+			esc_html__( 'Clear cache', 'kntnt-ai-ready' ),
 		);
 
 	}

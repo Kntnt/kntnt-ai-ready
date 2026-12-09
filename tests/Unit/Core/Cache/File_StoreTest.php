@@ -15,9 +15,9 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
 
 beforeEach(function (): void {
     // The store creates directories through wp_mkdir_p(); off WordPress, make it
@@ -89,7 +89,7 @@ describe('File_Store', function (): void {
         expect($warnings)->toBeEmpty();
         expect($written)->toBeFalse();
         expect($lines)->toHaveCount(1);
-        expect(str_replace('\\/', '/', $lines[0]))->toContain('[Kntnt AI Visibility] [WARNING]', 'Cache write failed', $this->base);
+        expect(str_replace('\\/', '/', $lines[0]))->toContain('[Kntnt AI Ready] [WARNING]', 'Cache write failed', $this->base);
         expect(file_get_contents($this->base))->toBe('ordinary file obstructs the cache');
     });
 

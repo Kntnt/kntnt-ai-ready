@@ -14,26 +14,26 @@
  * gate: the singletons are site-wide public files. A non-matching request is left
  * to WordPress.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Http\Failure_Response;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Provider;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Http\Request_Factory;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Core\Markdown_Conversion_Failed;
-use Kntnt\Ai_Visibility\Core\Public_Content_Rendering_Failed;
+use Kntnt\Ai_Ready\Core\Http\Failure_Response;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Http\Request_Factory;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Core\Markdown_Conversion_Failed;
+use Kntnt\Ai_Ready\Core\Public_Content_Rendering_Failed;
 
 /**
  * Routes and serves the llms singleton requests through WordPress.
@@ -49,8 +49,8 @@ final class Request_Handler {
 	 * @var array<string, string>
 	 */
 	private const REWRITE_RULES = [
-		'^llms\.txt$' => 'index.php?kntnt_aiv_llms=index',
-		'^llms-full\.txt$' => 'index.php?kntnt_aiv_llms=full',
+		'^llms\.txt$' => 'index.php?kntnt_ai_ready_llms=index',
+		'^llms-full\.txt$' => 'index.php?kntnt_ai_ready_llms=full',
 	];
 
 	/**
@@ -142,7 +142,7 @@ final class Request_Handler {
 	 * @return array<int, string>
 	 */
 	public function register_query_vars( array $vars ): array {
-		$vars[] = 'kntnt_aiv_llms';
+		$vars[] = 'kntnt_ai_ready_llms';
 
 		return $vars;
 
@@ -215,7 +215,7 @@ final class Request_Handler {
 		} catch ( Markdown_Conversion_Failed | Public_Content_Rendering_Failed ) {
 
 			// A failed render or conversion invalidates the complete aggregate.
-			Failure_Response::send( $request, 500, __( 'This content could not be converted to Markdown.', 'kntnt-ai-visibility' ) );
+			Failure_Response::send( $request, 500, __( 'This content could not be converted to Markdown.', 'kntnt-ai-ready' ) );
 
 		} catch ( \DomainException $exception ) {
 			$this->logger->warning( 'Refused unavailable or obsolete public artifact' );

@@ -8,15 +8,15 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Plugin;
 
 // Deliberately change bytes through an unrelated option missed by invalidation.
-add_filter( 'kntnt_ai_visibility_cache_ttl', static fn() => get_option( 'kntnt_expiry_ttl', WEEK_IN_SECONDS ) );
-add_filter( 'kntnt_ai_visibility_public_content_html', static fn( string $html ): string => $html . '<p>TTL-BODY-' . esc_html( (string) get_option( 'kntnt_expiry_marker', 'A' ) ) . '</p>' );
+add_filter( 'kntnt_ai_ready_cache_ttl', static fn() => get_option( 'kntnt_expiry_ttl', WEEK_IN_SECONDS ) );
+add_filter( 'kntnt_ai_ready_public_content_html', static fn( string $html ): string => $html . '<p>TTL-BODY-' . esc_html( (string) get_option( 'kntnt_expiry_marker', 'A' ) ) . '</p>' );
 add_filter( 'get_the_excerpt', static fn(): string => 'TTL-EXCERPT-' . get_option( 'kntnt_expiry_marker', 'A' ) );
 
 // Only the disposable fixture can age files, through public store identities.

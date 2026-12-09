@@ -4,11 +4,11 @@
     "steps": [
         {
             "step": "activatePlugin",
-            "pluginPath": "kntnt-ai-visibility/kntnt-ai-visibility.php"
+            "pluginPath": "kntnt-ai-ready/kntnt-ai-ready.php"
         },
         {
             "step": "runPHP",
-            "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-visibility/tests/Integration/deactivation-seed.php';"
+            "code": "<?php require '/wordpress/wp-content/plugins/kntnt-ai-ready/tests/Integration/deactivation-seed.php';"
         }
     ]
 }

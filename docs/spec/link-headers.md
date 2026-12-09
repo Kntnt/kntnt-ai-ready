@@ -71,10 +71,10 @@ The early serve router (`Plugin::serve_early()`) reads the cache and calls `exit
 ### 2.1 `Links\Module`
 
 ```php
-namespace Kntnt\Ai_Visibility\Links;
+namespace Kntnt\Ai_Ready\Links;
 
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Module;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Module;
 
 /**
  * Release-3 module: emits RFC 8288 Link headers on HTML responses.
@@ -105,10 +105,10 @@ final class Module implements Module_Contract {
 The emitter is the sole internal class in the module. It holds a reference to the `Registry` and emits one `Link:` header per `Link_Relation` contributed by every provider.
 
 ```php
-namespace Kntnt\Ai_Visibility\Links;
+namespace Kntnt\Ai_Ready\Links;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Discovery_Context;
-use Kntnt\Ai_Visibility\Core\Artifact\Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Discovery_Context;
+use Kntnt\Ai_Ready\Core\Artifact\Registry;
 
 /**
  * Emits RFC 8288 Link headers on HTML responses.

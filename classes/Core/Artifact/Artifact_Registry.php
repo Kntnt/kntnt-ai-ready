@@ -6,13 +6,13 @@
  * request. There is no persistence: providers are code, re-registered on every
  * load, so the registry is a simple ordered collection (docs/adr/0008).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * Default Registry: an ordered, in-memory list of providers.

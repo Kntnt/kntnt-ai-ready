@@ -8,9 +8,9 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Plugin;
 
 // Render public metadata using the actual source post context.
 add_shortcode( 'inline_fixture_meta', static fn(): string => (string) get_post_meta( get_the_ID(), 'fixture_public_meta', true ) );

@@ -11,15 +11,15 @@
  * subdirectory installs derive the same key. Pretty keys retain source-language
  * paths; plain canonicals use stored post IDs and composed query alternates.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
 
 /**
  * Derives the cache identity and supported alternate URL for a post.

@@ -17,14 +17,14 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Artifact\Provider;
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Cache\Store;
-use Kntnt\Ai_Visibility\Core\Logger;
-use Kntnt\Ai_Visibility\Llms\Request_Handler;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Artifact\Provider;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Cache\Store;
+use Kntnt\Ai_Ready\Core\Logger;
+use Kntnt\Ai_Ready\Llms\Request_Handler;
 
 /**
  * Builds a handler over the given providers and mocked serve collaborators.
@@ -52,8 +52,8 @@ describe('Request_Handler::register_rewrite_rules', function (): void {
 
         Request_Handler::register_rewrite_rules();
 
-        expect($rules['^llms\.txt$'])->toBe('index.php?kntnt_aiv_llms=index');
-        expect($rules['^llms-full\.txt$'])->toBe('index.php?kntnt_aiv_llms=full');
+        expect($rules['^llms\.txt$'])->toBe('index.php?kntnt_ai_ready_llms=index');
+        expect($rules['^llms-full\.txt$'])->toBe('index.php?kntnt_ai_ready_llms=full');
     });
 
 });
@@ -61,7 +61,7 @@ describe('Request_Handler::register_rewrite_rules', function (): void {
 describe('Request_Handler::register_query_vars', function (): void {
 
     it('adds the llms marker query var', function (): void {
-        expect(kntnt_llms_handler([])->register_query_vars(['existing']))->toContain('kntnt_aiv_llms');
+        expect(kntnt_llms_handler([])->register_query_vars(['existing']))->toContain('kntnt_ai_ready_llms');
     });
 
 });

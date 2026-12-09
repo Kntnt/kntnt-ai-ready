@@ -9,16 +9,16 @@
  * ordered page, post, then the rest. The order is the section order of the index
  * and the concatenation order of the full file.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Content\Content_Types;
-use Kntnt\Ai_Visibility\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Content\Content_Types;
+use Kntnt\Ai_Ready\Core\Eligibility;
 
 /**
  * Resolves and orders the post-type set for an llms artifact column.
@@ -54,8 +54,8 @@ final class Selected_Types {
 		// with Core's effective `.md` set so excluded types cannot be re-added.
 		$types = $this->types->types_for( $column );
 		$selected = match ( $column ) {
-			'llms'      => apply_filters( 'kntnt_ai_visibility_llms_post_types', $types ),
-			'llms_full' => apply_filters( 'kntnt_ai_visibility_llms_full_post_types', $types ),
+			'llms'      => apply_filters( 'kntnt_ai_ready_llms_post_types', $types ),
+			'llms_full' => apply_filters( 'kntnt_ai_ready_llms_full_post_types', $types ),
 			default     => $types,
 		};
 		$selected = is_array( $selected ) ? array_values( array_filter( $selected, 'is_string' ) ) : [];

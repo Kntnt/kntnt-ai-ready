@@ -14,7 +14,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Http\Request_Factory;
+use Kntnt\Ai_Ready\Core\Http\Request_Factory;
 
 beforeEach(function (): void {
     Functions\when('wp_unslash')->returnArg();

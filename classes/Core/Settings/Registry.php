@@ -3,18 +3,18 @@
  * The settings-registry contract.
  *
  * Modules register one section each; Core composes them into a single
- * server-side settings page backed by the single option `kntnt_ai_visibility`
+ * server-side settings page backed by the single option `kntnt_ai_ready`
  * (docs/adr/0010). Consumers read effective values through value(), which
  * resolves the saved value or the field's code default and then applies the
  * field's developer filter — the programmatic escape hatch.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Settings;
+namespace Kntnt\Ai_Ready\Core\Settings;
 
 /**
  * Collects settings sections and resolves effective field values.

@@ -12,18 +12,18 @@
  * reuses the Core markdown-alternate locator and Page_Markdown to link and
  * concatenate the per-page alternates.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.2.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Llms;
+namespace Kntnt\Ai_Ready\Llms;
 
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Module as Module_Contract;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Module as Module_Contract;
 
 /**
  * Boots and wires the llms.txt module.
@@ -46,10 +46,10 @@ final class Module implements Module_Contract {
 		// links to it, the full file concatenates it). llms.txt is on by default
 		// for every type; llms-full.txt defaults to Pages only.
 		$core->content_types()->register_column(
-			new Capability_Column( 'llms', static fn(): string => __( 'In llms.txt', 'kntnt-ai-visibility' ), 'md', static fn( string $type ): bool => true ),
+			new Capability_Column( 'llms', static fn(): string => __( 'In llms.txt', 'kntnt-ai-ready' ), 'md', static fn( string $type ): bool => true ),
 		);
 		$core->content_types()->register_column(
-			new Capability_Column( 'llms_full', static fn(): string => __( 'In llms-full.txt', 'kntnt-ai-visibility' ), 'md', static fn( string $type ): bool => $type === 'page' ),
+			new Capability_Column( 'llms_full', static fn(): string => __( 'In llms-full.txt', 'kntnt-ai-ready' ), 'md', static fn( string $type ): bool => $type === 'page' ),
 		);
 
 		// Build the type resolver and the two builders over the Core seams.

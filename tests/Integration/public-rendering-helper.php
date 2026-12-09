@@ -8,13 +8,13 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Plugin;
 
 // Exercise actual WordPress identity and a directly inspected visitor cookie.
 add_filter( 'query_vars', static fn( array $vars ): array => [ ...$vars, 'member_token' ] );
@@ -31,7 +31,7 @@ add_shortcode( 'public_render_signal', static function (): string {
 	} elseif ( $signal === 'constant' ) {
 		define( 'DONOTCACHEPAGE', true );
 	} elseif ( $signal === 'integration' ) {
-		do_action( 'kntnt_ai_visibility_public_content_nocache' );
+		do_action( 'kntnt_ai_ready_public_content_nocache' );
 	} elseif ( $signal === 'cookie' ) {
 		setcookie( 'private_content', 'fixture' );
 	}
@@ -49,7 +49,7 @@ add_action( 'template_redirect', static function (): void {
 }, -50 );
 
 // Aggregate escape-hatch filters must use the same public audience as pages.
-foreach ( [ 'kntnt_ai_visibility_llms_txt', 'kntnt_ai_visibility_llms_full_txt' ] as $hook ) {
+foreach ( [ 'kntnt_ai_ready_llms_txt', 'kntnt_ai_ready_llms_full_txt' ] as $hook ) {
 	add_filter( $hook, static function ( string $document ): string {
 		return $document . ( is_user_logged_in() ? 'MEMBER-PRIVATE-AGGREGATE' : 'PUBLIC-AGGREGATE' );
 	} );

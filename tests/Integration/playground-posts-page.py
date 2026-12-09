@@ -197,7 +197,7 @@ def run(subpath):
     base = f"http://127.0.0.1:{port}{subpath}"
     with tempfile.TemporaryFile() as log:
         worker = subprocess.Popen(["npx", "--yes", "@wp-playground/cli@3.1.36", "server", "--php=8.4", "--wp=latest", "--workers=1",
-            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-visibility",
+            f"--port={port}", f"--site-url={base}", f"--mount={root}:/wordpress/wp-content/plugins/kntnt-ai-ready",
             f"--blueprint={root}/tests/Integration/posts-page-blueprint.json"], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:
             tracker = Path(os.environ.get("KNTNT_SESSION_CLEANUP_SCRIPT", str(Path.home() / ".agents/skills/kntnt/features/session-cleanup/scripts/session_cleanup.py")))

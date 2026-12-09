@@ -31,7 +31,7 @@ foreach ( ['home', 'ordinary', 'index'] as $slug ) {
 update_option( 'kntnt_deactivation_sources', $sources );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $sources['home'] );
-update_option( 'kntnt_ai_visibility', [
+update_option( 'kntnt_ai_ready', [
 	'content_types' => ['page' => ['md' => true, 'llms' => true, 'llms_full' => true]],
 	'exclusions' => ['paths' => ''],
 ] );

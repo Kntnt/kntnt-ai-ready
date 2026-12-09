@@ -9,13 +9,13 @@
  * removing an existing line. A physical robots.txt bypasses this filter — the
  * documented limitation (docs/spec/content-signals.md §3.5).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.4.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Signals;
+namespace Kntnt\Ai_Ready\Signals;
 
 /**
  * Decorates robots.txt with the content-signal block.
@@ -83,7 +83,7 @@ final class Robots_Decorator {
 		foreach ( $directives as $name => $value ) {
 			$pairs[] = $name . '=' . $value;
 		}
-		$block = '# Kntnt AI Visibility — AI usage content signals' . "\n"
+		$block = '# Kntnt AI Ready — AI usage content signals' . "\n"
 			. 'Content-Signal: ' . implode( ', ', $pairs );
 
 		// Splice into the existing `User-agent: *` group; append a fresh group if

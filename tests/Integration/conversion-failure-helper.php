@@ -11,25 +11,25 @@
 
 declare( strict_types = 1 );
 
-use Kntnt\Ai_Visibility\Core\Artifact\Artifact_Registry;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\File_Store;
-use Kntnt\Ai_Visibility\Core\Cache\Serve_Router;
-use Kntnt\Ai_Visibility\Core\Cache\Single_Flight;
-use Kntnt\Ai_Visibility\Core\Content\Capability_Column;
-use Kntnt\Ai_Visibility\Core\Content\Content_Matrix;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
-use Kntnt\Ai_Visibility\Core\Eligibility;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
-use Kntnt\Ai_Visibility\Core\Markdown_Alternate;
-use Kntnt\Ai_Visibility\Core\Page_Markdown_Service;
-use Kntnt\Ai_Visibility\Core\Plugin_Logger;
-use Kntnt\Ai_Visibility\Llms\Full_Builder;
-use Kntnt\Ai_Visibility\Llms\Full_Provider;
-use Kntnt\Ai_Visibility\Llms\Selected_Types;
-use Kntnt\Ai_Visibility\Markdown\Page_Markdown_Provider;
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Core\Artifact\Artifact_Registry;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\File_Store;
+use Kntnt\Ai_Ready\Core\Cache\Serve_Router;
+use Kntnt\Ai_Ready\Core\Cache\Single_Flight;
+use Kntnt\Ai_Ready\Core\Content\Capability_Column;
+use Kntnt\Ai_Ready\Core\Content\Content_Matrix;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Eligibility;
+use Kntnt\Ai_Ready\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Markdown_Alternate;
+use Kntnt\Ai_Ready\Core\Page_Markdown_Service;
+use Kntnt\Ai_Ready\Core\Plugin_Logger;
+use Kntnt\Ai_Ready\Llms\Full_Builder;
+use Kntnt\Ai_Ready\Llms\Full_Provider;
+use Kntnt\Ai_Ready\Llms\Selected_Types;
+use Kntnt\Ai_Ready\Markdown\Page_Markdown_Provider;
+use Kntnt\Ai_Ready\Plugin;
 
 // Inspect public store outcomes and control recovery without replacing services.
 add_action( 'init', static function (): void {
@@ -90,6 +90,6 @@ add_action( 'template_redirect', static function (): void {
 	$registry->register( $page );
 	$registry->register( $full );
 	$router = new Serve_Router( $store, $registry, $logger );
-	( new Kntnt\Ai_Visibility\Markdown\Request_Handler( $page, $service, $store, $router, $logger ) )->handle();
-	( new Kntnt\Ai_Visibility\Llms\Request_Handler( [ $full ], $flight, $store, $router, $logger ) )->handle();
+	( new Kntnt\Ai_Ready\Markdown\Request_Handler( $page, $service, $store, $router, $logger ) )->handle();
+	( new Kntnt\Ai_Ready\Llms\Request_Handler( [ $full ], $flight, $store, $router, $logger ) )->handle();
 }, -1 );

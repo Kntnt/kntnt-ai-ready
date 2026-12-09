@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0938bb968fa2f892ae31ea6e33d5317d",
+    "content-hash": "44f0a3f927828790ce50e4701cb3eea3",
     "packages": [
         {
             "name": "kntnt/html-to-markdown",

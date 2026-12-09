@@ -16,7 +16,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Content\Exclusions;
+use Kntnt\Ai_Ready\Core\Content\Exclusions;
 
 /**
  * Builds an Exclusions over the given pattern text and home URL.
@@ -114,7 +114,7 @@ describe('Exclusions::is_excluded', function (): void {
     it('lets the is_excluded filter force a verdict', function (): void {
         Functions\when('get_permalink')->justReturn('https://example.test/about/');
         Functions\when('apply_filters')->alias(
-            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_visibility_is_excluded' ? true : $value,
+            fn(string $hook, mixed $value): mixed => $hook === 'kntnt_ai_ready_is_excluded' ? true : $value,
         );
 
         expect(kntnt_make_exclusions('/cookiepolicy/')->is_excluded(new WP_Post()))->toBeTrue();

@@ -8,13 +8,13 @@
  * Release 3 Link-headers module will render the same data into RFC 8288 HTTP
  * `Link` headers (docs/adr/0008).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Artifact;
+namespace Kntnt\Ai_Ready\Core\Artifact;
 
 /**
  * One discovery relation: where the artifact is, and how it relates.

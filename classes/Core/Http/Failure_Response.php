@@ -2,15 +2,15 @@
 /**
  * Emits the shared plain-text public-artifact failure contract.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since 0.5.2
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core\Http;
+namespace Kntnt\Ai_Ready\Core\Http;
 
-use Kntnt\Ai_Visibility\Core\Artifact\Request;
+use Kntnt\Ai_Ready\Core\Artifact\Request;
 
 /**
  * Refuses failed artifacts without representation validators or visitor details.
@@ -38,15 +38,15 @@ final class Failure_Response {
 	 */
 	public static function refusal_message( bool $early = false ): string {
 
-		if ( ! $early || is_textdomain_loaded( 'kntnt-ai-visibility' ) ) {
-			return __( 'This content cannot produce a public artifact.', 'kntnt-ai-visibility' );
+		if ( ! $early || is_textdomain_loaded( 'kntnt-ai-ready' ) ) {
+			return __( 'This content cannot produce a public artifact.', 'kntnt-ai-ready' );
 		}
 
 		// Match translate()'s filter order without asking it to load a catalogue.
 		$source = 'This content cannot produce a public artifact.';
-		$translated = apply_filters( 'gettext', $source, $source, 'kntnt-ai-visibility' );
+		$translated = apply_filters( 'gettext', $source, $source, 'kntnt-ai-ready' );
 		// phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- WordPress's native gettext hook includes the literal text domain.
-		$translated = apply_filters( 'gettext_kntnt-ai-visibility', $translated, $source, 'kntnt-ai-visibility' );
+		$translated = apply_filters( 'gettext_kntnt-ai-ready', $translated, $source, 'kntnt-ai-ready' );
 		return is_string( $translated ) ? $translated : $source;
 
 	}

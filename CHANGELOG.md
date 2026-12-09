@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the plugin is renamed from Kntnt AI Visibility to Kntnt AI Ready, which frees the old name for a separate Kntnt product that measures AI visibility ([ADR-0014](docs/adr/0014-rename-to-kntnt-ai-ready.md)). The slug, plugin directory and text domain are now `kntnt-ai-ready`, the main file is `kntnt-ai-ready.php`, the PHP namespace is `Kntnt\Ai_Ready` and the option, transient and hook prefix is `kntnt_ai_ready_`, with the settings in the `kntnt_ai_ready` option under **Settings → AI Ready**. The artifact cache directory is `wp-content/uploads/kntnt-ai-ready-cache/`, and releases are published as `kntnt-ai-ready.zip` from the [`Kntnt/kntnt-ai-ready`](https://github.com/Kntnt/kntnt-ai-ready) repository.
+- **Breaking:** nothing is migrated. Replace an installed Kntnt AI Visibility by hand rather than through an update notice, and re-enter any settings you changed. Site code that uses `kntnt_ai_visibility_*` hooks must switch to the matching `kntnt_ai_ready_*` hooks, and web-server rules that serve Markdown from `kntnt-ai-visibility-cache/` must point at `kntnt-ai-ready-cache/`.
+
 ## [0.7.1] – 2026-10-09
 
 ### Changed
@@ -160,11 +165,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Tooling: Composer scripts (`test`, `stan`, `phpcs`, `phpcbf`, `build`), a Pest unit suite, PHPStan at level max, PHPCS (WordPress Coding Standards with four documented deviations), and the WordPress Playground end-to-end harness driven by `run-tests.sh`.
 - Continuous integration (`.github/workflows/tests.yml`): lint, static analysis, unit tests with coverage ≥ 80 %, and Playground e2e on PHP 8.5, plus automated tag-to-release builds (`.github/workflows/release.yml`) that publish a version-less `kntnt-ai-visibility.zip` asset.
 
-[Unreleased]: https://github.com/Kntnt/kntnt-ai-visibility/compare/v0.5.1...HEAD
-[0.5.1]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/v0.5.1
-[0.5.0]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/v0.5.0
-[0.4.0]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/v0.4.0
-[0.2.2]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/v0.2.2
-[0.2.1]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/v0.2.1
-[0.2.0]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/v0.2.0
-[0.1.0]: https://github.com/Kntnt/kntnt-ai-visibility/releases/tag/0.1.0
+[Unreleased]: https://github.com/Kntnt/kntnt-ai-ready/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.5.1
+[0.5.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.5.0
+[0.4.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.4.0
+[0.2.2]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.2.2
+[0.2.1]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.2.1
+[0.2.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.2.0
+[0.1.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/0.1.0

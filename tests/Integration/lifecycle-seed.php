@@ -22,7 +22,7 @@ foreach ( [ 'rename', 'draft', 'private', 'trash', 'protect', 'delete' ] as $rol
         'meta_input' => [ '_locale' => 'en_GB' ],
     ] );
 }
-update_option( 'kntnt_ai_visibility', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
+update_option( 'kntnt_ai_ready', [ 'content_types' => [ 'post' => [ 'llms_full' => true ] ] ] );
 update_option( 'kntnt_lifecycle_ids', $ids );
 copy( __DIR__ . '/lifecycle-helper.php', WP_CONTENT_DIR . '/mu-plugins/lifecycle-helper.php' );
 flush_rewrite_rules();

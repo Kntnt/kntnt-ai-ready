@@ -13,9 +13,9 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Cache\Cache_Version;
-use Kntnt\Ai_Visibility\Core\Cache\Obsolete_Artifact;
-use Kntnt\Ai_Visibility\Core\Artifact\Identity;
+use Kntnt\Ai_Ready\Core\Cache\Cache_Version;
+use Kntnt\Ai_Ready\Core\Cache\Obsolete_Artifact;
+use Kntnt\Ai_Ready\Core\Artifact\Identity;
 use Tests\Helpers\Version_Database;
 use Symfony\Component\Process\Process;
 
@@ -32,7 +32,7 @@ afterEach(function (): void {
 describe('Cache_Version', function (): void {
 
     it('refuses an unavailable database lookup instead of selecting generation one', function (): void {
-        $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_visibility_cache_version', '2', 'off')");
+        $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_ready_cache_version', '2', 'off')");
         $GLOBALS['wpdb']->query('DROP TABLE options');
         expect(fn() => (new Cache_Version())->current())->toThrow(Obsolete_Artifact::class);
     });
@@ -63,13 +63,13 @@ describe('Cache_Version', function (): void {
     });
 
     it('never reports a version below 1', function (): void {
-        $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_visibility_cache_version', '0', 'off')");
+        $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_ready_cache_version', '0', 'off')");
 
         expect((new Cache_Version())->current())->toBe(1);
     });
 
     it('increments the stored version on bump', function (): void {
-        $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_visibility_cache_version', '3', 'off')");
+        $GLOBALS['wpdb']->query("INSERT INTO options VALUES ('kntnt_ai_ready_cache_version', '3', 'off')");
         (new Cache_Version())->bump();
         expect((new Cache_Version())->current())->toBe(4);
     });
@@ -83,7 +83,7 @@ describe('Cache_Version', function (): void {
 require $argv[1] . '/tests/bootstrap.php';
 function wp_cache_delete(...$arguments) { return true; }
 $GLOBALS['wpdb'] = new Tests\Helpers\Version_Database($argv[2]);
-$version = new Kntnt\Ai_Visibility\Core\Cache\Cache_Version();
+$version = new Kntnt\Ai_Ready\Core\Cache\Cache_Version();
 for ($i = 0; $i < 25; ++$i) { $version->bump(); }
 PHP;
         $workers = [];

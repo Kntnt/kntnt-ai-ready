@@ -8,16 +8,16 @@
  * provider, serve pattern, capability column or settings section — it only reads
  * the registry (docs/adr/0006).
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.3.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Links;
+namespace Kntnt\Ai_Ready\Links;
 
-use Kntnt\Ai_Visibility\Core\Core;
-use Kntnt\Ai_Visibility\Core\Module as Module_Contract;
+use Kntnt\Ai_Ready\Core\Core;
+use Kntnt\Ai_Ready\Core\Module as Module_Contract;
 
 /**
  * Boots and wires the Link-headers module.

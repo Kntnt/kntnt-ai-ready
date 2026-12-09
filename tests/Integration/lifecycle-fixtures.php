@@ -29,7 +29,7 @@ add_filter( 'the_content', static function ( string $html ): string {
     return $html;
 } );
 foreach ( [ 'llms_txt', 'llms_full_txt' ] as $artifact ) {
-    add_filter( 'kntnt_ai_visibility_' . $artifact, static function ( string $document ) use ( $artifact ): string {
+    add_filter( 'kntnt_ai_ready_' . $artifact, static function ( string $document ) use ( $artifact ): string {
         $key = 'kntnt_lifecycle_build_' . $artifact;
         $count = (int) get_option( $key, 0 ) + 1;
         update_option( $key, $count );
@@ -48,7 +48,7 @@ function kntnt_lifecycle_seed_context( string $mode ): array {
     // Exercise WordPress's normal option invalidation when changing the mode.
     global $wp_rewrite;
     $wp_rewrite->set_permalink_structure( $mode === 'plain' ? '' : '/%postname%/' );
-    update_option( 'kntnt_ai_visibility', [ 'content_types' => [
+    update_option( 'kntnt_ai_ready', [ 'content_types' => [
         'post' => [ 'llms_full' => true ],
         'kntnt_lifecycle_book' => [ 'llms_full' => true ],
     ] ] );

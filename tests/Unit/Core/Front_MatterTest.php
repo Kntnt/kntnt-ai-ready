@@ -15,7 +15,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
-use Kntnt\Ai_Visibility\Core\Front_Matter;
+use Kntnt\Ai_Ready\Core\Front_Matter;
 
 beforeEach(function (): void {
     Functions\when('apply_filters')->alias(fn(string $hook, mixed $value): mixed => $value);

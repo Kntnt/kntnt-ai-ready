@@ -2,7 +2,7 @@
 /**
  * Unit tests for the try/catch safety wrapper in the main plugin file.
  *
- * Simulates the bootstrap pattern from kntnt-ai-visibility.php to verify that a
+ * Simulates the bootstrap pattern from kntnt-ai-ready.php to verify that a
  * fatal error during Plugin::get_instance() is caught and handled gracefully
  * instead of taking down the whole site.
  *
@@ -12,7 +12,7 @@
 
 declare(strict_types=1);
 
-use Kntnt\Ai_Visibility\Plugin;
+use Kntnt\Ai_Ready\Plugin;
 
 /**
  * Mirrors the safe-initialisation pattern from the main plugin file: wraps
@@ -41,7 +41,7 @@ describe('Bootstrap safety wrapper', function (): void {
 
     it('catches a RuntimeException during initialization', function (): void {
         \Patchwork\redefine(
-            'Kntnt\Ai_Visibility\Plugin::get_instance',
+            'Kntnt\Ai_Ready\Plugin::get_instance',
             function () {
                 throw new \RuntimeException('GitHub API unavailable');
             },
@@ -55,7 +55,7 @@ describe('Bootstrap safety wrapper', function (): void {
 
     it('catches a TypeError during initialization', function (): void {
         \Patchwork\redefine(
-            'Kntnt\Ai_Visibility\Plugin::get_instance',
+            'Kntnt\Ai_Ready\Plugin::get_instance',
             function () {
                 throw new \TypeError('Expected string, got null');
             },
@@ -68,7 +68,7 @@ describe('Bootstrap safety wrapper', function (): void {
 
     it('catches a fatal Error during initialization', function (): void {
         \Patchwork\redefine(
-            'Kntnt\Ai_Visibility\Plugin::get_instance',
+            'Kntnt\Ai_Ready\Plugin::get_instance',
             function () {
                 throw new \Error('Class "Some_Dependency" not found');
             },
@@ -81,7 +81,7 @@ describe('Bootstrap safety wrapper', function (): void {
 
     it('returns null when initialization succeeds', function (): void {
         \Patchwork\redefine(
-            'Kntnt\Ai_Visibility\Plugin::get_instance',
+            'Kntnt\Ai_Ready\Plugin::get_instance',
             function (): Plugin {
                 return Mockery::mock(Plugin::class);
             },

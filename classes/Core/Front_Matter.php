@@ -9,13 +9,13 @@
  * lives only here and is never injected into the body. The assembled lines are
  * filterable before serialisation.
  *
- * @package Kntnt\Ai_Visibility
+ * @package Kntnt\Ai_Ready
  * @since   0.1.0
  */
 
 declare( strict_types = 1 );
 
-namespace Kntnt\Ai_Visibility\Core;
+namespace Kntnt\Ai_Ready\Core;
 
 /**
  * Serialises a post's metadata to a YAML front-matter block.
@@ -53,7 +53,7 @@ final class Front_Matter {
 		$lines = [ ...$lines, ...$this->term_lines( 'tags', get_the_terms( $post, 'post_tag' ) ) ];
 
 		// Let developers rewrite the lines before serialisation.
-		$filtered = apply_filters( 'kntnt_ai_visibility_markdown_frontmatter', $lines, $post );
+		$filtered = apply_filters( 'kntnt_ai_ready_markdown_frontmatter', $lines, $post );
 		$lines = $this->as_strings( is_array( $filtered ) ? $filtered : $lines );
 
 		return "---\n" . implode( "\n", $lines ) . "\n---\n";
