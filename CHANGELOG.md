@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.8.1] – 2026-12-27
+
 ### Fixed
 
 - Links and images in the generated Markdown now carry correctly escaped URLs. Non-ASCII characters are percent-encoded (`/å` becomes `/%C3%A5`), as are other characters that may not appear in a URL. This comes from version 0.1.4 of the bundled `kntnt/html-to-markdown` library.
@@ -179,7 +181,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Tooling: Composer scripts (`test`, `stan`, `phpcs`, `phpcbf`, `build`), a Pest unit suite, PHPStan at level max, PHPCS (WordPress Coding Standards with four documented deviations), and the WordPress Playground end-to-end harness driven by `run-tests.sh`.
 - Continuous integration (`.github/workflows/tests.yml`): lint, static analysis, unit tests with coverage ≥ 80 %, and Playground e2e on PHP 8.5, plus automated tag-to-release builds (`.github/workflows/release.yml`) that publish a version-less `kntnt-ai-visibility.zip` asset.
 
-[Unreleased]: https://github.com/Kntnt/kntnt-ai-ready/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/Kntnt/kntnt-ai-ready/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.8.1
 [0.8.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.8.0
 [0.7.1]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.7.1
 [0.7.0]: https://github.com/Kntnt/kntnt-ai-ready/releases/tag/v0.7.0
