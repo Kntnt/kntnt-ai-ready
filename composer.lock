@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "kntnt/html-to-markdown",
-            "version": "v0.1.3",
+            "version": "v0.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Kntnt/kntnt-html-to-markdown.git",
-                "reference": "7ca18dbc18a8494ef526bbd30d5eedebecc7d29d"
+                "reference": "04aeed98a19adcd866a2fa85caf4c93442371b60"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Kntnt/kntnt-html-to-markdown/zipball/7ca18dbc18a8494ef526bbd30d5eedebecc7d29d",
-                "reference": "7ca18dbc18a8494ef526bbd30d5eedebecc7d29d",
+                "url": "https://api.github.com/repos/Kntnt/kntnt-html-to-markdown/zipball/04aeed98a19adcd866a2fa85caf4c93442371b60",
+                "reference": "04aeed98a19adcd866a2fa85caf4c93442371b60",
                 "shasum": ""
             },
             "require": {
@@ -62,9 +62,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Kntnt/kntnt-html-to-markdown/issues",
-                "source": "https://github.com/Kntnt/kntnt-html-to-markdown/tree/v0.1.3"
+                "source": "https://github.com/Kntnt/kntnt-html-to-markdown/tree/v0.1.4"
             },
-            "time": "2026-06-22T20:56:32+00:00"
+            "time": "2026-12-27T18:45:53+00:00",
+            "published-time": "2026-12-27T18:46:02+00:00"
         }
     ],
     "packages-dev": [

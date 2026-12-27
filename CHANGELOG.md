@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Fixed
 
+- Links and images in the generated Markdown now carry correctly escaped URLs. Non-ASCII characters are percent-encoded (`/å` becomes `/%C3%A5`), as are other characters that may not appear in a URL. This comes from version 0.1.4 of the bundled `kntnt/html-to-markdown` library.
 - The Playground e2e suite no longer stops at its first step on macOS. Stopping a worker now treats a process group that holds only exited, unreaped processes as stopped; macOS reports such a group as a permission error rather than as missing.
 - Every Playground test harness stops its server's complete process group when it passes, fails or is interrupted with SIGINT or SIGTERM, so no server outlives a run and answers a later one.
 - `composer install` from the lock file works on PHP 8.6 without ignoring platform requirements, and `composer update` no longer fails on the withdrawn `dg/bypass-finals` 1.10.0.
